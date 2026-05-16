@@ -1,0 +1,1 @@
+set(exposed_srcs ${FW_ROOT_DIR}/main/src/usr_init.c)

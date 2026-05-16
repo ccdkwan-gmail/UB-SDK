@@ -1,0 +1,86 @@
+mainmenu "Ubilite development Application & Board Configuration"
+
+menu "Board Configuration"
+# TARGET version
+    choice
+        prompt "Target"
+        config TITAN_SOC
+            bool "Titan SoC"
+    endchoice
+    config FW_TARGET_VERSION
+    int
+    default 1 if TITAN_SOC
+
+    config SPI_W6100_CLK_DIV
+    int
+    default 0 if TITAN_SOC
+
+    source "titan_boards.kconfig"
+ 
+    config BSP_INIT_XTAL
+    bool "Initialize XTAL"
+    default y
+
+    config BSP_USE_XTAL
+    depends on BSP_INIT_XTAL
+    bool "Use XTAL"
+    default y
+endmenu
+
+
+menu "RMEM configuration"
+
+    config RMEM_EN
+    bool "Enable RMEM"
+    default y
+
+    config RMEM_DIRECT_ACCESS
+    depends on RMEM_EN && !TITAN_SOC
+    bool "Enable direct RMEM access"
+    default y
+
+endmenu
+
+menu "MAC configuration"
+    config SELF_ADDR
+    hex "MAC address"
+    default 0xccccbbbbaaaa
+
+    menu "AP configuration"
+        config AP_MODE_SSID
+        string "AP SSID"
+        default "Ubilite-Titan"
+
+        config AP_MODE_PASSPHRASE
+        string "AP passphrase"
+        default "titan123"
+
+        config AP_MODE_CHANNEL
+        hex "AP channel number"
+        default 1
+    endmenu
+endmenu
+
+
+menu "App configuration"
+source "apps_menu.kconfig"
+endmenu
+menu "Flashing settings"
+
+config ADVANCED_FLASHING_SETTINGS
+    bool "Advanced settings"
+    default n
+
+    choice
+        depends on ADVANCED_FLASHING_SETTINGS
+        prompt "Set fixed flash slot index"
+        config SLOT_0
+            bool "Slot 0"
+        config SLOT_1
+            bool "Slot 1"
+    endchoice
+    config ADVANED_SLOT_INDEX
+    int
+    default 0 if SLOT_0
+    default 1 if SLOT_1
+endmenu

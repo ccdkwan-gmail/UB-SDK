@@ -1,0 +1,215 @@
+#ifndef UB_BOARD_SETTINGS_H
+#define UB_BOARD_SETTINGS_H
+
+#include "ub_sdk/platform/common.h"
+
+#define ANA_FBGR_SETTING_IN_OTP          (0)
+#define ANA_CBGR_SETTING_IN_OTP          (0)
+#define XTAL_CALIBRATION_IN_OTP          (0)
+#define RC40_CALIBRATION_IN_OTP          (0)
+#define WUL3_DELAY_IN_OTP                (0)
+#define SOC_MODEL_DV_IN_OTP              (0)
+#define ANA_CLK40M_FREQ_IN_OTP           (0)
+#define ANA_XTAL_INIT_DELAY_IN_OTP       (0)
+#define ANA_XTAL_EN_DELAY_IN_OTP         (0)
+#define WIFI_PHY_TX_65MBPS_PAPR_INC_IN_OTP    (0)
+#define ANA_TXRF_PA_ICT_MAX_PWR_IN_OTP   (0)
+#define ANA_TXRF_PA_PWC_MAX_PWR_IN_OTP   (0)
+#define WIFI_PHY_TX_SCALE_MAX_PWR_IN_OTP      (0)
+#define WIFI_PHY_TX_PAPR_BPSK_MAX_PWR_IN_OTP  (0)
+#define WIFI_PHY_TX_PAPR_QPSK_MAX_PWR_IN_OTP  (0)
+#define WIFI_PHY_TX_PAPR_16QAM_MAX_PWR_IN_OTP (0)
+#define WIFI_PHY_TX_PAPR_64QAM_MAX_PWR_IN_OTP (0)
+
+/* if any setting is not set => we need to define CONFIG_SELF_BOARD */
+#define CUSTOM_OTP_BOARD_SETTINGS                                          \
+	(!ANA_FBGR_SETTING_IN_OTP | !ANA_CBGR_SETTING_IN_OTP |                 \
+	 !XTAL_CALIBRATION_IN_OTP | !RC40_CALIBRATION_IN_OTP |                 \
+	 !WUL3_DELAY_IN_OTP | !SOC_MODEL_DV_IN_OTP | !ANA_CLK40M_FREQ_IN_OTP | \
+	 !ANA_XTAL_INIT_DELAY_IN_OTP | !ANA_XTAL_EN_DELAY_IN_OTP |             \
+	 !WIFI_PHY_TX_65MBPS_PAPR_INC_IN_OTP | !ANA_TXRF_PA_ICT_MAX_PWR_IN_OTP |    \
+	 !ANA_TXRF_PA_PWC_MAX_PWR_IN_OTP | !WIFI_PHY_TX_SCALE_MAX_PWR_IN_OTP |      \
+	 !WIFI_PHY_TX_PAPR_BPSK_MAX_PWR_IN_OTP | !WIFI_PHY_TX_PAPR_QPSK_MAX_PWR_IN_OTP | \
+	 !WIFI_PHY_TX_PAPR_16QAM_MAX_PWR_IN_OTP | !WIFI_PHY_TX_PAPR_64QAM_MAX_PWR_IN_OTP)
+
+typedef struct board_settings_t board_settings_t;
+extern board_settings_t        *board;
+
+/* NO BOARD */
+extern board_settings_t BOARD_NONE;
+/* T3.3 */
+extern board_settings_t BOARD_TITAN_v1p0_T33_01;
+extern board_settings_t BOARD_TITAN_v1p0_T33_02;
+extern board_settings_t BOARD_TITAN_v1p0_T33_03;
+extern board_settings_t BOARD_TITAN_v1p0_T33_04;
+extern board_settings_t BOARD_TITAN_v1p0_T33_05;
+extern board_settings_t BOARD_TITAN_v1p0_T33_06;
+extern board_settings_t BOARD_TITAN_v1p0_T33_07;
+extern board_settings_t BOARD_TITAN_v1p0_T33_08;
+extern board_settings_t BOARD_TITAN_v1p0_T33_09;
+extern board_settings_t BOARD_TITAN_v1p0_T33_10;
+extern board_settings_t BOARD_TITAN_v1p0_T33_11;
+extern board_settings_t BOARD_TITAN_v1p0_T33_12;
+extern board_settings_t BOARD_TITAN_v1p0_T33_13;
+extern board_settings_t BOARD_TITAN_v1p0_T33_14;
+extern board_settings_t BOARD_TITAN_v1p0_T33_15;
+extern board_settings_t BOARD_TITAN_v1p0_T33_16;
+extern board_settings_t BOARD_TITAN_v1p0_T33_17;
+extern board_settings_t BOARD_TITAN_v1p0_T33_18;
+extern board_settings_t BOARD_TITAN_v1p0_T33_19;
+extern board_settings_t BOARD_TITAN_v1p0_T33_20;
+/* X33 */
+extern board_settings_t BOARD_TITAN_v1p0_X33_01;
+extern board_settings_t BOARD_TITAN_v1p0_X33_02;
+extern board_settings_t BOARD_TITAN_v1p0_X33_03;
+extern board_settings_t BOARD_TITAN_v1p0_X33_04;
+extern board_settings_t BOARD_TITAN_v1p0_X33_05;
+extern board_settings_t BOARD_TITAN_v1p0_X33_06;
+extern board_settings_t BOARD_TITAN_v1p0_X33_07;
+extern board_settings_t BOARD_TITAN_v1p0_X33_08;
+extern board_settings_t BOARD_TITAN_v1p0_X33_09;
+extern board_settings_t BOARD_TITAN_v1p0_X33_10;
+extern board_settings_t BOARD_TITAN_v1p0_X33_11;
+extern board_settings_t BOARD_TITAN_v1p0_X33_12;
+extern board_settings_t BOARD_TITAN_v1p0_X33_13;
+extern board_settings_t BOARD_TITAN_v1p0_X33_14;
+extern board_settings_t BOARD_TITAN_v1p0_X33_15;
+extern board_settings_t BOARD_TITAN_v1p0_X33_16;
+extern board_settings_t BOARD_TITAN_v1p0_X33_17;
+extern board_settings_t BOARD_TITAN_v1p0_X33_18;
+extern board_settings_t BOARD_TITAN_v1p0_X33_19;
+extern board_settings_t BOARD_TITAN_v1p0_X33_20;
+/* I1.8 */
+extern board_settings_t BOARD_TITAN_v1p0_I18_01;
+extern board_settings_t BOARD_TITAN_v1p0_I18_02;
+extern board_settings_t BOARD_TITAN_v1p0_I18_03;
+extern board_settings_t BOARD_TITAN_v1p0_I18_04;
+extern board_settings_t BOARD_TITAN_v1p0_I18_05;
+extern board_settings_t BOARD_TITAN_v1p0_I18_06;
+extern board_settings_t BOARD_TITAN_v1p0_I18_07;
+extern board_settings_t BOARD_TITAN_v1p0_I18_08;
+extern board_settings_t BOARD_TITAN_v1p0_I18_09;
+extern board_settings_t BOARD_TITAN_v1p0_I18_10;
+extern board_settings_t BOARD_TITAN_v1p0_I18_11;
+extern board_settings_t BOARD_TITAN_v1p0_I18_12;
+extern board_settings_t BOARD_TITAN_v1p0_I18_13;
+extern board_settings_t BOARD_TITAN_v1p0_I18_14;
+extern board_settings_t BOARD_TITAN_v1p0_I18_15;
+extern board_settings_t BOARD_TITAN_v1p0_I18_16;
+extern board_settings_t BOARD_TITAN_v1p0_I18_17;
+extern board_settings_t BOARD_TITAN_v1p0_I18_18;
+extern board_settings_t BOARD_TITAN_v1p0_I18_19;
+extern board_settings_t BOARD_TITAN_v1p0_I18_20;
+/* B1.8 */
+extern board_settings_t BOARD_TITAN_v1p0_B18_05;
+extern board_settings_t BOARD_TITAN_v1p0_B18_06;
+extern board_settings_t BOARD_TITAN_v1p0_B18_09;
+extern board_settings_t BOARD_TITAN_v1p0_B18_12;
+extern board_settings_t BOARD_TITAN_v1p0_B18_14;
+/* P3.3 */
+extern board_settings_t BOARD_TITAN_v1p0_P33_01;
+extern board_settings_t BOARD_TITAN_v1p0_P33_02;
+extern board_settings_t BOARD_TITAN_v1p0_P33_03;
+extern board_settings_t BOARD_TITAN_v1p0_P33_04;
+extern board_settings_t BOARD_TITAN_v1p0_P33_05;
+extern board_settings_t BOARD_TITAN_v1p0_P33_06;
+extern board_settings_t BOARD_TITAN_v1p0_P33_07;
+extern board_settings_t BOARD_TITAN_v1p0_P33_08;
+extern board_settings_t BOARD_TITAN_v1p0_P33_09;
+extern board_settings_t BOARD_TITAN_v1p0_P33_10;
+extern board_settings_t BOARD_TITAN_v1p0_P33_11;
+extern board_settings_t BOARD_TITAN_v1p0_P33_12;
+extern board_settings_t BOARD_TITAN_v1p0_P33_13;
+extern board_settings_t BOARD_TITAN_v1p0_P33_14;
+extern board_settings_t BOARD_TITAN_v1p0_P33_15;
+extern board_settings_t BOARD_TITAN_v1p0_P33_16;
+extern board_settings_t BOARD_TITAN_v1p0_P33_17;
+extern board_settings_t BOARD_TITAN_v1p0_P33_18;
+extern board_settings_t BOARD_TITAN_v1p0_P33_19;
+extern board_settings_t BOARD_TITAN_v1p0_P33_20;
+extern board_settings_t BOARD_TITAN_v1p0_P33_21;
+extern board_settings_t BOARD_TITAN_v1p0_P33_22;
+extern board_settings_t BOARD_TITAN_v1p0_P33_23;
+extern board_settings_t BOARD_TITAN_v1p0_P33_24;
+extern board_settings_t BOARD_TITAN_v1p0_P33_25;
+/* L3.3 */
+extern board_settings_t BOARD_TITAN_v1p0_L33_01;
+extern board_settings_t BOARD_TITAN_v1p0_L33_02;
+extern board_settings_t BOARD_TITAN_v1p0_L33_03;
+extern board_settings_t BOARD_TITAN_v1p0_L33_04;
+extern board_settings_t BOARD_TITAN_v1p0_L33_05;
+extern board_settings_t BOARD_TITAN_v1p0_L33_06;
+extern board_settings_t BOARD_TITAN_v1p0_L33_07;
+extern board_settings_t BOARD_TITAN_v1p0_L33_08;
+extern board_settings_t BOARD_TITAN_v1p0_L33_09;
+extern board_settings_t BOARD_TITAN_v1p0_L33_10;
+extern board_settings_t BOARD_TITAN_v1p0_L33_11;
+extern board_settings_t BOARD_TITAN_v1p0_L33_12;
+extern board_settings_t BOARD_TITAN_v1p0_L33_13;
+extern board_settings_t BOARD_TITAN_v1p0_L33_14;
+extern board_settings_t BOARD_TITAN_v1p0_L33_15;
+extern board_settings_t BOARD_TITAN_v1p0_L33_16;
+extern board_settings_t BOARD_TITAN_v1p0_L33_17;
+extern board_settings_t BOARD_TITAN_v1p0_L33_18;
+extern board_settings_t BOARD_TITAN_v1p0_L33_19;
+extern board_settings_t BOARD_TITAN_v1p0_L33_20;
+extern board_settings_t BOARD_TITAN_v1p0_L33_21;
+extern board_settings_t BOARD_TITAN_v1p0_L33_22;
+extern board_settings_t BOARD_TITAN_v1p0_L33_23;
+extern board_settings_t BOARD_TITAN_v1p0_L33_24;
+extern board_settings_t BOARD_TITAN_v1p0_L33_25;
+extern board_settings_t BOARD_TITAN_v1p0_L33_26;
+extern board_settings_t BOARD_TITAN_v1p0_L33_27;
+extern board_settings_t BOARD_TITAN_v1p0_L33_28;
+extern board_settings_t BOARD_TITAN_v1p0_L33_29;
+extern board_settings_t BOARD_TITAN_v1p0_L33_30;
+extern board_settings_t BOARD_TITAN_v1p0_L33_31;
+extern board_settings_t BOARD_TITAN_v1p0_L33_32;
+extern board_settings_t BOARD_TITAN_v1p0_L33_33;
+extern board_settings_t BOARD_TITAN_v1p0_L33_34;
+extern board_settings_t BOARD_TITAN_v1p0_L33_35;
+extern board_settings_t BOARD_TITAN_v1p0_L33_36;
+extern board_settings_t BOARD_TITAN_v1p0_L33_37;
+extern board_settings_t BOARD_TITAN_v1p0_L33_38;
+extern board_settings_t BOARD_TITAN_v1p0_L33_39;
+extern board_settings_t BOARD_TITAN_v1p0_L33_40;
+/* A1.8 */
+extern board_settings_t BOARD_TITAN_v1p0_A18_02;
+/* R3.3 */
+extern board_settings_t BOARD_TITAN_v1p0_R33_01;
+extern board_settings_t BOARD_TITAN_v1p0_R33_02;
+extern board_settings_t BOARD_TITAN_v1p0_R33_03;
+extern board_settings_t BOARD_TITAN_v1p0_R33_04;
+extern board_settings_t BOARD_TITAN_v1p0_R33_05;
+extern board_settings_t BOARD_TITAN_v1p0_R33_06;
+extern board_settings_t BOARD_TITAN_v1p0_R33_07;
+extern board_settings_t BOARD_TITAN_v1p0_R33_08;
+extern board_settings_t BOARD_TITAN_v1p0_R33_09;
+extern board_settings_t BOARD_TITAN_v1p0_R33_10;
+extern board_settings_t BOARD_TITAN_v1p0_R33_11;
+extern board_settings_t BOARD_TITAN_v1p0_R33_12;
+extern board_settings_t BOARD_TITAN_v1p0_R33_13;
+extern board_settings_t BOARD_TITAN_v1p0_R33_14;
+extern board_settings_t BOARD_TITAN_v1p0_R33_15;
+extern board_settings_t BOARD_TITAN_v1p0_R33_16;
+extern board_settings_t BOARD_TITAN_v1p0_R33_17;
+extern board_settings_t BOARD_TITAN_v1p0_R33_18;
+extern board_settings_t BOARD_TITAN_v1p0_R33_19;
+extern board_settings_t BOARD_TITAN_v1p0_R33_20;
+extern board_settings_t BOARD_TITAN_v1p0_R33_21;
+extern board_settings_t BOARD_TITAN_v1p0_R33_26;
+extern board_settings_t BOARD_TITAN_v1p0_R33_27;
+extern board_settings_t BOARD_TITAN_v1p0_R33_29;
+extern board_settings_t BOARD_TITAN_v1p0_R33_30;
+extern board_settings_t BOARD_TITAN_v1p0_R33_33;
+extern board_settings_t BOARD_TITAN_v1p0_R33_36;
+extern board_settings_t BOARD_TITAN_v1p0_R33_38;
+extern board_settings_t BOARD_TITAN_v1p0_R33_39;
+extern board_settings_t BOARD_TITAN_v1p0_R33_42;
+extern board_settings_t BOARD_TITAN_v1p0_AN_01;
+extern board_settings_t BOARD_TITAN_v1p0_AN_02;
+extern board_settings_t BOARD_TITAN_v1p0_AN_03;
+extern board_settings_t BOARD_TITAN_v1p0_AN_04;
+extern board_settings_t BOARD_TITAN_v1p0_AN_05;
+
+#endif /* UB_BOARD_SETTINGS_H */

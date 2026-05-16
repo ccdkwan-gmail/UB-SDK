@@ -1,0 +1,11 @@
+Partition Name,Partition Type,Partition SubType,Header Start Address (Hex),Image Start Address (Hex),Size (Hex),Attributes,CPU Target,Bootable
+bl0,bootloader,,0x50000,0x80000,0x11000,,cpu0,flash
+app_0,app,slot0,0x54000,0x0,0x51000,main,cpu0,flash
+app_1,app,slot0,0x56000,0x57000,0x11000,mini,cpu0,flash
+app_2,app,slot1,0x55000,0xA0000,0x51000,main,cpu0,flash
+app_3,app,slot1,0x67000,0x68000,0x11000,mini,cpu0,flash
+pkey0,data,,0x52000,,0x1000,,,
+mbist,data,,0x51000,,0x1000,,,
+cpu0_hdr,data,,0x53000,,0x1000,,cpu0,
+provdata,data,,0x78000,,0x1000,,,
+userdata,data,,0x79000,,0x5000,,,

@@ -1,0 +1,21 @@
+message(STATUS "Compiler ID: ${CMAKE_C_COMPILER_ID}")
+
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+    message(STATUS "Detected GCC compiler.")
+elseif(CMAKE_C_COMPILER_ID STREQUAL "IAR")
+    message(STATUS "Detected IAR compiler.")
+    set(EXEC_EXT ".elf")
+elseif(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+    message(STATUS "Detected CLANG compiler.")
+    set(EXEC_EXT ".elf")
+else()
+    message(STATUS "Unknown compiler: ${CMAKE_C_COMPILER_ID}")
+endif()
+
+if(DEFINED CONFIG_CPU1)
+    list(APPEND TOOLCHAIN_FLAGS "rv32imacf_zicsr")
+else()
+    list(APPEND TOOLCHAIN_FLAGS "rv32imc_zicsr")
+endif()
+
+list(APPEND CMN_COMP_FLAGS -march=${TOOLCHAIN_FLAGS})

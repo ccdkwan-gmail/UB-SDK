@@ -1,0 +1,148 @@
+
+if(NOT DEFINED CONFIG_SPI_W6100_CLK_DIV)
+   set(CONFIG_SPI_W6100_CLK_DIV 0)
+endif()
+
+if(NOT DEFINED CONFIG_ADI_RF)
+   set(CONFIG_ADI_RF false)
+endif()
+
+if(NOT DEFINED CONFIG_INIT_ADI_RF)
+   set(CONFIG_INIT_ADI_RF false)
+endif()
+
+if(NOT DEFINED CONFIG_ADI_AUTOMATIC_CALIBRATION)
+   set(CONFIG_ADI_AUTOMATIC_CALIBRATION false)
+endif()
+
+if(NOT DEFINED CONFIG_ADI_CMOS_INTERFACE)
+   set(CONFIG_ADI_CMOS_INTERFACE false)
+endif()
+
+if(NOT DEFINED CONFIG_EVAL_USE_ADI)
+   set(CONFIG_EVAL_USE_ADI false)
+endif()
+
+if(NOT DEFINED CONFIG_TITAN_BOARD)
+   set(CONFIG_TITAN_BOARD "BOARD_NONE")
+endif()
+
+if(NOT DEFINED CONFIG_BSP_INIT_XTAL)
+   set(CONFIG_BSP_INIT_XTAL false)
+endif()
+
+if(NOT DEFINED CONFIG_BSP_USE_XTAL)
+   set(CONFIG_BSP_USE_XTAL false)
+endif()
+
+if(NOT DEFINED CONFIG_HW_REGS_IN_LD)
+   set(CONFIG_HW_REGS_IN_LD false)
+endif()
+
+if(NOT DEFINED CONFIG_ROM_TARGETS_AVAILABLE)
+   set(CONFIG_ROM_TARGETS_AVAILABLE false)
+endif()
+
+if(${CONFIG_ROM_TARGETS_AVAILABLE})
+   if(NOT DEFINED CONFIG_ROM_DIR)
+      set(CONFIG_ROM_DIR ${ROM_DIR})
+   endif()
+endif()
+
+if(${CONFIG_ROM_TARGETS_AVAILABLE})
+   if(NOT DEFINED CONFIG_ROM_VERSION)
+      get_rom_version(rom_version) # if not defined => set rom version of CONFIG_ROM_DIR manually
+      set(CONFIG_ROM_VERSION ${rom_version})
+   endif()
+endif()
+
+if(NOT DEFINED CONFIG_ROM_SCRIPTS_DIR)
+   set(CONFIG_ROM_SCRIPTS_DIR ${CONFIG_ROM_DIR}/scripts)
+endif()
+
+if(NOT ${CONFIG_ROM_TARGETS_AVAILABLE})
+   set(CONFIG_ROM_VERSION)
+   set(CONFIG_ROM_SCRIPTS_DIR)
+endif()
+
+if(NOT DEFINED CONFIG_NETWORK_MULTICAST_TX_OPTIONS)
+   set(CONFIG_NETWORK_MULTICAST_TX_OPTIONS 0)
+
+   if(DEFINED CONFIG_ROM_VERSION)
+      if(${CONFIG_ROM_VERSION} GREATER 2.0)
+         set(CONFIG_NETWORK_MULTICAST_TX_OPTIONS 1)
+      endif()
+   endif()
+else()
+   # sanity checker on this flag because it is present in 2 menus and we need to check choice validity outside menu
+   if((${CONFIG_ROM_TARGETS_AVAILABLE}) AND(DEFINED CONFIG_ROM_VERSION))
+      if(${CONFIG_ROM_VERSION} EQUAL 2.0)
+         set(CONFIG_NETWORK_MULTICAST_TX_OPTIONS 0)
+      endif()
+   endif()
+endif()
+
+if(NOT DEFINED CONFIG_NETWORK_POOLS_IN_PORT)
+   set(CONFIG_NETWORK_POOLS_IN_PORT 0)
+
+   if(DEFINED CONFIG_ROM_VERSION)
+      if(${CONFIG_ROM_VERSION} GREATER 2.0)
+         set(CONFIG_NETWORK_POOLS_IN_PORT 1)
+      endif()
+   endif()
+else()
+   # sanity checker on this flag because it is present in 2 menus and we need to check choice validity outside menu
+   if(${CONFIG_ROM_TARGETS_AVAILABLE} AND(DEFINED CONFIG_ROM_VERSION))
+      if(${CONFIG_ROM_VERSION} EQUAL 2.0)
+         set(CONFIG_NETWORK_POOLS_IN_PORT 0)
+      endif()
+   endif()
+endif()
+
+if(NOT DEFINED CONFIG_RMEM_EN)
+   set(CONFIG_RMEM_EN false)
+endif()
+
+if(NOT DEFINED CONFIG_RMEM_DIRECT_ACCESS)
+   set(CONFIG_RMEM_DIRECT_ACCESS false)
+endif()
+
+if(NOT DEFINED CONFIG_FLASH_ENCRYPTION_SUPPORT_EN)
+   set(CONFIG_FLASH_ENCRYPTION_SUPPORT_EN false)
+endif()
+
+if(NOT DEFINED CONFIG_FLASH_ENCRYPTED)
+   set(CONFIG_FLASH_ENCRYPTED false)
+endif()
+
+if(NOT DEFINED CONFIG_SELF_ADDR)
+   set(CONFIG_SELF_ADDR 0xccccbbbbaaaa)
+endif()
+
+if(NOT DEFINED CONFIG_AP_MODE_SSID)
+   set(CONFIG_AP_MODE_SSID "Ubilite-Titan")
+endif()
+
+if(NOT DEFINED CONFIG_AP_MODE_PASSPHRASE)
+   set(CONFIG_AP_MODE_PASSPHRASE "titan123")
+endif()
+
+if(NOT DEFINED CONFIG_AP_MODE_CHANNEL)
+   set(CONFIG_AP_MODE_CHANNEL 1)
+endif()
+
+if(NOT DEFINED CONFIG_SECURE_BOOT)
+   set(CONFIG_SECURE_BOOT false)
+endif()
+
+if(NOT DEFINED CONFIG_BOOTROM_LOADER_EN)
+   set(CONFIG_BOOTROM_LOADER_EN false)
+endif()
+
+if(NOT DEFINED CONFIG_CPU_NUM)
+   set(CONFIG_CPU_NUM 0)
+endif()
+
+if(NOT DEFINED CONFIG_CPU)
+   set(CONFIG_CPU "cpu0")
+endif()

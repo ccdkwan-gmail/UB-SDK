@@ -1,0 +1,627 @@
+mainmenu "Ubilite development Framework Configuration" 
+
+menu "Build Options"
+    source "build_opts/build_opts.kconfig"
+
+    config STACK_SIZE
+    int "Stack size"
+    range 256 8192
+    default 4096
+
+    config UB_INIT_STACK
+    bool "Initialize stack areas"
+    default y
+endmenu
+
+menu "Framework"
+    config QF_EN
+    bool "Enable QF"
+    default y
+
+    config PUBSUB_EN
+    bool "Use Publish/Subscribe"
+    default y
+endmenu
+
+menu "Bootloader"
+    config BL_AVAILABLE
+    bool "Enable Bootloader"
+    default y
+
+endmenu
+
+    config XIP_EN
+    bool
+    default n
+
+menu "Traffic Layers"
+
+    config NETWORK_EN
+    depends on QF_EN
+    bool "Network"
+    default y
+
+    menu "Network configuration"
+        depends on NETWORK_EN
+    
+        config NETWORK_RAW_EN
+        depends on NETWORK_EN
+        bool "RAW EN"
+        default y
+
+        config NETWORK_ARP_EN
+        depends on NETWORK_EN
+        bool "ARP EN"
+        default y
+
+        config NETWORK_IPV4_EN
+        depends on NETWORK_EN
+        bool "IPV4 EN"
+        default y
+
+        config NETWORK_ICMP_EN
+        depends on NETWORK_EN
+        bool "ICMP EN"
+        default y
+
+        config NETWORK_UDP_EN
+        depends on NETWORK_EN
+        bool "UDP EN"
+        default y
+
+        config NETWORK_TCP_EN
+        depends on NETWORK_EN
+        bool "TCP EN"
+        default y
+
+        config NETWORK_AUTOIP_EN
+        depends on NETWORK_EN && NETWORK_ARP_EN && NETWORK_IPV4_EN
+        bool "AUTO IP EN"
+        default y
+
+        config NETWORK_DHCP_EN
+        depends on NETWORK_EN && NETWORK_UDP_EN
+        bool "DHCP EN"
+        default y
+
+        config NETWORK_DHCPS_EN
+        depends on NETWORK_EN && NETWORK_UDP_EN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+        bool "DHCPS EN"
+        select NETWORK_DHCPS_TIMER
+        default n
+
+        config NETWORK_DHCPS_TIMER
+        depends on NETWORK_DHCPS_EN
+        bool
+        default y
+
+        config NETWORK_DNS_EN
+        depends on NETWORK_EN
+        bool
+        default n
+
+        config PPP_SUPPORT_EN
+        depends on NETWORK_EN
+        bool
+        default n
+
+        config NETWORK_IGMP_EN
+        depends on NETWORK_EN
+        bool
+        default n
+
+        config NETWORK_IPV6_EN
+        depends on NETWORK_EN
+        bool
+        default n
+
+        config NETWORK_ICMP6_EN
+        depends on NETWORK_EN && NETWORK_IPV6_EN
+        bool
+        default n
+
+        config NETWORK_IPV6_DHCP6_EN
+        depends on NETWORK_EN && NETWORK_IPV6_EN
+        bool
+        default n
+
+        config NETWORK_IPV6_REASS_EN
+        depends on NETWORK_EN && NETWORK_IPV6_EN
+        bool
+         default n
+
+        config NETWORK_IPV6_AUTOCONFIG_EN
+        depends on NETWORK_EN && NETWORK_IPV6_EN
+        bool
+        default n
+
+        config NETWORK_IPV6_MLD_EN
+        depends on NETWORK_EN && NETWORK_IPV6_EN
+        bool
+        default n
+
+        config NETWORK_MULTICAST_TX_OPTIONS
+        depends on NETWORK_EN
+        bool "NETWORK_MULTICAST_TX_OPTIONS (Option overriden when ROM is available)"
+        default n
+
+        config NETWORK_POOLS_IN_PORT
+        depends on NETWORK_EN
+        bool "NETWORK_POOLS_IN_PORT (Option overriden when ROM is available)"
+        default n
+        
+    endmenu
+
+    config BRIDGE_EN
+    depends on QF_EN
+    bool "Bridge"
+    default n
+
+    config WIZNET_EN
+    depends on QF_EN
+    bool "WIZNET"
+    default n
+
+    config HOST_EN
+    bool
+    default n
+
+    config HOST_AT_EN
+    bool
+    default n
+
+    config HOST_UB_EN
+    bool
+    default n
+
+    config HOST_UB_UART_EN
+    bool
+    default n
+
+    # Constants
+    config PROTO_SPI_SINGLE_FULL
+    int 
+    default 1
+
+    config PROTO_SPI_DUAL_HALF
+    int 
+    default 2
+
+    config PROTO_SPI_QUAD_HALF
+    int 
+    default 3
+
+    config PROTO_UART
+    int 
+    default 4
+
+endmenu
+
+# Constants
+config PROTO_MODE_MASTER
+int 
+default 1
+
+config PROTO_MODE_SLAVE
+int 
+default 0
+
+menu "Wi-Fi MAC layer"
+
+    config MAC_LAYER_EN
+    bool "Enable MAC Layer"
+    default n if !QF_EN
+    default y if QF_EN
+
+menu "MAC features"
+
+    depends on MAC_LAYER_EN
+
+    config PROVISION_EN
+    bool "PROVISION_EN"
+    depends on NETWORK_EN
+    default y
+
+    config OWE_EN
+    depends on RSNA_EN
+    select PMF_EN
+    bool "OWE_EN"
+    default n
+
+    config FineTimingMsmtInitActivated
+    bool
+    default n
+
+    config TRAFFIC_GEN_EN
+    bool
+    default n
+
+    config DPP_EN
+    bool
+    default n
+
+    config WPS_EN
+    bool
+    default n    
+    # constants
+    config WPS_ROLE_ENROLLEE
+    int
+    default 0
+
+    config WPS_ROLE_REGISTRAR
+    int
+    default 1
+
+    config POWER_STATES_EN
+    bool "POWER_STATES_EN"
+    default y
+
+    config POWER_DTIM
+    depends on PS_EN
+    bool "POWER_DTIM"
+    default y
+
+    config PS_EN
+    bool "PS_EN"
+    default y
+
+    config AP_MODE_EN
+    bool "AP mode"
+    default n
+    
+    config 80211OP_MODE
+    string
+    default "op_sta" if !AP_MODE_EN
+    default "op_ap" if AP_MODE_EN
+
+    config RSNA_EN
+    bool "RSNA_EN"
+    default y
+
+    config SAE_EN
+    depends on RSNA_EN && !AP_MODE_EN
+    select PMF_EN
+    bool "SAE_EN"
+    default y
+
+    config PMF_EN
+    depends on RSNA_EN
+    bool "PMF_EN"
+    default y
+
+    config HT_EN
+    bool "HT_EN"
+    select QOS_EN
+    default n
+
+    config QOS_EN
+    bool "QOS_EN"
+    default y
+
+    config CCMP256_EN
+    bool "CCMP256_EN"
+    default n
+
+    config PEER_ALIVE_DETECTOR_EN
+    bool "PEER_ALIVE_DETECTOR_EN"
+    default y
+
+    config SME_EN
+    bool "SME_EN"
+    default y
+
+    config SME_JOIN_EN
+    bool "SME_JOIN_EN"
+    default y
+
+    config SYNC_EN
+    bool "SYNC_EN"
+    default y
+
+    config SYNC_JOIN_EN
+    bool "SYNC_JOIN_EN"
+    default y
+
+    config ASSOC_EN
+    bool "ASSOC_EN"
+    default y
+
+    config AUTH_EN
+    bool "AUTH_EN"
+    default y
+
+    config RX_EN
+    bool "RX_EN"
+    default y
+
+    config RX_AGG
+    depends on RX_EN
+    bool "RX_AGG"
+    default y
+
+    config RX_DEFRAG
+    depends on RX_EN
+    bool "RX_DEFRAG"
+    default y
+
+    config TX_EN
+    bool "TX_EN"
+    default y
+
+    config TX_AGG
+    depends on TX_EN
+    bool "TX_AGG"
+    default y
+
+    config TX_SHGI
+    depends on TX_EN
+    bool "TX_SHGI"
+    default y
+
+    config MODE11G_EN
+    bool "MODE11G_EN"
+    default y
+
+    config RATE_ADAPT_EN
+    bool "RATE_ADAPT_EN"
+    default y
+
+    config PMK_CACHING
+    depends on RSNA_EN && OWE_EN
+    bool "PMK_CACHING"
+    default y
+
+    config RTS_CTS_EN
+    bool "RTS_CTS_EN"
+    default n
+
+    config BssMaxIdleIndicationByNonAPSTA
+    bool "BssMaxIdleIndicationByNonAPSTA"
+    default n
+
+    config WirelessManagementImplemented
+    bool "WIRELESS_MANAGEMENT_IMPLEMENTED"
+    default y
+
+    config TS_EN
+    depends on WMM_IMPLEMENTED
+    bool "TS_EN"
+    default n
+
+    config RadioMeasurementImplemented
+    bool "RADIO_MEASUREMENT_IMPLEMENTED"
+    default n
+
+    config RejectUnadmittedTraffic
+    bool "REJECT_UNADMITTED_TRAFFIC"
+    default n
+
+    config ShortSlotTimeOptionActivated
+    bool "SHORT_SLOT_TIME_OPTION_ACTIVATED"
+    default n
+
+    config ExtendedChannelSwitchActivated
+    bool "EXTENDED_CHANNEL_SWITCH_ACTIVATED"
+    default n
+
+    config HOSTAP_EN
+    bool "HOST_AP"
+    default n
+
+    config FBUF_SW
+    bool "FBUF_SW"
+    default n
+    
+    config RSNASAESync
+    int  "RSNA SAE Sync"
+    default 5
+
+    config AssociationResponseTimeout
+    int  "ASSOCIATION_RESPONSE_TIMEOUT"
+    default 2000
+
+    config AuthenticationResponseTimeout
+    int  "AUTHENTICATION_RESPONSE_TIMEOUT"
+    default 2000
+
+    config ADDBAResponseTimeout
+    int  "ADDBA_RESPONSE_TIMEOUT"
+    default 5000
+
+    config MaxTransmitMSDULifetime
+    int  "MAX_TRANSMIT_MSDU_LIFETIME"
+    default 512
+
+# deduced without user interface
+    config QRCODEGEN_EN
+    bool 
+    depends on DPP_EN
+    default y
+
+    config SA_Query_EN
+    bool
+    depends on RSNA_EN && PMF_EN
+    default y
+
+    config BIP_EN
+    bool
+    depends on RSNA_EN && PMF_EN
+    default y
+
+    config WMM_IMPLEMENTED
+    bool 
+    depends on QOS_EN
+    default y
+
+    config BLOCK_ACK_EN
+    bool
+    depends on HT_EN
+    default y
+
+    config RM_EN
+    bool
+    depends on RadioMeasurementImplemented
+    default y
+
+    # always off
+    config UAPSD_IMPLEMENTED
+    bool
+    default n
+    
+    # always off
+    config ETH_80211_PSEUDO_BRIDGE_EN
+    bool
+    default n
+
+    # always off -> feature not yet fully implemented
+    config SPI_MASTER_TRANS_EN
+    bool
+    default n
+    
+    # always off -> feature not yet fully implemented
+    config SPI_SLAVE_TRANS_EN
+    bool
+    default n
+endmenu
+endmenu
+
+# keep spi ctrl always on
+config SPI_CTRL_EN
+bool 
+default y
+
+config CPU_INTERRUPTS_EN
+bool
+default y
+
+menu "Timer Settings"
+choice
+    prompt "Timer Source"
+    default TIMER_SOURCE_QP_TIMER
+
+config TIMER_SOURCE_QP_TIMER
+    depends on QF_EN
+    bool "QP Timer"
+
+config TIMER_SOURCE_CPU_TIMER
+    bool "CPU Timer"
+
+config TIMER_SOURCE_HWMAC_TIMER
+    depends on MAC_LAYER_EN
+    bool "HWMAC Timer"
+
+config TIMER_SOURCE_DP_TIMER
+    depends on MAC_LAYER_EN
+    bool "DP Timer"
+endchoice
+
+config TIMER_SOURCE
+    int
+    default QP_TIMER if TIMER_SOURCE_QP_TIMER
+    default CPU_TIMER if TIMER_SOURCE_CPU_TIMER
+    default HWMAC_TIMER if TIMER_SOURCE_HWMAC_TIMER
+    default DP_TIMER if TIMER_SOURCE_DP_TIMER
+
+    # constants
+    config QP_TIMER
+    int
+    default 0
+
+    config CPU_TIMER
+    int
+    default 1
+
+    config HWMAC_TIMER
+    int
+    default 2
+
+    config DP_TIMER
+    int
+    default 3
+
+    # Conditional menu for selecting a ticker timer when QP Timer is selected
+    choice
+        prompt "Ticker Timer Source"
+        depends on TIMER_SOURCE_QP_TIMER
+
+        config TICKER_TIMER_CPU
+            bool "CPU Timer"
+            depends on !TIMER_SOURCE_CPU_TIMER
+
+        config TICKER_TIMER_HWMAC
+            bool "HWMAC Timer"
+            depends on !TIMER_SOURCE_HWMAC_TIMER
+
+        config TICKER_TIMER_DP
+            bool "DP Timer"
+            depends on !TIMER_SOURCE_DP_TIMER
+    endchoice
+
+    config TICKER_TIMER_SOURCE
+    int
+    default CPU_TIMER if TICKER_TIMER_CPU
+    default HWMAC_TIMER if TICKER_TIMER_HWMAC
+    default DP_TIMER if TICKER_TIMER_DP
+endmenu
+
+menu "UART Settings"
+    config UART_BAUD_RATE
+    int "UART_BAUD_RATE"
+    default 115200
+endmenu
+
+menu "User Interface"
+
+    config UART_CMD_EN
+    bool "Display menus"
+    default y
+
+    config EVAL_RATE_SELECT_EN
+    depends on UART_CMD_EN
+    bool "Rate select menu"
+    default n
+
+    config EVAL_SWITCH_EN
+    depends on UART_CMD_EN
+    bool "Slot switch menu"
+    default n
+
+    config EVAL_SYNC_EN 
+    depends on UART_CMD_EN && SYNC_EN
+    bool "Sync menu" 
+    default n
+
+    config EVAL_AUTH_EN 
+    depends on UART_CMD_EN && AUTH_EN
+    bool "Auth menu" 
+    default n
+
+    config EVAL_ASSOC_EN 
+    depends on UART_CMD_EN && ASSOC_EN
+    bool "Assoc menu" 
+    default n
+
+    config EVAL_RATE_ADAPT_EN 
+    depends on UART_CMD_EN && RATE_ADAPT_EN
+    bool "Rate adapt menu" 
+    default n
+
+    config EVAL_MODE11G_EN 
+    depends on UART_CMD_EN && MODE11G_EN
+    bool "MODE11G menu" 
+    default n
+
+    config EVAL_HT_EN 
+    depends on UART_CMD_EN && HT_EN
+    bool "HT menu" 
+    default n
+
+endmenu
+
+config ASSERT_EN
+bool
+default n
+
+config OTA_EN
+bool
+default n

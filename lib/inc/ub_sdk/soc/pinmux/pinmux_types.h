@@ -1,0 +1,127 @@
+#ifndef PINMUX_TYPES_H
+#define PINMUX_TYPES_H
+
+#include <stdint.h>
+
+/**
+ * @brief Pinmux I/O modes.
+ *
+ */
+typedef enum {
+	PMUX_IO_MODE_INPUT,
+	PMUX_IO_MODE_INPUT_PULLUP,
+	PMUX_IO_MODE_INPUT_PULLDOWN,
+	PMUX_IO_MODE_OUTPUT,
+	PMUX_IO_MODE_OUTPUT_PULLUP,
+	PMUX_IO_MODE_OUTPUT_PULLDOWN,
+
+	PMUX_IO_MODE_NUM
+} pmux_io_mode_t;
+
+/**
+ * @brief Pinmux peripheral modes (one of PMUX_LL_*_PER*).
+ *
+ */
+typedef uint8_t pmux_per_mode_t;
+
+/*
+ * PMUX_LL_[PIN_NUM]_[PERO, PERI]_MODE_[PIN_MODE]
+ * PERO: Peripheral Output
+ * PERI: Peripheral Input
+ */
+
+#define PMUX_LL_0_PERO_MODE_USPI_CLK (0)
+#define PMUX_LL_0_PERI_MODE_USPI_CLK (0)
+#define PMUX_LL_0_PERO_MODE_GPIO_2   (1)
+#define PMUX_LL_0_PERI_MODE_GPIO_2   (1)
+
+#define PMUX_LL_1_PERO_MODE_USPI_SS (0)
+#define PMUX_LL_1_PERI_MODE_USPI_SS (0)
+#define PMUX_LL_1_PERO_MODE_GPIO_3  (1)
+#define PMUX_LL_1_PERI_MODE_GPIO_3  (1)
+
+#define PMUX_LL_2_PERO_MODE_USPI_IO_0 (0)
+#define PMUX_LL_2_PERI_MODE_USPI_IO_0 (0)
+#define PMUX_LL_2_PERO_MODE_GPIO_4    (1)
+#define PMUX_LL_2_PERI_MODE_GPIO_4    (1)
+
+#define PMUX_LL_3_PERO_MODE_USPI_IO_1 (0)
+#define PMUX_LL_3_PERI_MODE_USPI_IO_1 (0)
+#define PMUX_LL_3_PERO_MODE_GPIO_5    (1)
+#define PMUX_LL_3_PERI_MODE_GPIO_5    (1)
+
+#define PMUX_LL_4_PERO_MODE_GPIO_0    (0)
+#define PMUX_LL_4_PERI_MODE_GPIO_0    (0)
+#define PMUX_LL_4_PERO_MODE_USPI_IO_2 (1)
+#define PMUX_LL_4_PERI_MODE_USPI_IO_2 (1)
+
+#define PMUX_LL_5_PERO_MODE_PWM_0     (0)
+#define PMUX_LL_5_PERI_MODE_JTAG_RST  (0)
+#define PMUX_LL_5_PERO_MODE_USPI_IO_3 (1)
+#define PMUX_LL_5_PERI_MODE_USPI_IO_3 (1)
+#define PMUX_LL_5_PERO_MODE_GPIO_6    (2)
+#define PMUX_LL_5_PERI_MODE_GPIO_6    (2)
+#define PMUX_LL_5_PERO_MODE_I2S_WS    (3)
+#define PMUX_LL_5_PERI_MODE_I2S_WS    (3)
+
+#define PMUX_LL_6_PERO_MODE_PWM_0    (0)
+#define PMUX_LL_6_PERI_MODE_JTAG_TCK (0)
+#define PMUX_LL_6_PERO_MODE_GPIO_7   (1)
+#define PMUX_LL_6_PERI_MODE_GPIO_7   (1)
+
+#define PMUX_LL_7_PERO_MODE_PWM_1     (0)
+#define PMUX_LL_7_PERI_MODE_JTAG_TMS  (0)
+#define PMUX_LL_7_PERO_MODE_UART_SOUT (1)
+#define PMUX_LL_7_PERI_MODE_BT_TX_REQ (1)
+#define PMUX_LL_7_PERO_MODE_DUMMY     (2)
+#define PMUX_LL_7_PERI_MODE_DUMMY     (2)
+#define PMUX_LL_7_PERO_MODE_GPIO_8    (3)
+#define PMUX_LL_7_PERI_MODE_GPIO_8    (3)
+
+#define PMUX_LL_8_PERO_MODE_PWM_1     (0)
+#define PMUX_LL_8_PERI_MODE_JTAG_TDI  (0)
+#define PMUX_LL_8_PERO_MODE_BT_GRANTN (1)
+#define PMUX_LL_8_PERI_MODE_BT_PRIO   (1)
+#define PMUX_LL_8_PERO_MODE_USPI_IO_2 (2)
+#define PMUX_LL_8_PERI_MODE_USPI_IO_2 (2)
+#define PMUX_LL_8_PERO_MODE_GPIO_9    (3)
+#define PMUX_LL_8_PERI_MODE_GPIO_9    (3)
+
+#define PMUX_LL_9_PERO_MODE_JTAG_TDO  (0)
+#define PMUX_LL_9_PERI_MODE_UART_SIN  (0)
+#define PMUX_LL_9_PERO_MODE_DUMMY     (1)
+#define PMUX_LL_9_PERI_MODE_DUMMY     (1)
+#define PMUX_LL_9_PERO_MODE_USPI_IO_3 (2)
+#define PMUX_LL_9_PERI_MODE_USPI_IO_3 (2)
+#define PMUX_LL_9_PERO_MODE_GPIO_10   (3)
+#define PMUX_LL_9_PERI_MODE_GPIO_10   (3)
+
+#define PMUX_LL_10_PERO_MODE_I2S_CLK (0)
+#define PMUX_LL_10_PERI_MODE_I2S_CLK (0)
+#define PMUX_LL_10_PERO_MODE_GPIO_11 (1)
+#define PMUX_LL_10_PERI_MODE_GPIO_11 (1)
+
+#define PMUX_LL_11_PERO_MODE_I2S_SD  (0)
+#define PMUX_LL_11_PERI_MODE_I2S_SD  (0)
+#define PMUX_LL_11_PERO_MODE_GPIO_12 (1)
+#define PMUX_LL_11_PERI_MODE_GPIO_12 (1)
+
+#define PMUX_LL_12_PERO_MODE_I2C_SCL (0)
+#define PMUX_LL_12_PERI_MODE_I2C_SCL (0)
+
+#define PMUX_LL_13_PERO_MODE_I2C_SDA (0)
+#define PMUX_LL_13_PERI_MODE_I2C_SDA (0)
+
+#define PMUX_LL_14_PERO_MODE_BT_GRANTN (0)
+#define PMUX_LL_14_PERI_MODE_UART_SIN  (0)
+#define PMUX_LL_14_PERO_MODE_GPIO_1    (1)
+#define PMUX_LL_14_PERI_MODE_GPIO_1    (1)
+
+#define PMUX_LL_15_PERO_MODE_UART_SOUT (0)
+#define PMUX_LL_15_PERI_MODE_BT_PRIO   (0)
+#define PMUX_LL_15_PERO_MODE_GPIO_13   (1)
+#define PMUX_LL_15_PERI_MODE_GPIO_13   (1)
+
+#define PMUX_LL_PER_MODE_COUNT (4)
+
+#endif /* PINMUX_TYPES_H */

@@ -1,0 +1,292 @@
+menu "Compiler Options"
+
+    choice OPTIMIZATION
+    prompt "Optimization level"
+        default OPT_SIZE_
+        config OPT_NONE_
+            bool "No optimization (-O0)"
+        config OPT_SIZE_
+            bool "Optimize for size (-Os)"
+        config OPT_SPEED_
+            bool "Optimize for speed (-O3)"
+        config OPT_CUSTOM_
+            bool "Define optimization level"
+
+            config OPT_CUSTOM
+            depends on OPT_CUSTOM_
+            string "Optimization level"
+    endchoice
+
+        #deduced 
+        config OPT_NONE
+        depends on OPT_NONE_
+        string
+        default "-O0"
+
+        #deduced 
+        config OPT_SIZE
+        depends on OPT_SIZE_
+        string
+        default "-Os"
+
+        #deduced 
+        config OPT_SPEED
+        depends on OPT_SPEED_
+        string
+        default "-O3"
+
+    menu "Warnings"
+    choice WARN_LVL
+        prompt "Modify Warning Levels"
+
+        default WARN_ALL_
+
+        config WARN_NONE_
+        bool "Disable warnings (-w)"
+        help
+            Inhibit all warning messages
+        
+        config WARN_ALL_
+        bool "Enable all warnings (-Wall)"
+        help
+            Enables all the warnings about constructions and some language-specific warnings
+
+        config WARN_CUSTOM_
+            bool "Define warning level"
+
+            config WARN_CUSTOM
+            depends on WARN_CUSTOM_
+            string "Warning level"
+        
+    endchoice    
+
+        # deduced
+        config WARN_NONE 
+        depends on WARN_NONE_
+        string
+        default "-w"
+
+        # deduced
+        config WARN_ALL 
+        depends on WARN_ALL_
+        string
+        default "-Wall"
+
+        config WARN_UNDEF_
+        depends on WARN_ALL_
+        bool "Warn if an undentified identifier is evaluated in #if directive (-Wundef)"
+        default y
+
+        config SUPRRESS_WARN_UNUSED_FUNC_
+        depends on WARN_ALL_
+        bool "Supress warnings related to unused functions (-Wno-unused-function)"
+        default y
+
+        config SUPRRESS_WARN_UNUSED_VAR_
+        depends on WARN_ALL_
+        bool "Supress warnings related to unused variables (-Wno-unused-variable)"
+        default y
+
+        config WARN_UNDEF
+        depends on WARN_UNDEF_
+        string
+        default "-Wundef"
+
+        config SUPRRESS_WARN_UNUSED_FUNC
+        depends on SUPRRESS_WARN_UNUSED_FUNC_
+        string
+        default "-Wno-unused-function"
+
+        config SUPRRESS_WARN_UNUSED_VAR
+        depends on SUPRRESS_WARN_UNUSED_VAR_
+        string
+        default "-Wno-unused-variable"
+    endmenu
+
+    menu "Errors"
+
+    config ERROR_IMPLICIT_DECLARATION_
+    bool "Treat implicit function declaration warnings as errors"
+    default y
+
+    config ERROR_UNITIALIZED_
+    bool "Treat uninitialized variable warnings as errors"
+    default y
+
+    config ERROR_ARRAY_BOUNDS_
+    bool "Treat array bounds warnings as errors"
+    default y
+
+    config ERROR_RETURN_TYPE_
+    bool "Treat return type warnings as errors"
+    default y
+
+    config ERROR_UNDEF_
+    bool "Treat undefined behavior warnings as errors"
+    default y
+
+    config ERROR_ADDR_PACKED_MEMBER_
+    bool "Treat address-of-packed-member warnings as errors"
+    default y
+
+    config ERROR_TAUTOLOGICAL_CMP_
+    bool "Treat tautological comparison warnings as errors"
+    default y
+
+    config ERROR_TYPE_LIMITS_
+    bool "Treat type limits warnings as errors"
+    default y
+
+        # deduced
+
+        config ERROR_IMPLICIT_DECLARATION
+        depends on ERROR_IMPLICIT_DECLARATION_
+        string
+        default "-Werror=implicit-function-declaration"
+
+        config ERROR_UNITIALIZED
+        depends on ERROR_UNITIALIZED_
+        string
+        default "-Werror=uninitialized"
+
+        config ERROR_ARRAY_BOUNDS
+        depends on ERROR_ARRAY_BOUNDS_
+        string
+        default "-Werror=array-bounds"
+
+        config ERROR_RETURN_TYPE
+        depends on ERROR_RETURN_TYPE_
+        string
+        default "-Werror=return-type"
+
+        config ERROR_UNDEF
+        depends on ERROR_UNDEF_
+        string
+        default "-Werror=undef"
+
+        config ERROR_ADDR_PACKED_MEMBER
+        depends on ERROR_ADDR_PACKED_MEMBER_
+        string
+        default "-Werror=address-of-packed-member"
+
+        config ERROR_TAUTOLOGICAL_CMP
+        depends on ERROR_TAUTOLOGICAL_CMP_
+        string
+        default "-Werror=tautological-compare"
+
+        config ERROR_TYPE_LIMITS
+        depends on ERROR_TYPE_LIMITS_
+        string
+        default "-Werror=type-limits"
+
+
+    endmenu
+
+    config SAVE_TEMPS_
+    bool "Save intermediate files (-save-temps)"
+    help 
+        Save the intermediate files (*.s, *.i, *.o) created during compilation
+    default n
+
+        # deduced
+        config SAVE_TEMPS
+        depends on SAVE_TEMPS_
+        string
+        default "-save-temps"
+
+    # deduced
+    config COMP_OPTIMIZATION
+    string
+    default OPT_LTO if OPT_LTO_EN
+    default "-ffunction-sections -fdata-sections" if !OPT_LTO_EN
+
+    config INSTRUMENTATION_EN
+    bool "Turn on instrumentation"
+    help
+        Compile with -finstrument-functions along with a set of excluded functions
+    default n
+
+        config INSTRUMENTATION_EXCLUDES
+        depends on INSTRUMENTATION_EN
+        string "Instrumentation excludes"
+        default "trap_handler,__cyg_profile_func_enter,__cyg_profile_func_exit,my_dummy,my_enter,my_exit,ub_tfp_printf,print_timestamp,tfp_printf_va,tfp_format,a2u,ui2a,i2a,ulli2a,putchw,cpu_nop,udelay,_putf,_putc,uart,tfp,cpu_util_ll_set_intr_vect_addr,cpu_isr_startup_custom,cpu_isr_ll_startup_custom,bsp_init,main,wul_hal,device_,dspi,wul_ll,cpu_,_wul_,adi_,ad9361,bsp_,QV_onIdle,spi_hal_,spi_ll_,mmu_ll,mmu_hal,fmem_,hal_init"
+
+endmenu
+
+menu "Linker Options"
+    config OPT_LTO_EN
+    bool "Enable LTO (-flto)"
+    default n
+
+        # deduced
+        config OPT_LTO
+        depends on OPT_LTO_EN
+        string
+        default "-flto"
+
+    # deduced
+    config LINK_OPTIMIZATION
+    string 
+    default OPT_LTO if OPT_LTO_EN
+    default "-Wl,--gc-sections" if !OPT_LTO_EN
+        
+    choice DEBUG_OPT_
+    prompt "Debug Options"
+
+        default DEBUG_MAX_
+
+        config DEBUG_NONE_
+        bool "None"
+        
+        config DEBUG_MAX_
+        bool "Produce debugging information in DWARF format (-gdwarf-2)"
+
+        config DEBUG_CUSTOM_
+        bool "Define debugging option"
+
+            config DEBUG_OPT
+            depends on DEBUG_CUSTOM_
+            string "Debugging option"
+    endchoice 
+
+        # deduced 
+        config DEBUG_NONE
+        depends on DEBUG_NONE_
+        string
+        default ""
+
+        # deduced 
+        config DEBUG_MAX
+        depends on DEBUG_MAX_
+        string
+        default "-gdwarf-2"
+
+    config PRINT_MEMORY_USAGE_
+    bool "Print memory usage information in a concise format (-Wl,--print-memory-usage)"
+    default y
+
+    config PRINT_MEMORY_USAGE
+    depends on PRINT_MEMORY_USAGE_
+    string
+    default "-Wl,--print-memory-usage"
+
+    config OUTPUT_VERBOSE_
+    bool "Produce verbose output for a detailed view of the linking process (-v)"
+    default y
+
+    config OUTPUT_VERBOSE
+    depends on OUTPUT_VERBOSE_
+    string
+    default "-v"
+
+    config NO_INHIBIT_
+    bool "Retain the executable output file whenever it is still usable --noinhibit-exec"
+    default n
+
+    config NO_INHIBIT
+    depends on NO_INHIBIT_
+    string
+    default "-Wl,--noinhibit-exec"
+
+endmenu
+

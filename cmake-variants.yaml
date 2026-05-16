@@ -1,0 +1,17 @@
+buildType:
+  default: ubi_debug
+  choices:
+    ubi_debug:
+      short: Debug
+      long: Emit debug information
+      buildType: None
+      settings: {
+        "UBI_BUILD_TYPE": "Debug"
+      }
+    ubi_release:
+      short: Release
+      long: Optimize generated code
+      buildType: None
+      settings: {
+        "UBI_BUILD_TYPE": "Release"
+      }

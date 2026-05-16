@@ -1,0 +1,5734 @@
+menu "BSP Logs"
+
+    choice
+    prompt "DBGLVL_BSP"
+        config DBGLVL_BSP_NON
+            bool "LVL_NON"
+        config DBGLVL_BSP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_BSP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_BSP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_BSP_INF
+            bool "LVL_INF"
+        config DBGLVL_BSP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_BSP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_BSP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_BSP
+    int
+    default 0 if DBGLVL_BSP_NON
+    default 1 if DBGLVL_BSP_CRI
+    default 2 if DBGLVL_BSP_ERR
+    default 3 if DBGLVL_BSP_WRN
+    default 4 if DBGLVL_BSP_INF
+    default 5 if DBGLVL_BSP_DBG
+    default 6 if DBGLVL_BSP_VRB
+    default 7 if DBGLVL_BSP_TRC
+
+    choice
+    prompt "DBGLVL_BSP_CLK"
+        config DBGLVL_BSP_CLK_NON
+            bool "LVL_NON"
+        config DBGLVL_BSP_CLK_CRI
+            bool "LVL_CRI"
+        config DBGLVL_BSP_CLK_ERR
+            bool "LVL_ERR"
+        config DBGLVL_BSP_CLK_WRN
+            bool "LVL_WRN"
+        config DBGLVL_BSP_CLK_INF
+            bool "LVL_INF"
+        config DBGLVL_BSP_CLK_DBG
+            bool "LVL_DBG"
+        config DBGLVL_BSP_CLK_VRB
+            bool "LVL_VRB"
+        config DBGLVL_BSP_CLK_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_BSP_CLK
+    int
+    default 0 if DBGLVL_BSP_CLK_NON
+    default 1 if DBGLVL_BSP_CLK_CRI
+    default 2 if DBGLVL_BSP_CLK_ERR
+    default 3 if DBGLVL_BSP_CLK_WRN
+    default 4 if DBGLVL_BSP_CLK_INF
+    default 5 if DBGLVL_BSP_CLK_DBG
+    default 6 if DBGLVL_BSP_CLK_VRB
+    default 7 if DBGLVL_BSP_CLK_TRC
+
+    choice
+    prompt "DBGLVL_BSP_PD"
+        config DBGLVL_BSP_PD_NON
+            bool "LVL_NON"
+        config DBGLVL_BSP_PD_CRI
+            bool "LVL_CRI"
+        config DBGLVL_BSP_PD_ERR
+            bool "LVL_ERR"
+        config DBGLVL_BSP_PD_WRN
+            bool "LVL_WRN"
+        config DBGLVL_BSP_PD_INF
+            bool "LVL_INF"
+        config DBGLVL_BSP_PD_DBG
+            bool "LVL_DBG"
+        config DBGLVL_BSP_PD_VRB
+            bool "LVL_VRB"
+        config DBGLVL_BSP_PD_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_BSP_PD
+    int
+    default 0 if DBGLVL_BSP_PD_NON
+    default 1 if DBGLVL_BSP_PD_CRI
+    default 2 if DBGLVL_BSP_PD_ERR
+    default 3 if DBGLVL_BSP_PD_WRN
+    default 4 if DBGLVL_BSP_PD_INF
+    default 5 if DBGLVL_BSP_PD_DBG
+    default 6 if DBGLVL_BSP_PD_VRB
+    default 7 if DBGLVL_BSP_PD_TRC
+
+    choice
+    prompt "DBGLVL_BSP_DS"
+        config DBGLVL_BSP_DS_NON
+            bool "LVL_NON"
+        config DBGLVL_BSP_DS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_BSP_DS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_BSP_DS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_BSP_DS_INF
+            bool "LVL_INF"
+        config DBGLVL_BSP_DS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_BSP_DS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_BSP_DS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_BSP_DS
+    int
+    default 0 if DBGLVL_BSP_DS_NON
+    default 1 if DBGLVL_BSP_DS_CRI
+    default 2 if DBGLVL_BSP_DS_ERR
+    default 3 if DBGLVL_BSP_DS_WRN
+    default 4 if DBGLVL_BSP_DS_INF
+    default 5 if DBGLVL_BSP_DS_DBG
+    default 6 if DBGLVL_BSP_DS_VRB
+    default 7 if DBGLVL_BSP_DS_TRC
+
+    choice
+    prompt "DBGLVL_BSP_PHY"
+        config DBGLVL_BSP_PHY_NON
+            bool "LVL_NON"
+        config DBGLVL_BSP_PHY_CRI
+            bool "LVL_CRI"
+        config DBGLVL_BSP_PHY_ERR
+            bool "LVL_ERR"
+        config DBGLVL_BSP_PHY_WRN
+            bool "LVL_WRN"
+        config DBGLVL_BSP_PHY_INF
+            bool "LVL_INF"
+        config DBGLVL_BSP_PHY_DBG
+            bool "LVL_DBG"
+        config DBGLVL_BSP_PHY_VRB
+            bool "LVL_VRB"
+        config DBGLVL_BSP_PHY_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_BSP_PHY
+    int
+    default 0 if DBGLVL_BSP_PHY_NON
+    default 1 if DBGLVL_BSP_PHY_CRI
+    default 2 if DBGLVL_BSP_PHY_ERR
+    default 3 if DBGLVL_BSP_PHY_WRN
+    default 4 if DBGLVL_BSP_PHY_INF
+    default 5 if DBGLVL_BSP_PHY_DBG
+    default 6 if DBGLVL_BSP_PHY_VRB
+    default 7 if DBGLVL_BSP_PHY_TRC
+
+    choice
+    prompt "DBGLVL_BOARD_SETTINGS"
+        config DBGLVL_BOARD_SETTINGS_NON
+            bool "LVL_NON"
+        config DBGLVL_BOARD_SETTINGS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_BOARD_SETTINGS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_BOARD_SETTINGS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_BOARD_SETTINGS_INF
+            bool "LVL_INF"
+        config DBGLVL_BOARD_SETTINGS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_BOARD_SETTINGS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_BOARD_SETTINGS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_BOARD_SETTINGS
+    int
+    default 0 if DBGLVL_BOARD_SETTINGS_NON
+    default 1 if DBGLVL_BOARD_SETTINGS_CRI
+    default 2 if DBGLVL_BOARD_SETTINGS_ERR
+    default 3 if DBGLVL_BOARD_SETTINGS_WRN
+    default 4 if DBGLVL_BOARD_SETTINGS_INF
+    default 5 if DBGLVL_BOARD_SETTINGS_DBG
+    default 6 if DBGLVL_BOARD_SETTINGS_VRB
+    default 7 if DBGLVL_BOARD_SETTINGS_TRC
+
+endmenu
+
+menu "Drivers Logs"
+
+    choice
+    prompt "DBGLVL_WINBOND"
+        config DBGLVL_WINBOND_NON
+            bool "LVL_NON"
+        config DBGLVL_WINBOND_CRI
+            bool "LVL_CRI"
+        config DBGLVL_WINBOND_ERR
+            bool "LVL_ERR"
+        config DBGLVL_WINBOND_WRN
+            bool "LVL_WRN"
+        config DBGLVL_WINBOND_INF
+            bool "LVL_INF"
+        config DBGLVL_WINBOND_DBG
+            bool "LVL_DBG"
+        config DBGLVL_WINBOND_VRB
+            bool "LVL_VRB"
+        config DBGLVL_WINBOND_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_WINBOND
+    int
+    default 0 if DBGLVL_WINBOND_NON
+    default 1 if DBGLVL_WINBOND_CRI
+    default 2 if DBGLVL_WINBOND_ERR
+    default 3 if DBGLVL_WINBOND_WRN
+    default 4 if DBGLVL_WINBOND_INF
+    default 5 if DBGLVL_WINBOND_DBG
+    default 6 if DBGLVL_WINBOND_VRB
+    default 7 if DBGLVL_WINBOND_TRC
+
+    choice
+    prompt "DBGLVL_UB_FLASH"
+        config DBGLVL_UB_FLASH_NON
+            bool "LVL_NON"
+        config DBGLVL_UB_FLASH_CRI
+            bool "LVL_CRI"
+        config DBGLVL_UB_FLASH_ERR
+            bool "LVL_ERR"
+        config DBGLVL_UB_FLASH_WRN
+            bool "LVL_WRN"
+        config DBGLVL_UB_FLASH_INF
+            bool "LVL_INF"
+        config DBGLVL_UB_FLASH_DBG
+            bool "LVL_DBG"
+        config DBGLVL_UB_FLASH_VRB
+            bool "LVL_VRB"
+        config DBGLVL_UB_FLASH_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_UB_FLASH
+    int
+    default 0 if DBGLVL_UB_FLASH_NON
+    default 1 if DBGLVL_UB_FLASH_CRI
+    default 2 if DBGLVL_UB_FLASH_ERR
+    default 3 if DBGLVL_UB_FLASH_WRN
+    default 4 if DBGLVL_UB_FLASH_INF
+    default 5 if DBGLVL_UB_FLASH_DBG
+    default 6 if DBGLVL_UB_FLASH_VRB
+    default 7 if DBGLVL_UB_FLASH_TRC
+
+    choice
+    prompt "DBGLVL_SPI_CTRL"
+        config DBGLVL_SPI_CTRL_NON
+            bool "LVL_NON"
+        config DBGLVL_SPI_CTRL_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SPI_CTRL_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SPI_CTRL_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SPI_CTRL_INF
+            bool "LVL_INF"
+        config DBGLVL_SPI_CTRL_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SPI_CTRL_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SPI_CTRL_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SPI_CTRL
+    int
+    default 0 if DBGLVL_SPI_CTRL_NON
+    default 1 if DBGLVL_SPI_CTRL_CRI
+    default 2 if DBGLVL_SPI_CTRL_ERR
+    default 3 if DBGLVL_SPI_CTRL_WRN
+    default 4 if DBGLVL_SPI_CTRL_INF
+    default 5 if DBGLVL_SPI_CTRL_DBG
+    default 6 if DBGLVL_SPI_CTRL_VRB
+    default 7 if DBGLVL_SPI_CTRL_TRC
+
+    choice
+    prompt "DBGLVL_SPI_MASTER_TRANS"
+        config DBGLVL_SPI_MASTER_TRANS_NON
+            bool "LVL_NON"
+        config DBGLVL_SPI_MASTER_TRANS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SPI_MASTER_TRANS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SPI_MASTER_TRANS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SPI_MASTER_TRANS_INF
+            bool "LVL_INF"
+        config DBGLVL_SPI_MASTER_TRANS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SPI_MASTER_TRANS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SPI_MASTER_TRANS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SPI_MASTER_TRANS
+    int
+    default 0 if DBGLVL_SPI_MASTER_TRANS_NON
+    default 1 if DBGLVL_SPI_MASTER_TRANS_CRI
+    default 2 if DBGLVL_SPI_MASTER_TRANS_ERR
+    default 3 if DBGLVL_SPI_MASTER_TRANS_WRN
+    default 4 if DBGLVL_SPI_MASTER_TRANS_INF
+    default 5 if DBGLVL_SPI_MASTER_TRANS_DBG
+    default 6 if DBGLVL_SPI_MASTER_TRANS_VRB
+    default 7 if DBGLVL_SPI_MASTER_TRANS_TRC
+
+    choice
+    prompt "DBGLVL_SPI_SLAVE_TRANS"
+        config DBGLVL_SPI_SLAVE_TRANS_NON
+            bool "LVL_NON"
+        config DBGLVL_SPI_SLAVE_TRANS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SPI_SLAVE_TRANS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SPI_SLAVE_TRANS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SPI_SLAVE_TRANS_INF
+            bool "LVL_INF"
+        config DBGLVL_SPI_SLAVE_TRANS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SPI_SLAVE_TRANS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SPI_SLAVE_TRANS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SPI_SLAVE_TRANS
+    int
+    default 0 if DBGLVL_SPI_SLAVE_TRANS_NON
+    default 1 if DBGLVL_SPI_SLAVE_TRANS_CRI
+    default 2 if DBGLVL_SPI_SLAVE_TRANS_ERR
+    default 3 if DBGLVL_SPI_SLAVE_TRANS_WRN
+    default 4 if DBGLVL_SPI_SLAVE_TRANS_INF
+    default 5 if DBGLVL_SPI_SLAVE_TRANS_DBG
+    default 6 if DBGLVL_SPI_SLAVE_TRANS_VRB
+    default 7 if DBGLVL_SPI_SLAVE_TRANS_TRC
+
+    choice
+    prompt "DBGLVL_ADI"
+        config DBGLVL_ADI_NON
+            bool "LVL_NON"
+        config DBGLVL_ADI_CRI
+            bool "LVL_CRI"
+        config DBGLVL_ADI_ERR
+            bool "LVL_ERR"
+        config DBGLVL_ADI_WRN
+            bool "LVL_WRN"
+        config DBGLVL_ADI_INF
+            bool "LVL_INF"
+        config DBGLVL_ADI_DBG
+            bool "LVL_DBG"
+        config DBGLVL_ADI_VRB
+            bool "LVL_VRB"
+        config DBGLVL_ADI_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_ADI
+    int
+    default 0 if DBGLVL_ADI_NON
+    default 1 if DBGLVL_ADI_CRI
+    default 2 if DBGLVL_ADI_ERR
+    default 3 if DBGLVL_ADI_WRN
+    default 4 if DBGLVL_ADI_INF
+    default 5 if DBGLVL_ADI_DBG
+    default 6 if DBGLVL_ADI_VRB
+    default 7 if DBGLVL_ADI_TRC
+
+    choice
+    prompt "DBGLVL_MTIMER"
+        config DBGLVL_MTIMER_NON
+            bool "LVL_NON"
+        config DBGLVL_MTIMER_CRI
+            bool "LVL_CRI"
+        config DBGLVL_MTIMER_ERR
+            bool "LVL_ERR"
+        config DBGLVL_MTIMER_WRN
+            bool "LVL_WRN"
+        config DBGLVL_MTIMER_INF
+            bool "LVL_INF"
+        config DBGLVL_MTIMER_DBG
+            bool "LVL_DBG"
+        config DBGLVL_MTIMER_VRB
+            bool "LVL_VRB"
+        config DBGLVL_MTIMER_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_MTIMER
+    int
+    default 0 if DBGLVL_MTIMER_NON
+    default 1 if DBGLVL_MTIMER_CRI
+    default 2 if DBGLVL_MTIMER_ERR
+    default 3 if DBGLVL_MTIMER_WRN
+    default 4 if DBGLVL_MTIMER_INF
+    default 5 if DBGLVL_MTIMER_DBG
+    default 6 if DBGLVL_MTIMER_VRB
+    default 7 if DBGLVL_MTIMER_TRC
+
+    choice
+    prompt "DBGLVL_ADI_PHY"
+        config DBGLVL_ADI_PHY_NON
+            bool "LVL_NON"
+        config DBGLVL_ADI_PHY_CRI
+            bool "LVL_CRI"
+        config DBGLVL_ADI_PHY_ERR
+            bool "LVL_ERR"
+        config DBGLVL_ADI_PHY_WRN
+            bool "LVL_WRN"
+        config DBGLVL_ADI_PHY_INF
+            bool "LVL_INF"
+        config DBGLVL_ADI_PHY_DBG
+            bool "LVL_DBG"
+        config DBGLVL_ADI_PHY_VRB
+            bool "LVL_VRB"
+        config DBGLVL_ADI_PHY_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_ADI_PHY
+    int
+    default 0 if DBGLVL_ADI_PHY_NON
+    default 1 if DBGLVL_ADI_PHY_CRI
+    default 2 if DBGLVL_ADI_PHY_ERR
+    default 3 if DBGLVL_ADI_PHY_WRN
+    default 4 if DBGLVL_ADI_PHY_INF
+    default 5 if DBGLVL_ADI_PHY_DBG
+    default 6 if DBGLVL_ADI_PHY_VRB
+    default 7 if DBGLVL_ADI_PHY_TRC
+
+endmenu
+
+menu "HW Components Logs"
+
+    choice
+    prompt "DBGLVL_UART"
+        config DBGLVL_UART_NON
+            bool "LVL_NON"
+        config DBGLVL_UART_CRI
+            bool "LVL_CRI"
+        config DBGLVL_UART_ERR
+            bool "LVL_ERR"
+        config DBGLVL_UART_WRN
+            bool "LVL_WRN"
+        config DBGLVL_UART_INF
+            bool "LVL_INF"
+        config DBGLVL_UART_DBG
+            bool "LVL_DBG"
+        config DBGLVL_UART_VRB
+            bool "LVL_VRB"
+        config DBGLVL_UART_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_UART
+    int
+    default 0 if DBGLVL_UART_NON
+    default 1 if DBGLVL_UART_CRI
+    default 2 if DBGLVL_UART_ERR
+    default 3 if DBGLVL_UART_WRN
+    default 4 if DBGLVL_UART_INF
+    default 5 if DBGLVL_UART_DBG
+    default 6 if DBGLVL_UART_VRB
+    default 7 if DBGLVL_UART_TRC
+
+    choice
+    prompt "DBGLVL_SPI"
+        config DBGLVL_SPI_NON
+            bool "LVL_NON"
+        config DBGLVL_SPI_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SPI_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SPI_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SPI_INF
+            bool "LVL_INF"
+        config DBGLVL_SPI_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SPI_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SPI_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SPI
+    int
+    default 0 if DBGLVL_SPI_NON
+    default 1 if DBGLVL_SPI_CRI
+    default 2 if DBGLVL_SPI_ERR
+    default 3 if DBGLVL_SPI_WRN
+    default 4 if DBGLVL_SPI_INF
+    default 5 if DBGLVL_SPI_DBG
+    default 6 if DBGLVL_SPI_VRB
+    default 7 if DBGLVL_SPI_TRC
+
+    choice
+    prompt "DBGLVL_I2C"
+        config DBGLVL_I2C_NON
+            bool "LVL_NON"
+        config DBGLVL_I2C_CRI
+            bool "LVL_CRI"
+        config DBGLVL_I2C_ERR
+            bool "LVL_ERR"
+        config DBGLVL_I2C_WRN
+            bool "LVL_WRN"
+        config DBGLVL_I2C_INF
+            bool "LVL_INF"
+        config DBGLVL_I2C_DBG
+            bool "LVL_DBG"
+        config DBGLVL_I2C_VRB
+            bool "LVL_VRB"
+        config DBGLVL_I2C_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_I2C
+    int
+    default 0 if DBGLVL_I2C_NON
+    default 1 if DBGLVL_I2C_CRI
+    default 2 if DBGLVL_I2C_ERR
+    default 3 if DBGLVL_I2C_WRN
+    default 4 if DBGLVL_I2C_INF
+    default 5 if DBGLVL_I2C_DBG
+    default 6 if DBGLVL_I2C_VRB
+    default 7 if DBGLVL_I2C_TRC
+
+    choice
+    prompt "DBGLVL_I2S"
+        config DBGLVL_I2S_NON
+            bool "LVL_NON"
+        config DBGLVL_I2S_CRI
+            bool "LVL_CRI"
+        config DBGLVL_I2S_ERR
+            bool "LVL_ERR"
+        config DBGLVL_I2S_WRN
+            bool "LVL_WRN"
+        config DBGLVL_I2S_INF
+            bool "LVL_INF"
+        config DBGLVL_I2S_DBG
+            bool "LVL_DBG"
+        config DBGLVL_I2S_VRB
+            bool "LVL_VRB"
+        config DBGLVL_I2S_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_I2S
+    int
+    default 0 if DBGLVL_I2S_NON
+    default 1 if DBGLVL_I2S_CRI
+    default 2 if DBGLVL_I2S_ERR
+    default 3 if DBGLVL_I2S_WRN
+    default 4 if DBGLVL_I2S_INF
+    default 5 if DBGLVL_I2S_DBG
+    default 6 if DBGLVL_I2S_VRB
+    default 7 if DBGLVL_I2S_TRC
+
+    choice
+    prompt "DBGLVL_CGEN"
+        config DBGLVL_CGEN_NON
+            bool "LVL_NON"
+        config DBGLVL_CGEN_CRI
+            bool "LVL_CRI"
+        config DBGLVL_CGEN_ERR
+            bool "LVL_ERR"
+        config DBGLVL_CGEN_WRN
+            bool "LVL_WRN"
+        config DBGLVL_CGEN_INF
+            bool "LVL_INF"
+        config DBGLVL_CGEN_DBG
+            bool "LVL_DBG"
+        config DBGLVL_CGEN_VRB
+            bool "LVL_VRB"
+        config DBGLVL_CGEN_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_CGEN
+    int
+    default 0 if DBGLVL_CGEN_NON
+    default 1 if DBGLVL_CGEN_CRI
+    default 2 if DBGLVL_CGEN_ERR
+    default 3 if DBGLVL_CGEN_WRN
+    default 4 if DBGLVL_CGEN_INF
+    default 5 if DBGLVL_CGEN_DBG
+    default 6 if DBGLVL_CGEN_VRB
+    default 7 if DBGLVL_CGEN_TRC
+
+    choice
+    prompt "DBGLVL_GPIO"
+        config DBGLVL_GPIO_NON
+            bool "LVL_NON"
+        config DBGLVL_GPIO_CRI
+            bool "LVL_CRI"
+        config DBGLVL_GPIO_ERR
+            bool "LVL_ERR"
+        config DBGLVL_GPIO_WRN
+            bool "LVL_WRN"
+        config DBGLVL_GPIO_INF
+            bool "LVL_INF"
+        config DBGLVL_GPIO_DBG
+            bool "LVL_DBG"
+        config DBGLVL_GPIO_VRB
+            bool "LVL_VRB"
+        config DBGLVL_GPIO_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_GPIO
+    int
+    default 0 if DBGLVL_GPIO_NON
+    default 1 if DBGLVL_GPIO_CRI
+    default 2 if DBGLVL_GPIO_ERR
+    default 3 if DBGLVL_GPIO_WRN
+    default 4 if DBGLVL_GPIO_INF
+    default 5 if DBGLVL_GPIO_DBG
+    default 6 if DBGLVL_GPIO_VRB
+    default 7 if DBGLVL_GPIO_TRC
+
+    choice
+    prompt "DBGLVL_DSPI2PRI"
+        config DBGLVL_DSPI2PRI_NON
+            bool "LVL_NON"
+        config DBGLVL_DSPI2PRI_CRI
+            bool "LVL_CRI"
+        config DBGLVL_DSPI2PRI_ERR
+            bool "LVL_ERR"
+        config DBGLVL_DSPI2PRI_WRN
+            bool "LVL_WRN"
+        config DBGLVL_DSPI2PRI_INF
+            bool "LVL_INF"
+        config DBGLVL_DSPI2PRI_DBG
+            bool "LVL_DBG"
+        config DBGLVL_DSPI2PRI_VRB
+            bool "LVL_VRB"
+        config DBGLVL_DSPI2PRI_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_DSPI2PRI
+    int
+    default 0 if DBGLVL_DSPI2PRI_NON
+    default 1 if DBGLVL_DSPI2PRI_CRI
+    default 2 if DBGLVL_DSPI2PRI_ERR
+    default 3 if DBGLVL_DSPI2PRI_WRN
+    default 4 if DBGLVL_DSPI2PRI_INF
+    default 5 if DBGLVL_DSPI2PRI_DBG
+    default 6 if DBGLVL_DSPI2PRI_VRB
+    default 7 if DBGLVL_DSPI2PRI_TRC
+
+    choice
+    prompt "DBGLVL_RF"
+        config DBGLVL_RF_NON
+            bool "LVL_NON"
+        config DBGLVL_RF_CRI
+            bool "LVL_CRI"
+        config DBGLVL_RF_ERR
+            bool "LVL_ERR"
+        config DBGLVL_RF_WRN
+            bool "LVL_WRN"
+        config DBGLVL_RF_INF
+            bool "LVL_INF"
+        config DBGLVL_RF_DBG
+            bool "LVL_DBG"
+        config DBGLVL_RF_VRB
+            bool "LVL_VRB"
+        config DBGLVL_RF_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_RF
+    int
+    default 0 if DBGLVL_RF_NON
+    default 1 if DBGLVL_RF_CRI
+    default 2 if DBGLVL_RF_ERR
+    default 3 if DBGLVL_RF_WRN
+    default 4 if DBGLVL_RF_INF
+    default 5 if DBGLVL_RF_DBG
+    default 6 if DBGLVL_RF_VRB
+    default 7 if DBGLVL_RF_TRC
+
+    choice
+    prompt "DBGLVL_ISR"
+        config DBGLVL_ISR_NON
+            bool "LVL_NON"
+        config DBGLVL_ISR_CRI
+            bool "LVL_CRI"
+        config DBGLVL_ISR_ERR
+            bool "LVL_ERR"
+        config DBGLVL_ISR_WRN
+            bool "LVL_WRN"
+        config DBGLVL_ISR_INF
+            bool "LVL_INF"
+        config DBGLVL_ISR_DBG
+            bool "LVL_DBG"
+        config DBGLVL_ISR_VRB
+            bool "LVL_VRB"
+        config DBGLVL_ISR_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_ISR
+    int
+    default 0 if DBGLVL_ISR_NON
+    default 1 if DBGLVL_ISR_CRI
+    default 2 if DBGLVL_ISR_ERR
+    default 3 if DBGLVL_ISR_WRN
+    default 4 if DBGLVL_ISR_INF
+    default 5 if DBGLVL_ISR_DBG
+    default 6 if DBGLVL_ISR_VRB
+    default 7 if DBGLVL_ISR_TRC
+
+    choice
+    prompt "DBGLVL_TIMER"
+        config DBGLVL_TIMER_NON
+            bool "LVL_NON"
+        config DBGLVL_TIMER_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TIMER_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TIMER_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TIMER_INF
+            bool "LVL_INF"
+        config DBGLVL_TIMER_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TIMER_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TIMER_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TIMER
+    int
+    default 0 if DBGLVL_TIMER_NON
+    default 1 if DBGLVL_TIMER_CRI
+    default 2 if DBGLVL_TIMER_ERR
+    default 3 if DBGLVL_TIMER_WRN
+    default 4 if DBGLVL_TIMER_INF
+    default 5 if DBGLVL_TIMER_DBG
+    default 6 if DBGLVL_TIMER_VRB
+    default 7 if DBGLVL_TIMER_TRC
+
+    choice
+    prompt "DBGLVL_CPU"
+        config DBGLVL_CPU_NON
+            bool "LVL_NON"
+        config DBGLVL_CPU_CRI
+            bool "LVL_CRI"
+        config DBGLVL_CPU_ERR
+            bool "LVL_ERR"
+        config DBGLVL_CPU_WRN
+            bool "LVL_WRN"
+        config DBGLVL_CPU_INF
+            bool "LVL_INF"
+        config DBGLVL_CPU_DBG
+            bool "LVL_DBG"
+        config DBGLVL_CPU_VRB
+            bool "LVL_VRB"
+        config DBGLVL_CPU_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_CPU
+    int
+    default 0 if DBGLVL_CPU_NON
+    default 1 if DBGLVL_CPU_CRI
+    default 2 if DBGLVL_CPU_ERR
+    default 3 if DBGLVL_CPU_WRN
+    default 4 if DBGLVL_CPU_INF
+    default 5 if DBGLVL_CPU_DBG
+    default 6 if DBGLVL_CPU_VRB
+    default 7 if DBGLVL_CPU_TRC
+
+    choice
+    prompt "DBGLVL_MMU"
+        config DBGLVL_MMU_NON
+            bool "LVL_NON"
+        config DBGLVL_MMU_CRI
+            bool "LVL_CRI"
+        config DBGLVL_MMU_ERR
+            bool "LVL_ERR"
+        config DBGLVL_MMU_WRN
+            bool "LVL_WRN"
+        config DBGLVL_MMU_INF
+            bool "LVL_INF"
+        config DBGLVL_MMU_DBG
+            bool "LVL_DBG"
+        config DBGLVL_MMU_VRB
+            bool "LVL_VRB"
+        config DBGLVL_MMU_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_MMU
+    int
+    default 0 if DBGLVL_MMU_NON
+    default 1 if DBGLVL_MMU_CRI
+    default 2 if DBGLVL_MMU_ERR
+    default 3 if DBGLVL_MMU_WRN
+    default 4 if DBGLVL_MMU_INF
+    default 5 if DBGLVL_MMU_DBG
+    default 6 if DBGLVL_MMU_VRB
+    default 7 if DBGLVL_MMU_TRC
+
+    choice
+    prompt "DBGLVL_CRYPTO"
+        config DBGLVL_CRYPTO_NON
+            bool "LVL_NON"
+        config DBGLVL_CRYPTO_CRI
+            bool "LVL_CRI"
+        config DBGLVL_CRYPTO_ERR
+            bool "LVL_ERR"
+        config DBGLVL_CRYPTO_WRN
+            bool "LVL_WRN"
+        config DBGLVL_CRYPTO_INF
+            bool "LVL_INF"
+        config DBGLVL_CRYPTO_DBG
+            bool "LVL_DBG"
+        config DBGLVL_CRYPTO_VRB
+            bool "LVL_VRB"
+        config DBGLVL_CRYPTO_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_CRYPTO
+    int
+    default 0 if DBGLVL_CRYPTO_NON
+    default 1 if DBGLVL_CRYPTO_CRI
+    default 2 if DBGLVL_CRYPTO_ERR
+    default 3 if DBGLVL_CRYPTO_WRN
+    default 4 if DBGLVL_CRYPTO_INF
+    default 5 if DBGLVL_CRYPTO_DBG
+    default 6 if DBGLVL_CRYPTO_VRB
+    default 7 if DBGLVL_CRYPTO_TRC
+
+    choice
+    prompt "DBGLVL_HWMAC"
+        config DBGLVL_HWMAC_NON
+            bool "LVL_NON"
+        config DBGLVL_HWMAC_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HWMAC_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HWMAC_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HWMAC_INF
+            bool "LVL_INF"
+        config DBGLVL_HWMAC_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HWMAC_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HWMAC_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HWMAC
+    int
+    default 0 if DBGLVL_HWMAC_NON
+    default 1 if DBGLVL_HWMAC_CRI
+    default 2 if DBGLVL_HWMAC_ERR
+    default 3 if DBGLVL_HWMAC_WRN
+    default 4 if DBGLVL_HWMAC_INF
+    default 5 if DBGLVL_HWMAC_DBG
+    default 6 if DBGLVL_HWMAC_VRB
+    default 7 if DBGLVL_HWMAC_TRC
+
+    choice
+    prompt "DBGLVL_HWMAC_TX"
+        config DBGLVL_HWMAC_TX_NON
+            bool "LVL_NON"
+        config DBGLVL_HWMAC_TX_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HWMAC_TX_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HWMAC_TX_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HWMAC_TX_INF
+            bool "LVL_INF"
+        config DBGLVL_HWMAC_TX_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HWMAC_TX_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HWMAC_TX_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HWMAC_TX
+    int
+    default 0 if DBGLVL_HWMAC_TX_NON
+    default 1 if DBGLVL_HWMAC_TX_CRI
+    default 2 if DBGLVL_HWMAC_TX_ERR
+    default 3 if DBGLVL_HWMAC_TX_WRN
+    default 4 if DBGLVL_HWMAC_TX_INF
+    default 5 if DBGLVL_HWMAC_TX_DBG
+    default 6 if DBGLVL_HWMAC_TX_VRB
+    default 7 if DBGLVL_HWMAC_TX_TRC
+
+    choice
+    prompt "DBGLVL_HWMAC_RX"
+        config DBGLVL_HWMAC_RX_NON
+            bool "LVL_NON"
+        config DBGLVL_HWMAC_RX_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HWMAC_RX_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HWMAC_RX_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HWMAC_RX_INF
+            bool "LVL_INF"
+        config DBGLVL_HWMAC_RX_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HWMAC_RX_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HWMAC_RX_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HWMAC_RX
+    int
+    default 0 if DBGLVL_HWMAC_RX_NON
+    default 1 if DBGLVL_HWMAC_RX_CRI
+    default 2 if DBGLVL_HWMAC_RX_ERR
+    default 3 if DBGLVL_HWMAC_RX_WRN
+    default 4 if DBGLVL_HWMAC_RX_INF
+    default 5 if DBGLVL_HWMAC_RX_DBG
+    default 6 if DBGLVL_HWMAC_RX_VRB
+    default 7 if DBGLVL_HWMAC_RX_TRC
+
+    choice
+    prompt "DBGLVL_HWMAC_MMU"
+        config DBGLVL_HWMAC_MMU_NON
+            bool "LVL_NON"
+        config DBGLVL_HWMAC_MMU_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HWMAC_MMU_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HWMAC_MMU_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HWMAC_MMU_INF
+            bool "LVL_INF"
+        config DBGLVL_HWMAC_MMU_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HWMAC_MMU_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HWMAC_MMU_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HWMAC_MMU
+    int
+    default 0 if DBGLVL_HWMAC_MMU_NON
+    default 1 if DBGLVL_HWMAC_MMU_CRI
+    default 2 if DBGLVL_HWMAC_MMU_ERR
+    default 3 if DBGLVL_HWMAC_MMU_WRN
+    default 4 if DBGLVL_HWMAC_MMU_INF
+    default 5 if DBGLVL_HWMAC_MMU_DBG
+    default 6 if DBGLVL_HWMAC_MMU_VRB
+    default 7 if DBGLVL_HWMAC_MMU_TRC
+
+    choice
+    prompt "DBGLVL_HWMAC_MON"
+        config DBGLVL_HWMAC_MON_NON
+            bool "LVL_NON"
+        config DBGLVL_HWMAC_MON_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HWMAC_MON_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HWMAC_MON_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HWMAC_MON_INF
+            bool "LVL_INF"
+        config DBGLVL_HWMAC_MON_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HWMAC_MON_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HWMAC_MON_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HWMAC_MON
+    int
+    default 0 if DBGLVL_HWMAC_MON_NON
+    default 1 if DBGLVL_HWMAC_MON_CRI
+    default 2 if DBGLVL_HWMAC_MON_ERR
+    default 3 if DBGLVL_HWMAC_MON_WRN
+    default 4 if DBGLVL_HWMAC_MON_INF
+    default 5 if DBGLVL_HWMAC_MON_DBG
+    default 6 if DBGLVL_HWMAC_MON_VRB
+    default 7 if DBGLVL_HWMAC_MON_TRC
+
+    choice
+    prompt "DBGLVL_HWMAC_HAL"
+        config DBGLVL_HWMAC_HAL_NON
+            bool "LVL_NON"
+        config DBGLVL_HWMAC_HAL_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HWMAC_HAL_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HWMAC_HAL_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HWMAC_HAL_INF
+            bool "LVL_INF"
+        config DBGLVL_HWMAC_HAL_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HWMAC_HAL_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HWMAC_HAL_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HWMAC_HAL
+    int
+    default 0 if DBGLVL_HWMAC_HAL_NON
+    default 1 if DBGLVL_HWMAC_HAL_CRI
+    default 2 if DBGLVL_HWMAC_HAL_ERR
+    default 3 if DBGLVL_HWMAC_HAL_WRN
+    default 4 if DBGLVL_HWMAC_HAL_INF
+    default 5 if DBGLVL_HWMAC_HAL_DBG
+    default 6 if DBGLVL_HWMAC_HAL_VRB
+    default 7 if DBGLVL_HWMAC_HAL_TRC
+
+    choice
+    prompt "DBGLVL_UB_HDR"
+        config DBGLVL_UB_HDR_NON
+            bool "LVL_NON"
+        config DBGLVL_UB_HDR_CRI
+            bool "LVL_CRI"
+        config DBGLVL_UB_HDR_ERR
+            bool "LVL_ERR"
+        config DBGLVL_UB_HDR_WRN
+            bool "LVL_WRN"
+        config DBGLVL_UB_HDR_INF
+            bool "LVL_INF"
+        config DBGLVL_UB_HDR_DBG
+            bool "LVL_DBG"
+        config DBGLVL_UB_HDR_VRB
+            bool "LVL_VRB"
+        config DBGLVL_UB_HDR_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_UB_HDR
+    int
+    default 0 if DBGLVL_UB_HDR_NON
+    default 1 if DBGLVL_UB_HDR_CRI
+    default 2 if DBGLVL_UB_HDR_ERR
+    default 3 if DBGLVL_UB_HDR_WRN
+    default 4 if DBGLVL_UB_HDR_INF
+    default 5 if DBGLVL_UB_HDR_DBG
+    default 6 if DBGLVL_UB_HDR_VRB
+    default 7 if DBGLVL_UB_HDR_TRC
+
+    choice
+    prompt "DBGLVL_LOW_PRIO"
+        config DBGLVL_LOW_PRIO_NON
+            bool "LVL_NON"
+        config DBGLVL_LOW_PRIO_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LOW_PRIO_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LOW_PRIO_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LOW_PRIO_INF
+            bool "LVL_INF"
+        config DBGLVL_LOW_PRIO_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LOW_PRIO_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LOW_PRIO_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LOW_PRIO
+    int
+    default 0 if DBGLVL_LOW_PRIO_NON
+    default 1 if DBGLVL_LOW_PRIO_CRI
+    default 2 if DBGLVL_LOW_PRIO_ERR
+    default 3 if DBGLVL_LOW_PRIO_WRN
+    default 4 if DBGLVL_LOW_PRIO_INF
+    default 5 if DBGLVL_LOW_PRIO_DBG
+    default 6 if DBGLVL_LOW_PRIO_VRB
+    default 7 if DBGLVL_LOW_PRIO_TRC
+
+    choice
+    depends on HW_DBG_EN
+    prompt "DBGLVL_HW_DBG_EN"
+        config DBGLVL_HW_DBG_EN_NON
+            bool "LVL_NON"
+        config DBGLVL_HW_DBG_EN_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HW_DBG_EN_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HW_DBG_EN_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HW_DBG_EN_INF
+            bool "LVL_INF"
+        config DBGLVL_HW_DBG_EN_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HW_DBG_EN_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HW_DBG_EN_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HW_DBG_EN
+    int
+    default 0 if DBGLVL_HW_DBG_EN_NON
+    default 1 if DBGLVL_HW_DBG_EN_CRI
+    default 2 if DBGLVL_HW_DBG_EN_ERR
+    default 3 if DBGLVL_HW_DBG_EN_WRN
+    default 4 if DBGLVL_HW_DBG_EN_INF
+    default 5 if DBGLVL_HW_DBG_EN_DBG
+    default 6 if DBGLVL_HW_DBG_EN_VRB
+    default 7 if DBGLVL_HW_DBG_EN_TRC
+
+    choice
+    prompt "DBGLVL_FIFO"
+        config DBGLVL_FIFO_NON
+            bool "LVL_NON"
+        config DBGLVL_FIFO_CRI
+            bool "LVL_CRI"
+        config DBGLVL_FIFO_ERR
+            bool "LVL_ERR"
+        config DBGLVL_FIFO_WRN
+            bool "LVL_WRN"
+        config DBGLVL_FIFO_INF
+            bool "LVL_INF"
+        config DBGLVL_FIFO_DBG
+            bool "LVL_DBG"
+        config DBGLVL_FIFO_VRB
+            bool "LVL_VRB"
+        config DBGLVL_FIFO_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_FIFO
+    int
+    default 0 if DBGLVL_FIFO_NON
+    default 1 if DBGLVL_FIFO_CRI
+    default 2 if DBGLVL_FIFO_ERR
+    default 3 if DBGLVL_FIFO_WRN
+    default 4 if DBGLVL_FIFO_INF
+    default 5 if DBGLVL_FIFO_DBG
+    default 6 if DBGLVL_FIFO_VRB
+    default 7 if DBGLVL_FIFO_TRC
+
+endmenu
+
+menu "SW Components Logs"
+
+    choice
+    prompt "DBGLVL_PARTITION"
+        config DBGLVL_PARTITION_NON
+            bool "LVL_NON"
+        config DBGLVL_PARTITION_CRI
+            bool "LVL_CRI"
+        config DBGLVL_PARTITION_ERR
+            bool "LVL_ERR"
+        config DBGLVL_PARTITION_WRN
+            bool "LVL_WRN"
+        config DBGLVL_PARTITION_INF
+            bool "LVL_INF"
+        config DBGLVL_PARTITION_DBG
+            bool "LVL_DBG"
+        config DBGLVL_PARTITION_VRB
+            bool "LVL_VRB"
+        config DBGLVL_PARTITION_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_PARTITION
+    int
+    default 0 if DBGLVL_PARTITION_NON
+    default 1 if DBGLVL_PARTITION_CRI
+    default 2 if DBGLVL_PARTITION_ERR
+    default 3 if DBGLVL_PARTITION_WRN
+    default 4 if DBGLVL_PARTITION_INF
+    default 5 if DBGLVL_PARTITION_DBG
+    default 6 if DBGLVL_PARTITION_VRB
+    default 7 if DBGLVL_PARTITION_TRC
+
+    choice
+    prompt "DBGLVL_TRAFFIC_IF"
+        config DBGLVL_TRAFFIC_IF_NON
+            bool "LVL_NON"
+        config DBGLVL_TRAFFIC_IF_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TRAFFIC_IF_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TRAFFIC_IF_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TRAFFIC_IF_INF
+            bool "LVL_INF"
+        config DBGLVL_TRAFFIC_IF_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TRAFFIC_IF_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TRAFFIC_IF_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TRAFFIC_IF
+    int
+    default 0 if DBGLVL_TRAFFIC_IF_NON
+    default 1 if DBGLVL_TRAFFIC_IF_CRI
+    default 2 if DBGLVL_TRAFFIC_IF_ERR
+    default 3 if DBGLVL_TRAFFIC_IF_WRN
+    default 4 if DBGLVL_TRAFFIC_IF_INF
+    default 5 if DBGLVL_TRAFFIC_IF_DBG
+    default 6 if DBGLVL_TRAFFIC_IF_VRB
+    default 7 if DBGLVL_TRAFFIC_IF_TRC
+
+    choice
+    prompt "DBGLVL_TRAFFIC_STACK"
+        config DBGLVL_TRAFFIC_STACK_NON
+            bool "LVL_NON"
+        config DBGLVL_TRAFFIC_STACK_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TRAFFIC_STACK_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TRAFFIC_STACK_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TRAFFIC_STACK_INF
+            bool "LVL_INF"
+        config DBGLVL_TRAFFIC_STACK_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TRAFFIC_STACK_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TRAFFIC_STACK_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TRAFFIC_STACK
+    int
+    default 0 if DBGLVL_TRAFFIC_STACK_NON
+    default 1 if DBGLVL_TRAFFIC_STACK_CRI
+    default 2 if DBGLVL_TRAFFIC_STACK_ERR
+    default 3 if DBGLVL_TRAFFIC_STACK_WRN
+    default 4 if DBGLVL_TRAFFIC_STACK_INF
+    default 5 if DBGLVL_TRAFFIC_STACK_DBG
+    default 6 if DBGLVL_TRAFFIC_STACK_VRB
+    default 7 if DBGLVL_TRAFFIC_STACK_TRC
+
+    choice
+    prompt "DBGLVL_UB_FLOAT"
+        config DBGLVL_UB_FLOAT_NON
+            bool "LVL_NON"
+        config DBGLVL_UB_FLOAT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_UB_FLOAT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_UB_FLOAT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_UB_FLOAT_INF
+            bool "LVL_INF"
+        config DBGLVL_UB_FLOAT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_UB_FLOAT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_UB_FLOAT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_UB_FLOAT
+    int
+    default 0 if DBGLVL_UB_FLOAT_NON
+    default 1 if DBGLVL_UB_FLOAT_CRI
+    default 2 if DBGLVL_UB_FLOAT_ERR
+    default 3 if DBGLVL_UB_FLOAT_WRN
+    default 4 if DBGLVL_UB_FLOAT_INF
+    default 5 if DBGLVL_UB_FLOAT_DBG
+    default 6 if DBGLVL_UB_FLOAT_VRB
+    default 7 if DBGLVL_UB_FLOAT_TRC
+
+    choice
+    prompt "DBGLVL_THROUGHPUT"
+        config DBGLVL_THROUGHPUT_NON
+            bool "LVL_NON"
+        config DBGLVL_THROUGHPUT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_THROUGHPUT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_THROUGHPUT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_THROUGHPUT_INF
+            bool "LVL_INF"
+        config DBGLVL_THROUGHPUT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_THROUGHPUT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_THROUGHPUT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_THROUGHPUT
+    int
+    default 0 if DBGLVL_THROUGHPUT_NON
+    default 1 if DBGLVL_THROUGHPUT_CRI
+    default 2 if DBGLVL_THROUGHPUT_ERR
+    default 3 if DBGLVL_THROUGHPUT_WRN
+    default 4 if DBGLVL_THROUGHPUT_INF
+    default 5 if DBGLVL_THROUGHPUT_DBG
+    default 6 if DBGLVL_THROUGHPUT_VRB
+    default 7 if DBGLVL_THROUGHPUT_TRC
+
+    choice
+    prompt "DBGLVL_LIST"
+        config DBGLVL_LIST_NON
+            bool "LVL_NON"
+        config DBGLVL_LIST_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LIST_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LIST_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LIST_INF
+            bool "LVL_INF"
+        config DBGLVL_LIST_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LIST_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LIST_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LIST
+    int
+    default 0 if DBGLVL_LIST_NON
+    default 1 if DBGLVL_LIST_CRI
+    default 2 if DBGLVL_LIST_ERR
+    default 3 if DBGLVL_LIST_WRN
+    default 4 if DBGLVL_LIST_INF
+    default 5 if DBGLVL_LIST_DBG
+    default 6 if DBGLVL_LIST_VRB
+    default 7 if DBGLVL_LIST_TRC
+
+    choice
+    prompt "DBGLVL_OBJ_POOL"
+        config DBGLVL_OBJ_POOL_NON
+            bool "LVL_NON"
+        config DBGLVL_OBJ_POOL_CRI
+            bool "LVL_CRI"
+        config DBGLVL_OBJ_POOL_ERR
+            bool "LVL_ERR"
+        config DBGLVL_OBJ_POOL_WRN
+            bool "LVL_WRN"
+        config DBGLVL_OBJ_POOL_INF
+            bool "LVL_INF"
+        config DBGLVL_OBJ_POOL_DBG
+            bool "LVL_DBG"
+        config DBGLVL_OBJ_POOL_VRB
+            bool "LVL_VRB"
+        config DBGLVL_OBJ_POOL_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_OBJ_POOL
+    int
+    default 0 if DBGLVL_OBJ_POOL_NON
+    default 1 if DBGLVL_OBJ_POOL_CRI
+    default 2 if DBGLVL_OBJ_POOL_ERR
+    default 3 if DBGLVL_OBJ_POOL_WRN
+    default 4 if DBGLVL_OBJ_POOL_INF
+    default 5 if DBGLVL_OBJ_POOL_DBG
+    default 6 if DBGLVL_OBJ_POOL_VRB
+    default 7 if DBGLVL_OBJ_POOL_TRC
+
+    choice
+    prompt "DBGLVL_UB_PUBSUBS"
+        config DBGLVL_UB_PUBSUBS_NON
+            bool "LVL_NON"
+        config DBGLVL_UB_PUBSUBS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_UB_PUBSUBS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_UB_PUBSUBS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_UB_PUBSUBS_INF
+            bool "LVL_INF"
+        config DBGLVL_UB_PUBSUBS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_UB_PUBSUBS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_UB_PUBSUBS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_UB_PUBSUBS
+    int
+    default 0 if DBGLVL_UB_PUBSUBS_NON
+    default 1 if DBGLVL_UB_PUBSUBS_CRI
+    default 2 if DBGLVL_UB_PUBSUBS_ERR
+    default 3 if DBGLVL_UB_PUBSUBS_WRN
+    default 4 if DBGLVL_UB_PUBSUBS_INF
+    default 5 if DBGLVL_UB_PUBSUBS_DBG
+    default 6 if DBGLVL_UB_PUBSUBS_VRB
+    default 7 if DBGLVL_UB_PUBSUBS_TRC
+
+    choice
+    prompt "DBGLVL_SAN_CHK"
+        config DBGLVL_SAN_CHK_NON
+            bool "LVL_NON"
+        config DBGLVL_SAN_CHK_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAN_CHK_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAN_CHK_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAN_CHK_INF
+            bool "LVL_INF"
+        config DBGLVL_SAN_CHK_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAN_CHK_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAN_CHK_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAN_CHK
+    int
+    default 0 if DBGLVL_SAN_CHK_NON
+    default 1 if DBGLVL_SAN_CHK_CRI
+    default 2 if DBGLVL_SAN_CHK_ERR
+    default 3 if DBGLVL_SAN_CHK_WRN
+    default 4 if DBGLVL_SAN_CHK_INF
+    default 5 if DBGLVL_SAN_CHK_DBG
+    default 6 if DBGLVL_SAN_CHK_VRB
+    default 7 if DBGLVL_SAN_CHK_TRC
+
+    choice
+    prompt "DBGLVL_SW_DBG"
+        config DBGLVL_SW_DBG_NON
+            bool "LVL_NON"
+        config DBGLVL_SW_DBG_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SW_DBG_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SW_DBG_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SW_DBG_INF
+            bool "LVL_INF"
+        config DBGLVL_SW_DBG_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SW_DBG_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SW_DBG_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SW_DBG
+    int
+    default 0 if DBGLVL_SW_DBG_NON
+    default 1 if DBGLVL_SW_DBG_CRI
+    default 2 if DBGLVL_SW_DBG_ERR
+    default 3 if DBGLVL_SW_DBG_WRN
+    default 4 if DBGLVL_SW_DBG_INF
+    default 5 if DBGLVL_SW_DBG_DBG
+    default 6 if DBGLVL_SW_DBG_VRB
+    default 7 if DBGLVL_SW_DBG_TRC
+
+    choice
+    prompt "DBGLVL_FBUF_SW"
+        config DBGLVL_FBUF_SW_NON
+            bool "LVL_NON"
+        config DBGLVL_FBUF_SW_CRI
+            bool "LVL_CRI"
+        config DBGLVL_FBUF_SW_ERR
+            bool "LVL_ERR"
+        config DBGLVL_FBUF_SW_WRN
+            bool "LVL_WRN"
+        config DBGLVL_FBUF_SW_INF
+            bool "LVL_INF"
+        config DBGLVL_FBUF_SW_DBG
+            bool "LVL_DBG"
+        config DBGLVL_FBUF_SW_VRB
+            bool "LVL_VRB"
+        config DBGLVL_FBUF_SW_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_FBUF_SW
+    int
+    default 0 if DBGLVL_FBUF_SW_NON
+    default 1 if DBGLVL_FBUF_SW_CRI
+    default 2 if DBGLVL_FBUF_SW_ERR
+    default 3 if DBGLVL_FBUF_SW_WRN
+    default 4 if DBGLVL_FBUF_SW_INF
+    default 5 if DBGLVL_FBUF_SW_DBG
+    default 6 if DBGLVL_FBUF_SW_VRB
+    default 7 if DBGLVL_FBUF_SW_TRC
+
+endmenu
+
+menu "MAC Logs"
+
+    choice
+    prompt "DBGLVL_INIT"
+        config DBGLVL_INIT_NON
+            bool "LVL_NON"
+        config DBGLVL_INIT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_INIT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_INIT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_INIT_INF
+            bool "LVL_INF"
+        config DBGLVL_INIT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_INIT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_INIT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_INIT
+    int
+    default 0 if DBGLVL_INIT_NON
+    default 1 if DBGLVL_INIT_CRI
+    default 2 if DBGLVL_INIT_ERR
+    default 3 if DBGLVL_INIT_WRN
+    default 4 if DBGLVL_INIT_INF
+    default 5 if DBGLVL_INIT_DBG
+    default 6 if DBGLVL_INIT_VRB
+    default 7 if DBGLVL_INIT_TRC
+
+    choice
+    depends on SME_EN
+    prompt "DBGLVL_SME"
+        config DBGLVL_SME_NON
+            bool "LVL_NON"
+        config DBGLVL_SME_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SME_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SME_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SME_INF
+            bool "LVL_INF"
+        config DBGLVL_SME_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SME_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SME_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SME
+    int
+    default 0 if DBGLVL_SME_NON
+    default 1 if DBGLVL_SME_CRI
+    default 2 if DBGLVL_SME_ERR
+    default 3 if DBGLVL_SME_WRN
+    default 4 if DBGLVL_SME_INF
+    default 5 if DBGLVL_SME_DBG
+    default 6 if DBGLVL_SME_VRB
+    default 7 if DBGLVL_SME_TRC
+
+    choice
+    prompt "DBGLVL_FBUF"
+        config DBGLVL_FBUF_NON
+            bool "LVL_NON"
+        config DBGLVL_FBUF_CRI
+            bool "LVL_CRI"
+        config DBGLVL_FBUF_ERR
+            bool "LVL_ERR"
+        config DBGLVL_FBUF_WRN
+            bool "LVL_WRN"
+        config DBGLVL_FBUF_INF
+            bool "LVL_INF"
+        config DBGLVL_FBUF_DBG
+            bool "LVL_DBG"
+        config DBGLVL_FBUF_VRB
+            bool "LVL_VRB"
+        config DBGLVL_FBUF_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_FBUF
+    int
+    default 0 if DBGLVL_FBUF_NON
+    default 1 if DBGLVL_FBUF_CRI
+    default 2 if DBGLVL_FBUF_ERR
+    default 3 if DBGLVL_FBUF_WRN
+    default 4 if DBGLVL_FBUF_INF
+    default 5 if DBGLVL_FBUF_DBG
+    default 6 if DBGLVL_FBUF_VRB
+    default 7 if DBGLVL_FBUF_TRC
+
+    choice
+    depends on SYNC_EN
+    prompt "DBGLVL_SYNC"
+        config DBGLVL_SYNC_NON
+            bool "LVL_NON"
+        config DBGLVL_SYNC_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SYNC_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SYNC_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SYNC_INF
+            bool "LVL_INF"
+        config DBGLVL_SYNC_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SYNC_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SYNC_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SYNC
+    int
+    default 0 if DBGLVL_SYNC_NON
+    default 1 if DBGLVL_SYNC_CRI
+    default 2 if DBGLVL_SYNC_ERR
+    default 3 if DBGLVL_SYNC_WRN
+    default 4 if DBGLVL_SYNC_INF
+    default 5 if DBGLVL_SYNC_DBG
+    default 6 if DBGLVL_SYNC_VRB
+    default 7 if DBGLVL_SYNC_TRC
+
+    choice
+    depends on AUTH_EN
+    prompt "DBGLVL_AUTH"
+        config DBGLVL_AUTH_NON
+            bool "LVL_NON"
+        config DBGLVL_AUTH_CRI
+            bool "LVL_CRI"
+        config DBGLVL_AUTH_ERR
+            bool "LVL_ERR"
+        config DBGLVL_AUTH_WRN
+            bool "LVL_WRN"
+        config DBGLVL_AUTH_INF
+            bool "LVL_INF"
+        config DBGLVL_AUTH_DBG
+            bool "LVL_DBG"
+        config DBGLVL_AUTH_VRB
+            bool "LVL_VRB"
+        config DBGLVL_AUTH_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_AUTH
+    int
+    default 0 if DBGLVL_AUTH_NON
+    default 1 if DBGLVL_AUTH_CRI
+    default 2 if DBGLVL_AUTH_ERR
+    default 3 if DBGLVL_AUTH_WRN
+    default 4 if DBGLVL_AUTH_INF
+    default 5 if DBGLVL_AUTH_DBG
+    default 6 if DBGLVL_AUTH_VRB
+    default 7 if DBGLVL_AUTH_TRC
+
+    choice
+    depends on SAE_EN
+    prompt "DBGLVL_SAE"
+        config DBGLVL_SAE_NON
+            bool "LVL_NON"
+        config DBGLVL_SAE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAE_INF
+            bool "LVL_INF"
+        config DBGLVL_SAE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAE
+    int
+    default 0 if DBGLVL_SAE_NON
+    default 1 if DBGLVL_SAE_CRI
+    default 2 if DBGLVL_SAE_ERR
+    default 3 if DBGLVL_SAE_WRN
+    default 4 if DBGLVL_SAE_INF
+    default 5 if DBGLVL_SAE_DBG
+    default 6 if DBGLVL_SAE_VRB
+    default 7 if DBGLVL_SAE_TRC
+
+    choice
+    depends on BIP_EN
+    prompt "DBGLVL_BIP"
+        config DBGLVL_BIP_NON
+            bool "LVL_NON"
+        config DBGLVL_BIP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_BIP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_BIP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_BIP_INF
+            bool "LVL_INF"
+        config DBGLVL_BIP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_BIP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_BIP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_BIP
+    int
+    default 0 if DBGLVL_BIP_NON
+    default 1 if DBGLVL_BIP_CRI
+    default 2 if DBGLVL_BIP_ERR
+    default 3 if DBGLVL_BIP_WRN
+    default 4 if DBGLVL_BIP_INF
+    default 5 if DBGLVL_BIP_DBG
+    default 6 if DBGLVL_BIP_VRB
+    default 7 if DBGLVL_BIP_TRC
+
+    choice
+    prompt "DBGLVL_LAYER_MAC80211"
+        config DBGLVL_LAYER_MAC80211_NON
+            bool "LVL_NON"
+        config DBGLVL_LAYER_MAC80211_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LAYER_MAC80211_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LAYER_MAC80211_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LAYER_MAC80211_INF
+            bool "LVL_INF"
+        config DBGLVL_LAYER_MAC80211_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LAYER_MAC80211_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LAYER_MAC80211_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LAYER_MAC80211
+    int
+    default 0 if DBGLVL_LAYER_MAC80211_NON
+    default 1 if DBGLVL_LAYER_MAC80211_CRI
+    default 2 if DBGLVL_LAYER_MAC80211_ERR
+    default 3 if DBGLVL_LAYER_MAC80211_WRN
+    default 4 if DBGLVL_LAYER_MAC80211_INF
+    default 5 if DBGLVL_LAYER_MAC80211_DBG
+    default 6 if DBGLVL_LAYER_MAC80211_VRB
+    default 7 if DBGLVL_LAYER_MAC80211_TRC
+
+    choice
+    prompt "DBGLVL_LAYER_HW_MAC80211"
+        config DBGLVL_LAYER_HW_MAC80211_NON
+            bool "LVL_NON"
+        config DBGLVL_LAYER_HW_MAC80211_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LAYER_HW_MAC80211_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LAYER_HW_MAC80211_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LAYER_HW_MAC80211_INF
+            bool "LVL_INF"
+        config DBGLVL_LAYER_HW_MAC80211_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LAYER_HW_MAC80211_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LAYER_HW_MAC80211_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LAYER_HW_MAC80211
+    int
+    default 0 if DBGLVL_LAYER_HW_MAC80211_NON
+    default 1 if DBGLVL_LAYER_HW_MAC80211_CRI
+    default 2 if DBGLVL_LAYER_HW_MAC80211_ERR
+    default 3 if DBGLVL_LAYER_HW_MAC80211_WRN
+    default 4 if DBGLVL_LAYER_HW_MAC80211_INF
+    default 5 if DBGLVL_LAYER_HW_MAC80211_DBG
+    default 6 if DBGLVL_LAYER_HW_MAC80211_VRB
+    default 7 if DBGLVL_LAYER_HW_MAC80211_TRC
+
+    choice
+    prompt "DBGLVL_MAC80211_HPL"
+        config DBGLVL_MAC80211_HPL_NON
+            bool "LVL_NON"
+        config DBGLVL_MAC80211_HPL_CRI
+            bool "LVL_CRI"
+        config DBGLVL_MAC80211_HPL_ERR
+            bool "LVL_ERR"
+        config DBGLVL_MAC80211_HPL_WRN
+            bool "LVL_WRN"
+        config DBGLVL_MAC80211_HPL_INF
+            bool "LVL_INF"
+        config DBGLVL_MAC80211_HPL_DBG
+            bool "LVL_DBG"
+        config DBGLVL_MAC80211_HPL_VRB
+            bool "LVL_VRB"
+        config DBGLVL_MAC80211_HPL_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_MAC80211_HPL
+    int
+    default 0 if DBGLVL_MAC80211_HPL_NON
+    default 1 if DBGLVL_MAC80211_HPL_CRI
+    default 2 if DBGLVL_MAC80211_HPL_ERR
+    default 3 if DBGLVL_MAC80211_HPL_WRN
+    default 4 if DBGLVL_MAC80211_HPL_INF
+    default 5 if DBGLVL_MAC80211_HPL_DBG
+    default 6 if DBGLVL_MAC80211_HPL_VRB
+    default 7 if DBGLVL_MAC80211_HPL_TRC
+
+    choice
+    prompt "DBGLVL_MAC80211_LPL"
+        config DBGLVL_MAC80211_LPL_NON
+            bool "LVL_NON"
+        config DBGLVL_MAC80211_LPL_CRI
+            bool "LVL_CRI"
+        config DBGLVL_MAC80211_LPL_ERR
+            bool "LVL_ERR"
+        config DBGLVL_MAC80211_LPL_WRN
+            bool "LVL_WRN"
+        config DBGLVL_MAC80211_LPL_INF
+            bool "LVL_INF"
+        config DBGLVL_MAC80211_LPL_DBG
+            bool "LVL_DBG"
+        config DBGLVL_MAC80211_LPL_VRB
+            bool "LVL_VRB"
+        config DBGLVL_MAC80211_LPL_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_MAC80211_LPL
+    int
+    default 0 if DBGLVL_MAC80211_LPL_NON
+    default 1 if DBGLVL_MAC80211_LPL_CRI
+    default 2 if DBGLVL_MAC80211_LPL_ERR
+    default 3 if DBGLVL_MAC80211_LPL_WRN
+    default 4 if DBGLVL_MAC80211_LPL_INF
+    default 5 if DBGLVL_MAC80211_LPL_DBG
+    default 6 if DBGLVL_MAC80211_LPL_VRB
+    default 7 if DBGLVL_MAC80211_LPL_TRC
+
+    choice
+    depends on SA_Query_EN
+    prompt "DBGLVL_SA_QUERY"
+        config DBGLVL_SA_QUERY_NON
+            bool "LVL_NON"
+        config DBGLVL_SA_QUERY_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SA_QUERY_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SA_QUERY_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SA_QUERY_INF
+            bool "LVL_INF"
+        config DBGLVL_SA_QUERY_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SA_QUERY_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SA_QUERY_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SA_QUERY
+    int
+    default 0 if DBGLVL_SA_QUERY_NON
+    default 1 if DBGLVL_SA_QUERY_CRI
+    default 2 if DBGLVL_SA_QUERY_ERR
+    default 3 if DBGLVL_SA_QUERY_WRN
+    default 4 if DBGLVL_SA_QUERY_INF
+    default 5 if DBGLVL_SA_QUERY_DBG
+    default 6 if DBGLVL_SA_QUERY_VRB
+    default 7 if DBGLVL_SA_QUERY_TRC
+
+    choice
+    depends on TX_EN
+    prompt "DBGLVL_TX"
+        config DBGLVL_TX_NON
+            bool "LVL_NON"
+        config DBGLVL_TX_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TX_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TX_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TX_INF
+            bool "LVL_INF"
+        config DBGLVL_TX_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TX_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TX_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TX
+    int
+    default 0 if DBGLVL_TX_NON
+    default 1 if DBGLVL_TX_CRI
+    default 2 if DBGLVL_TX_ERR
+    default 3 if DBGLVL_TX_WRN
+    default 4 if DBGLVL_TX_INF
+    default 5 if DBGLVL_TX_DBG
+    default 6 if DBGLVL_TX_VRB
+    default 7 if DBGLVL_TX_TRC
+
+    choice
+    depends on TX_EN
+    prompt "DBGLVL_SAN_CHK_TX_FRM"
+        config DBGLVL_SAN_CHK_TX_FRM_NON
+            bool "LVL_NON"
+        config DBGLVL_SAN_CHK_TX_FRM_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAN_CHK_TX_FRM_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAN_CHK_TX_FRM_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAN_CHK_TX_FRM_INF
+            bool "LVL_INF"
+        config DBGLVL_SAN_CHK_TX_FRM_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAN_CHK_TX_FRM_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAN_CHK_TX_FRM_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAN_CHK_TX_FRM
+    int
+    default 0 if DBGLVL_SAN_CHK_TX_FRM_NON
+    default 1 if DBGLVL_SAN_CHK_TX_FRM_CRI
+    default 2 if DBGLVL_SAN_CHK_TX_FRM_ERR
+    default 3 if DBGLVL_SAN_CHK_TX_FRM_WRN
+    default 4 if DBGLVL_SAN_CHK_TX_FRM_INF
+    default 5 if DBGLVL_SAN_CHK_TX_FRM_DBG
+    default 6 if DBGLVL_SAN_CHK_TX_FRM_VRB
+    default 7 if DBGLVL_SAN_CHK_TX_FRM_TRC
+
+    choice
+    depends on TX_EN
+    prompt "DBGLVL_SAN_CHK_TX_SEC"
+        config DBGLVL_SAN_CHK_TX_SEC_NON
+            bool "LVL_NON"
+        config DBGLVL_SAN_CHK_TX_SEC_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAN_CHK_TX_SEC_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAN_CHK_TX_SEC_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAN_CHK_TX_SEC_INF
+            bool "LVL_INF"
+        config DBGLVL_SAN_CHK_TX_SEC_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAN_CHK_TX_SEC_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAN_CHK_TX_SEC_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAN_CHK_TX_SEC
+    int
+    default 0 if DBGLVL_SAN_CHK_TX_SEC_NON
+    default 1 if DBGLVL_SAN_CHK_TX_SEC_CRI
+    default 2 if DBGLVL_SAN_CHK_TX_SEC_ERR
+    default 3 if DBGLVL_SAN_CHK_TX_SEC_WRN
+    default 4 if DBGLVL_SAN_CHK_TX_SEC_INF
+    default 5 if DBGLVL_SAN_CHK_TX_SEC_DBG
+    default 6 if DBGLVL_SAN_CHK_TX_SEC_VRB
+    default 7 if DBGLVL_SAN_CHK_TX_SEC_TRC
+
+    choice
+    depends on TX_EN
+    prompt "DBGLVL_SAN_CHK_TX_MAC_HDR"
+        config DBGLVL_SAN_CHK_TX_MAC_HDR_NON
+            bool "LVL_NON"
+        config DBGLVL_SAN_CHK_TX_MAC_HDR_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAN_CHK_TX_MAC_HDR_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAN_CHK_TX_MAC_HDR_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAN_CHK_TX_MAC_HDR_INF
+            bool "LVL_INF"
+        config DBGLVL_SAN_CHK_TX_MAC_HDR_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAN_CHK_TX_MAC_HDR_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAN_CHK_TX_MAC_HDR_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAN_CHK_TX_MAC_HDR
+    int
+    default 0 if DBGLVL_SAN_CHK_TX_MAC_HDR_NON
+    default 1 if DBGLVL_SAN_CHK_TX_MAC_HDR_CRI
+    default 2 if DBGLVL_SAN_CHK_TX_MAC_HDR_ERR
+    default 3 if DBGLVL_SAN_CHK_TX_MAC_HDR_WRN
+    default 4 if DBGLVL_SAN_CHK_TX_MAC_HDR_INF
+    default 5 if DBGLVL_SAN_CHK_TX_MAC_HDR_DBG
+    default 6 if DBGLVL_SAN_CHK_TX_MAC_HDR_VRB
+    default 7 if DBGLVL_SAN_CHK_TX_MAC_HDR_TRC
+
+    choice
+    depends on TX_EN
+    prompt "DBGLVL_SAN_CHK_TX_PHY_HDR"
+        config DBGLVL_SAN_CHK_TX_PHY_HDR_NON
+            bool "LVL_NON"
+        config DBGLVL_SAN_CHK_TX_PHY_HDR_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAN_CHK_TX_PHY_HDR_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAN_CHK_TX_PHY_HDR_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAN_CHK_TX_PHY_HDR_INF
+            bool "LVL_INF"
+        config DBGLVL_SAN_CHK_TX_PHY_HDR_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAN_CHK_TX_PHY_HDR_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAN_CHK_TX_PHY_HDR_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAN_CHK_TX_PHY_HDR
+    int
+    default 0 if DBGLVL_SAN_CHK_TX_PHY_HDR_NON
+    default 1 if DBGLVL_SAN_CHK_TX_PHY_HDR_CRI
+    default 2 if DBGLVL_SAN_CHK_TX_PHY_HDR_ERR
+    default 3 if DBGLVL_SAN_CHK_TX_PHY_HDR_WRN
+    default 4 if DBGLVL_SAN_CHK_TX_PHY_HDR_INF
+    default 5 if DBGLVL_SAN_CHK_TX_PHY_HDR_DBG
+    default 6 if DBGLVL_SAN_CHK_TX_PHY_HDR_VRB
+    default 7 if DBGLVL_SAN_CHK_TX_PHY_HDR_TRC
+
+    choice
+    depends on TX_EN
+    prompt "DBGLVL_SAN_CHK_TX_UB_HDR"
+        config DBGLVL_SAN_CHK_TX_UB_HDR_NON
+            bool "LVL_NON"
+        config DBGLVL_SAN_CHK_TX_UB_HDR_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAN_CHK_TX_UB_HDR_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAN_CHK_TX_UB_HDR_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAN_CHK_TX_UB_HDR_INF
+            bool "LVL_INF"
+        config DBGLVL_SAN_CHK_TX_UB_HDR_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAN_CHK_TX_UB_HDR_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAN_CHK_TX_UB_HDR_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAN_CHK_TX_UB_HDR
+    int
+    default 0 if DBGLVL_SAN_CHK_TX_UB_HDR_NON
+    default 1 if DBGLVL_SAN_CHK_TX_UB_HDR_CRI
+    default 2 if DBGLVL_SAN_CHK_TX_UB_HDR_ERR
+    default 3 if DBGLVL_SAN_CHK_TX_UB_HDR_WRN
+    default 4 if DBGLVL_SAN_CHK_TX_UB_HDR_INF
+    default 5 if DBGLVL_SAN_CHK_TX_UB_HDR_DBG
+    default 6 if DBGLVL_SAN_CHK_TX_UB_HDR_VRB
+    default 7 if DBGLVL_SAN_CHK_TX_UB_HDR_TRC
+
+    choice
+    depends on RX_EN
+    prompt "DBGLVL_RX"
+        config DBGLVL_RX_NON
+            bool "LVL_NON"
+        config DBGLVL_RX_CRI
+            bool "LVL_CRI"
+        config DBGLVL_RX_ERR
+            bool "LVL_ERR"
+        config DBGLVL_RX_WRN
+            bool "LVL_WRN"
+        config DBGLVL_RX_INF
+            bool "LVL_INF"
+        config DBGLVL_RX_DBG
+            bool "LVL_DBG"
+        config DBGLVL_RX_VRB
+            bool "LVL_VRB"
+        config DBGLVL_RX_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_RX
+    int
+    default 0 if DBGLVL_RX_NON
+    default 1 if DBGLVL_RX_CRI
+    default 2 if DBGLVL_RX_ERR
+    default 3 if DBGLVL_RX_WRN
+    default 4 if DBGLVL_RX_INF
+    default 5 if DBGLVL_RX_DBG
+    default 6 if DBGLVL_RX_VRB
+    default 7 if DBGLVL_RX_TRC
+
+    choice
+    depends on RX_EN
+    prompt "DBGLVL_RX_UL"
+        config DBGLVL_RX_UL_NON
+            bool "LVL_NON"
+        config DBGLVL_RX_UL_CRI
+            bool "LVL_CRI"
+        config DBGLVL_RX_UL_ERR
+            bool "LVL_ERR"
+        config DBGLVL_RX_UL_WRN
+            bool "LVL_WRN"
+        config DBGLVL_RX_UL_INF
+            bool "LVL_INF"
+        config DBGLVL_RX_UL_DBG
+            bool "LVL_DBG"
+        config DBGLVL_RX_UL_VRB
+            bool "LVL_VRB"
+        config DBGLVL_RX_UL_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_RX_UL
+    int
+    default 0 if DBGLVL_RX_UL_NON
+    default 1 if DBGLVL_RX_UL_CRI
+    default 2 if DBGLVL_RX_UL_ERR
+    default 3 if DBGLVL_RX_UL_WRN
+    default 4 if DBGLVL_RX_UL_INF
+    default 5 if DBGLVL_RX_UL_DBG
+    default 6 if DBGLVL_RX_UL_VRB
+    default 7 if DBGLVL_RX_UL_TRC
+
+    choice
+    depends on RX_EN
+    prompt "DBGLVL_SAN_CHK_RX_FRM"
+        config DBGLVL_SAN_CHK_RX_FRM_NON
+            bool "LVL_NON"
+        config DBGLVL_SAN_CHK_RX_FRM_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAN_CHK_RX_FRM_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAN_CHK_RX_FRM_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAN_CHK_RX_FRM_INF
+            bool "LVL_INF"
+        config DBGLVL_SAN_CHK_RX_FRM_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAN_CHK_RX_FRM_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAN_CHK_RX_FRM_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAN_CHK_RX_FRM
+    int
+    default 0 if DBGLVL_SAN_CHK_RX_FRM_NON
+    default 1 if DBGLVL_SAN_CHK_RX_FRM_CRI
+    default 2 if DBGLVL_SAN_CHK_RX_FRM_ERR
+    default 3 if DBGLVL_SAN_CHK_RX_FRM_WRN
+    default 4 if DBGLVL_SAN_CHK_RX_FRM_INF
+    default 5 if DBGLVL_SAN_CHK_RX_FRM_DBG
+    default 6 if DBGLVL_SAN_CHK_RX_FRM_VRB
+    default 7 if DBGLVL_SAN_CHK_RX_FRM_TRC
+
+    choice
+    depends on RX_EN
+    prompt "DBGLVL_SAN_CHK_UB_HDR"
+        config DBGLVL_SAN_CHK_UB_HDR_NON
+            bool "LVL_NON"
+        config DBGLVL_SAN_CHK_UB_HDR_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAN_CHK_UB_HDR_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAN_CHK_UB_HDR_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAN_CHK_UB_HDR_INF
+            bool "LVL_INF"
+        config DBGLVL_SAN_CHK_UB_HDR_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAN_CHK_UB_HDR_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAN_CHK_UB_HDR_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAN_CHK_UB_HDR
+    int
+    default 0 if DBGLVL_SAN_CHK_UB_HDR_NON
+    default 1 if DBGLVL_SAN_CHK_UB_HDR_CRI
+    default 2 if DBGLVL_SAN_CHK_UB_HDR_ERR
+    default 3 if DBGLVL_SAN_CHK_UB_HDR_WRN
+    default 4 if DBGLVL_SAN_CHK_UB_HDR_INF
+    default 5 if DBGLVL_SAN_CHK_UB_HDR_DBG
+    default 6 if DBGLVL_SAN_CHK_UB_HDR_VRB
+    default 7 if DBGLVL_SAN_CHK_UB_HDR_TRC
+
+    choice
+    depends on RX_EN
+    prompt "DBGLVL_SAN_CHK_RX_MAC_HDR"
+        config DBGLVL_SAN_CHK_RX_MAC_HDR_NON
+            bool "LVL_NON"
+        config DBGLVL_SAN_CHK_RX_MAC_HDR_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAN_CHK_RX_MAC_HDR_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAN_CHK_RX_MAC_HDR_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAN_CHK_RX_MAC_HDR_INF
+            bool "LVL_INF"
+        config DBGLVL_SAN_CHK_RX_MAC_HDR_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAN_CHK_RX_MAC_HDR_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAN_CHK_RX_MAC_HDR_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAN_CHK_RX_MAC_HDR
+    int
+    default 0 if DBGLVL_SAN_CHK_RX_MAC_HDR_NON
+    default 1 if DBGLVL_SAN_CHK_RX_MAC_HDR_CRI
+    default 2 if DBGLVL_SAN_CHK_RX_MAC_HDR_ERR
+    default 3 if DBGLVL_SAN_CHK_RX_MAC_HDR_WRN
+    default 4 if DBGLVL_SAN_CHK_RX_MAC_HDR_INF
+    default 5 if DBGLVL_SAN_CHK_RX_MAC_HDR_DBG
+    default 6 if DBGLVL_SAN_CHK_RX_MAC_HDR_VRB
+    default 7 if DBGLVL_SAN_CHK_RX_MAC_HDR_TRC
+
+    choice
+    depends on RX_EN
+    prompt "DBGLVL_SAN_CHK_RX_MAC_SEC"
+        config DBGLVL_SAN_CHK_RX_MAC_SEC_NON
+            bool "LVL_NON"
+        config DBGLVL_SAN_CHK_RX_MAC_SEC_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SAN_CHK_RX_MAC_SEC_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SAN_CHK_RX_MAC_SEC_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SAN_CHK_RX_MAC_SEC_INF
+            bool "LVL_INF"
+        config DBGLVL_SAN_CHK_RX_MAC_SEC_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SAN_CHK_RX_MAC_SEC_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SAN_CHK_RX_MAC_SEC_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SAN_CHK_RX_MAC_SEC
+    int
+    default 0 if DBGLVL_SAN_CHK_RX_MAC_SEC_NON
+    default 1 if DBGLVL_SAN_CHK_RX_MAC_SEC_CRI
+    default 2 if DBGLVL_SAN_CHK_RX_MAC_SEC_ERR
+    default 3 if DBGLVL_SAN_CHK_RX_MAC_SEC_WRN
+    default 4 if DBGLVL_SAN_CHK_RX_MAC_SEC_INF
+    default 5 if DBGLVL_SAN_CHK_RX_MAC_SEC_DBG
+    default 6 if DBGLVL_SAN_CHK_RX_MAC_SEC_VRB
+    default 7 if DBGLVL_SAN_CHK_RX_MAC_SEC_TRC
+
+    choice
+    depends on RX_DEFRAG
+    prompt "DBGLVL_DEFRAG"
+        config DBGLVL_DEFRAG_NON
+            bool "LVL_NON"
+        config DBGLVL_DEFRAG_CRI
+            bool "LVL_CRI"
+        config DBGLVL_DEFRAG_ERR
+            bool "LVL_ERR"
+        config DBGLVL_DEFRAG_WRN
+            bool "LVL_WRN"
+        config DBGLVL_DEFRAG_INF
+            bool "LVL_INF"
+        config DBGLVL_DEFRAG_DBG
+            bool "LVL_DBG"
+        config DBGLVL_DEFRAG_VRB
+            bool "LVL_VRB"
+        config DBGLVL_DEFRAG_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_DEFRAG
+    int
+    default 0 if DBGLVL_DEFRAG_NON
+    default 1 if DBGLVL_DEFRAG_CRI
+    default 2 if DBGLVL_DEFRAG_ERR
+    default 3 if DBGLVL_DEFRAG_WRN
+    default 4 if DBGLVL_DEFRAG_INF
+    default 5 if DBGLVL_DEFRAG_DBG
+    default 6 if DBGLVL_DEFRAG_VRB
+    default 7 if DBGLVL_DEFRAG_TRC
+
+    choice
+    depends on TX_EN
+    prompt "DBGLVL_TX_BA_SESSION"
+        config DBGLVL_TX_BA_SESSION_NON
+            bool "LVL_NON"
+        config DBGLVL_TX_BA_SESSION_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TX_BA_SESSION_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TX_BA_SESSION_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TX_BA_SESSION_INF
+            bool "LVL_INF"
+        config DBGLVL_TX_BA_SESSION_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TX_BA_SESSION_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TX_BA_SESSION_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TX_BA_SESSION
+    int
+    default 0 if DBGLVL_TX_BA_SESSION_NON
+    default 1 if DBGLVL_TX_BA_SESSION_CRI
+    default 2 if DBGLVL_TX_BA_SESSION_ERR
+    default 3 if DBGLVL_TX_BA_SESSION_WRN
+    default 4 if DBGLVL_TX_BA_SESSION_INF
+    default 5 if DBGLVL_TX_BA_SESSION_DBG
+    default 6 if DBGLVL_TX_BA_SESSION_VRB
+    default 7 if DBGLVL_TX_BA_SESSION_TRC
+
+    choice
+    depends on RX_EN
+    prompt "DBGLVL_RX_BA_SESSION"
+        config DBGLVL_RX_BA_SESSION_NON
+            bool "LVL_NON"
+        config DBGLVL_RX_BA_SESSION_CRI
+            bool "LVL_CRI"
+        config DBGLVL_RX_BA_SESSION_ERR
+            bool "LVL_ERR"
+        config DBGLVL_RX_BA_SESSION_WRN
+            bool "LVL_WRN"
+        config DBGLVL_RX_BA_SESSION_INF
+            bool "LVL_INF"
+        config DBGLVL_RX_BA_SESSION_DBG
+            bool "LVL_DBG"
+        config DBGLVL_RX_BA_SESSION_VRB
+            bool "LVL_VRB"
+        config DBGLVL_RX_BA_SESSION_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_RX_BA_SESSION
+    int
+    default 0 if DBGLVL_RX_BA_SESSION_NON
+    default 1 if DBGLVL_RX_BA_SESSION_CRI
+    default 2 if DBGLVL_RX_BA_SESSION_ERR
+    default 3 if DBGLVL_RX_BA_SESSION_WRN
+    default 4 if DBGLVL_RX_BA_SESSION_INF
+    default 5 if DBGLVL_RX_BA_SESSION_DBG
+    default 6 if DBGLVL_RX_BA_SESSION_VRB
+    default 7 if DBGLVL_RX_BA_SESSION_TRC
+
+    choice
+    depends on BLOCK_ACK_EN
+    prompt "DBGLVL_REORDER"
+        config DBGLVL_REORDER_NON
+            bool "LVL_NON"
+        config DBGLVL_REORDER_CRI
+            bool "LVL_CRI"
+        config DBGLVL_REORDER_ERR
+            bool "LVL_ERR"
+        config DBGLVL_REORDER_WRN
+            bool "LVL_WRN"
+        config DBGLVL_REORDER_INF
+            bool "LVL_INF"
+        config DBGLVL_REORDER_DBG
+            bool "LVL_DBG"
+        config DBGLVL_REORDER_VRB
+            bool "LVL_VRB"
+        config DBGLVL_REORDER_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_REORDER
+    int
+    default 0 if DBGLVL_REORDER_NON
+    default 1 if DBGLVL_REORDER_CRI
+    default 2 if DBGLVL_REORDER_ERR
+    default 3 if DBGLVL_REORDER_WRN
+    default 4 if DBGLVL_REORDER_INF
+    default 5 if DBGLVL_REORDER_DBG
+    default 6 if DBGLVL_REORDER_VRB
+    default 7 if DBGLVL_REORDER_TRC
+
+    choice
+    depends on RX_EN
+    prompt "DBGLVL_RX_DISPATCHER"
+        config DBGLVL_RX_DISPATCHER_NON
+            bool "LVL_NON"
+        config DBGLVL_RX_DISPATCHER_CRI
+            bool "LVL_CRI"
+        config DBGLVL_RX_DISPATCHER_ERR
+            bool "LVL_ERR"
+        config DBGLVL_RX_DISPATCHER_WRN
+            bool "LVL_WRN"
+        config DBGLVL_RX_DISPATCHER_INF
+            bool "LVL_INF"
+        config DBGLVL_RX_DISPATCHER_DBG
+            bool "LVL_DBG"
+        config DBGLVL_RX_DISPATCHER_VRB
+            bool "LVL_VRB"
+        config DBGLVL_RX_DISPATCHER_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_RX_DISPATCHER
+    int
+    default 0 if DBGLVL_RX_DISPATCHER_NON
+    default 1 if DBGLVL_RX_DISPATCHER_CRI
+    default 2 if DBGLVL_RX_DISPATCHER_ERR
+    default 3 if DBGLVL_RX_DISPATCHER_WRN
+    default 4 if DBGLVL_RX_DISPATCHER_INF
+    default 5 if DBGLVL_RX_DISPATCHER_DBG
+    default 6 if DBGLVL_RX_DISPATCHER_VRB
+    default 7 if DBGLVL_RX_DISPATCHER_TRC
+
+    choice
+    depends on RX_EN
+    prompt "DBGLVL_RX_AMSDU"
+        config DBGLVL_RX_AMSDU_NON
+            bool "LVL_NON"
+        config DBGLVL_RX_AMSDU_CRI
+            bool "LVL_CRI"
+        config DBGLVL_RX_AMSDU_ERR
+            bool "LVL_ERR"
+        config DBGLVL_RX_AMSDU_WRN
+            bool "LVL_WRN"
+        config DBGLVL_RX_AMSDU_INF
+            bool "LVL_INF"
+        config DBGLVL_RX_AMSDU_DBG
+            bool "LVL_DBG"
+        config DBGLVL_RX_AMSDU_VRB
+            bool "LVL_VRB"
+        config DBGLVL_RX_AMSDU_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_RX_AMSDU
+    int
+    default 0 if DBGLVL_RX_AMSDU_NON
+    default 1 if DBGLVL_RX_AMSDU_CRI
+    default 2 if DBGLVL_RX_AMSDU_ERR
+    default 3 if DBGLVL_RX_AMSDU_WRN
+    default 4 if DBGLVL_RX_AMSDU_INF
+    default 5 if DBGLVL_RX_AMSDU_DBG
+    default 6 if DBGLVL_RX_AMSDU_VRB
+    default 7 if DBGLVL_RX_AMSDU_TRC
+
+    choice
+    depends on PMK_CACHING
+    prompt "DBGLVL_CACHE"
+        config DBGLVL_CACHE_NON
+            bool "LVL_NON"
+        config DBGLVL_CACHE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_CACHE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_CACHE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_CACHE_INF
+            bool "LVL_INF"
+        config DBGLVL_CACHE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_CACHE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_CACHE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_CACHE
+    int
+    default 0 if DBGLVL_CACHE_NON
+    default 1 if DBGLVL_CACHE_CRI
+    default 2 if DBGLVL_CACHE_ERR
+    default 3 if DBGLVL_CACHE_WRN
+    default 4 if DBGLVL_CACHE_INF
+    default 5 if DBGLVL_CACHE_DBG
+    default 6 if DBGLVL_CACHE_VRB
+    default 7 if DBGLVL_CACHE_TRC
+
+    choice
+    depends on ASSOC_EN
+    prompt "DBGLVL_ASSOC"
+        config DBGLVL_ASSOC_NON
+            bool "LVL_NON"
+        config DBGLVL_ASSOC_CRI
+            bool "LVL_CRI"
+        config DBGLVL_ASSOC_ERR
+            bool "LVL_ERR"
+        config DBGLVL_ASSOC_WRN
+            bool "LVL_WRN"
+        config DBGLVL_ASSOC_INF
+            bool "LVL_INF"
+        config DBGLVL_ASSOC_DBG
+            bool "LVL_DBG"
+        config DBGLVL_ASSOC_VRB
+            bool "LVL_VRB"
+        config DBGLVL_ASSOC_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_ASSOC
+    int
+    default 0 if DBGLVL_ASSOC_NON
+    default 1 if DBGLVL_ASSOC_CRI
+    default 2 if DBGLVL_ASSOC_ERR
+    default 3 if DBGLVL_ASSOC_WRN
+    default 4 if DBGLVL_ASSOC_INF
+    default 5 if DBGLVL_ASSOC_DBG
+    default 6 if DBGLVL_ASSOC_VRB
+    default 7 if DBGLVL_ASSOC_TRC
+
+    choice
+    prompt "DBGLVL_WPA"
+        config DBGLVL_WPA_NON
+            bool "LVL_NON"
+        config DBGLVL_WPA_CRI
+            bool "LVL_CRI"
+        config DBGLVL_WPA_ERR
+            bool "LVL_ERR"
+        config DBGLVL_WPA_WRN
+            bool "LVL_WRN"
+        config DBGLVL_WPA_INF
+            bool "LVL_INF"
+        config DBGLVL_WPA_DBG
+            bool "LVL_DBG"
+        config DBGLVL_WPA_VRB
+            bool "LVL_VRB"
+        config DBGLVL_WPA_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_WPA
+    int
+    default 0 if DBGLVL_WPA_NON
+    default 1 if DBGLVL_WPA_CRI
+    default 2 if DBGLVL_WPA_ERR
+    default 3 if DBGLVL_WPA_WRN
+    default 4 if DBGLVL_WPA_INF
+    default 5 if DBGLVL_WPA_DBG
+    default 6 if DBGLVL_WPA_VRB
+    default 7 if DBGLVL_WPA_TRC
+
+    choice
+    depends on OWE_EN
+    prompt "DBGLVL_OWE"
+        config DBGLVL_OWE_NON
+            bool "LVL_NON"
+        config DBGLVL_OWE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_OWE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_OWE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_OWE_INF
+            bool "LVL_INF"
+        config DBGLVL_OWE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_OWE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_OWE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_OWE
+    int
+    default 0 if DBGLVL_OWE_NON
+    default 1 if DBGLVL_OWE_CRI
+    default 2 if DBGLVL_OWE_ERR
+    default 3 if DBGLVL_OWE_WRN
+    default 4 if DBGLVL_OWE_INF
+    default 5 if DBGLVL_OWE_DBG
+    default 6 if DBGLVL_OWE_VRB
+    default 7 if DBGLVL_OWE_TRC
+
+    choice
+    depends on DPP_EN
+    prompt "DBGLVL_DPP"
+        config DBGLVL_DPP_NON
+            bool "LVL_NON"
+        config DBGLVL_DPP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_DPP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_DPP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_DPP_INF
+            bool "LVL_INF"
+        config DBGLVL_DPP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_DPP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_DPP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_DPP
+    int
+    default 0 if DBGLVL_DPP_NON
+    default 1 if DBGLVL_DPP_CRI
+    default 2 if DBGLVL_DPP_ERR
+    default 3 if DBGLVL_DPP_WRN
+    default 4 if DBGLVL_DPP_INF
+    default 5 if DBGLVL_DPP_DBG
+    default 6 if DBGLVL_DPP_VRB
+    default 7 if DBGLVL_DPP_TRC
+
+    choice
+    depends on None
+    prompt "DBGLVL_JSON"
+        config DBGLVL_JSON_NON
+            bool "LVL_NON"
+        config DBGLVL_JSON_CRI
+            bool "LVL_CRI"
+        config DBGLVL_JSON_ERR
+            bool "LVL_ERR"
+        config DBGLVL_JSON_WRN
+            bool "LVL_WRN"
+        config DBGLVL_JSON_INF
+            bool "LVL_INF"
+        config DBGLVL_JSON_DBG
+            bool "LVL_DBG"
+        config DBGLVL_JSON_VRB
+            bool "LVL_VRB"
+        config DBGLVL_JSON_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_JSON
+    int
+    default 0 if DBGLVL_JSON_NON
+    default 1 if DBGLVL_JSON_CRI
+    default 2 if DBGLVL_JSON_ERR
+    default 3 if DBGLVL_JSON_WRN
+    default 4 if DBGLVL_JSON_INF
+    default 5 if DBGLVL_JSON_DBG
+    default 6 if DBGLVL_JSON_VRB
+    default 7 if DBGLVL_JSON_TRC
+
+    choice
+    prompt "DBGLVL_ASN"
+        config DBGLVL_ASN_NON
+            bool "LVL_NON"
+        config DBGLVL_ASN_CRI
+            bool "LVL_CRI"
+        config DBGLVL_ASN_ERR
+            bool "LVL_ERR"
+        config DBGLVL_ASN_WRN
+            bool "LVL_WRN"
+        config DBGLVL_ASN_INF
+            bool "LVL_INF"
+        config DBGLVL_ASN_DBG
+            bool "LVL_DBG"
+        config DBGLVL_ASN_VRB
+            bool "LVL_VRB"
+        config DBGLVL_ASN_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_ASN
+    int
+    default 0 if DBGLVL_ASN_NON
+    default 1 if DBGLVL_ASN_CRI
+    default 2 if DBGLVL_ASN_ERR
+    default 3 if DBGLVL_ASN_WRN
+    default 4 if DBGLVL_ASN_INF
+    default 5 if DBGLVL_ASN_DBG
+    default 6 if DBGLVL_ASN_VRB
+    default 7 if DBGLVL_ASN_TRC
+
+    choice
+    depends on CCMP256_EN
+    prompt "DBGLVL_CCMP"
+        config DBGLVL_CCMP_NON
+            bool "LVL_NON"
+        config DBGLVL_CCMP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_CCMP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_CCMP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_CCMP_INF
+            bool "LVL_INF"
+        config DBGLVL_CCMP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_CCMP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_CCMP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_CCMP
+    int
+    default 0 if DBGLVL_CCMP_NON
+    default 1 if DBGLVL_CCMP_CRI
+    default 2 if DBGLVL_CCMP_ERR
+    default 3 if DBGLVL_CCMP_WRN
+    default 4 if DBGLVL_CCMP_INF
+    default 5 if DBGLVL_CCMP_DBG
+    default 6 if DBGLVL_CCMP_VRB
+    default 7 if DBGLVL_CCMP_TRC
+
+    choice
+    depends on RATE_ADAPT_EN
+    prompt "DBGLVL_RATE"
+        config DBGLVL_RATE_NON
+            bool "LVL_NON"
+        config DBGLVL_RATE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_RATE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_RATE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_RATE_INF
+            bool "LVL_INF"
+        config DBGLVL_RATE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_RATE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_RATE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_RATE
+    int
+    default 0 if DBGLVL_RATE_NON
+    default 1 if DBGLVL_RATE_CRI
+    default 2 if DBGLVL_RATE_ERR
+    default 3 if DBGLVL_RATE_WRN
+    default 4 if DBGLVL_RATE_INF
+    default 5 if DBGLVL_RATE_DBG
+    default 6 if DBGLVL_RATE_VRB
+    default 7 if DBGLVL_RATE_TRC
+
+    choice
+    depends on PS_EN
+    prompt "DBGLVL_PS"
+        config DBGLVL_PS_NON
+            bool "LVL_NON"
+        config DBGLVL_PS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_PS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_PS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_PS_INF
+            bool "LVL_INF"
+        config DBGLVL_PS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_PS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_PS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_PS
+    int
+    default 0 if DBGLVL_PS_NON
+    default 1 if DBGLVL_PS_CRI
+    default 2 if DBGLVL_PS_ERR
+    default 3 if DBGLVL_PS_WRN
+    default 4 if DBGLVL_PS_INF
+    default 5 if DBGLVL_PS_DBG
+    default 6 if DBGLVL_PS_VRB
+    default 7 if DBGLVL_PS_TRC
+
+    choice
+    depends on FineTimingMsmtInitActivated
+    prompt "DBGLVL_FTM"
+        config DBGLVL_FTM_NON
+            bool "LVL_NON"
+        config DBGLVL_FTM_CRI
+            bool "LVL_CRI"
+        config DBGLVL_FTM_ERR
+            bool "LVL_ERR"
+        config DBGLVL_FTM_WRN
+            bool "LVL_WRN"
+        config DBGLVL_FTM_INF
+            bool "LVL_INF"
+        config DBGLVL_FTM_DBG
+            bool "LVL_DBG"
+        config DBGLVL_FTM_VRB
+            bool "LVL_VRB"
+        config DBGLVL_FTM_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_FTM
+    int
+    default 0 if DBGLVL_FTM_NON
+    default 1 if DBGLVL_FTM_CRI
+    default 2 if DBGLVL_FTM_ERR
+    default 3 if DBGLVL_FTM_WRN
+    default 4 if DBGLVL_FTM_INF
+    default 5 if DBGLVL_FTM_DBG
+    default 6 if DBGLVL_FTM_VRB
+    default 7 if DBGLVL_FTM_TRC
+
+    choice
+    depends on RM_EN
+    prompt "DBGLVL_RM"
+        config DBGLVL_RM_NON
+            bool "LVL_NON"
+        config DBGLVL_RM_CRI
+            bool "LVL_CRI"
+        config DBGLVL_RM_ERR
+            bool "LVL_ERR"
+        config DBGLVL_RM_WRN
+            bool "LVL_WRN"
+        config DBGLVL_RM_INF
+            bool "LVL_INF"
+        config DBGLVL_RM_DBG
+            bool "LVL_DBG"
+        config DBGLVL_RM_VRB
+            bool "LVL_VRB"
+        config DBGLVL_RM_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_RM
+    int
+    default 0 if DBGLVL_RM_NON
+    default 1 if DBGLVL_RM_CRI
+    default 2 if DBGLVL_RM_ERR
+    default 3 if DBGLVL_RM_WRN
+    default 4 if DBGLVL_RM_INF
+    default 5 if DBGLVL_RM_DBG
+    default 6 if DBGLVL_RM_VRB
+    default 7 if DBGLVL_RM_TRC
+
+    choice
+    prompt "DBGLVL_QMF"
+        config DBGLVL_QMF_NON
+            bool "LVL_NON"
+        config DBGLVL_QMF_CRI
+            bool "LVL_CRI"
+        config DBGLVL_QMF_ERR
+            bool "LVL_ERR"
+        config DBGLVL_QMF_WRN
+            bool "LVL_WRN"
+        config DBGLVL_QMF_INF
+            bool "LVL_INF"
+        config DBGLVL_QMF_DBG
+            bool "LVL_DBG"
+        config DBGLVL_QMF_VRB
+            bool "LVL_VRB"
+        config DBGLVL_QMF_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_QMF
+    int
+    default 0 if DBGLVL_QMF_NON
+    default 1 if DBGLVL_QMF_CRI
+    default 2 if DBGLVL_QMF_ERR
+    default 3 if DBGLVL_QMF_WRN
+    default 4 if DBGLVL_QMF_INF
+    default 5 if DBGLVL_QMF_DBG
+    default 6 if DBGLVL_QMF_VRB
+    default 7 if DBGLVL_QMF_TRC
+
+    choice
+    depends on TS_EN
+    prompt "DBGLVL_TS"
+        config DBGLVL_TS_NON
+            bool "LVL_NON"
+        config DBGLVL_TS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TS_INF
+            bool "LVL_INF"
+        config DBGLVL_TS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TS
+    int
+    default 0 if DBGLVL_TS_NON
+    default 1 if DBGLVL_TS_CRI
+    default 2 if DBGLVL_TS_ERR
+    default 3 if DBGLVL_TS_WRN
+    default 4 if DBGLVL_TS_INF
+    default 5 if DBGLVL_TS_DBG
+    default 6 if DBGLVL_TS_VRB
+    default 7 if DBGLVL_TS_TRC
+
+    choice
+    prompt "DBGLVL_FRAME"
+        config DBGLVL_FRAME_NON
+            bool "LVL_NON"
+        config DBGLVL_FRAME_CRI
+            bool "LVL_CRI"
+        config DBGLVL_FRAME_ERR
+            bool "LVL_ERR"
+        config DBGLVL_FRAME_WRN
+            bool "LVL_WRN"
+        config DBGLVL_FRAME_INF
+            bool "LVL_INF"
+        config DBGLVL_FRAME_DBG
+            bool "LVL_DBG"
+        config DBGLVL_FRAME_VRB
+            bool "LVL_VRB"
+        config DBGLVL_FRAME_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_FRAME
+    int
+    default 0 if DBGLVL_FRAME_NON
+    default 1 if DBGLVL_FRAME_CRI
+    default 2 if DBGLVL_FRAME_ERR
+    default 3 if DBGLVL_FRAME_WRN
+    default 4 if DBGLVL_FRAME_INF
+    default 5 if DBGLVL_FRAME_DBG
+    default 6 if DBGLVL_FRAME_VRB
+    default 7 if DBGLVL_FRAME_TRC
+
+    choice
+    prompt "DBGLVL_BA"
+        config DBGLVL_BA_NON
+            bool "LVL_NON"
+        config DBGLVL_BA_CRI
+            bool "LVL_CRI"
+        config DBGLVL_BA_ERR
+            bool "LVL_ERR"
+        config DBGLVL_BA_WRN
+            bool "LVL_WRN"
+        config DBGLVL_BA_INF
+            bool "LVL_INF"
+        config DBGLVL_BA_DBG
+            bool "LVL_DBG"
+        config DBGLVL_BA_VRB
+            bool "LVL_VRB"
+        config DBGLVL_BA_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_BA
+    int
+    default 0 if DBGLVL_BA_NON
+    default 1 if DBGLVL_BA_CRI
+    default 2 if DBGLVL_BA_ERR
+    default 3 if DBGLVL_BA_WRN
+    default 4 if DBGLVL_BA_INF
+    default 5 if DBGLVL_BA_DBG
+    default 6 if DBGLVL_BA_VRB
+    default 7 if DBGLVL_BA_TRC
+
+    choice
+    depends on WMM_IMPLEMENTED
+    prompt "DBGLVL_WMM"
+        config DBGLVL_WMM_NON
+            bool "LVL_NON"
+        config DBGLVL_WMM_CRI
+            bool "LVL_CRI"
+        config DBGLVL_WMM_ERR
+            bool "LVL_ERR"
+        config DBGLVL_WMM_WRN
+            bool "LVL_WRN"
+        config DBGLVL_WMM_INF
+            bool "LVL_INF"
+        config DBGLVL_WMM_DBG
+            bool "LVL_DBG"
+        config DBGLVL_WMM_VRB
+            bool "LVL_VRB"
+        config DBGLVL_WMM_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_WMM
+    int
+    default 0 if DBGLVL_WMM_NON
+    default 1 if DBGLVL_WMM_CRI
+    default 2 if DBGLVL_WMM_ERR
+    default 3 if DBGLVL_WMM_WRN
+    default 4 if DBGLVL_WMM_INF
+    default 5 if DBGLVL_WMM_DBG
+    default 6 if DBGLVL_WMM_VRB
+    default 7 if DBGLVL_WMM_TRC
+
+    choice
+    prompt "DBGLVL_IE"
+        config DBGLVL_IE_NON
+            bool "LVL_NON"
+        config DBGLVL_IE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_IE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_IE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_IE_INF
+            bool "LVL_INF"
+        config DBGLVL_IE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_IE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_IE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_IE
+    int
+    default 0 if DBGLVL_IE_NON
+    default 1 if DBGLVL_IE_CRI
+    default 2 if DBGLVL_IE_ERR
+    default 3 if DBGLVL_IE_WRN
+    default 4 if DBGLVL_IE_INF
+    default 5 if DBGLVL_IE_DBG
+    default 6 if DBGLVL_IE_VRB
+    default 7 if DBGLVL_IE_TRC
+
+    choice
+    prompt "DBGLVL_DEVICE"
+        config DBGLVL_DEVICE_NON
+            bool "LVL_NON"
+        config DBGLVL_DEVICE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_DEVICE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_DEVICE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_DEVICE_INF
+            bool "LVL_INF"
+        config DBGLVL_DEVICE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_DEVICE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_DEVICE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_DEVICE
+    int
+    default 0 if DBGLVL_DEVICE_NON
+    default 1 if DBGLVL_DEVICE_CRI
+    default 2 if DBGLVL_DEVICE_ERR
+    default 3 if DBGLVL_DEVICE_WRN
+    default 4 if DBGLVL_DEVICE_INF
+    default 5 if DBGLVL_DEVICE_DBG
+    default 6 if DBGLVL_DEVICE_VRB
+    default 7 if DBGLVL_DEVICE_TRC
+
+    choice
+    prompt "DBGLVL_UBFRAMES"
+        config DBGLVL_UBFRAMES_NON
+            bool "LVL_NON"
+        config DBGLVL_UBFRAMES_CRI
+            bool "LVL_CRI"
+        config DBGLVL_UBFRAMES_ERR
+            bool "LVL_ERR"
+        config DBGLVL_UBFRAMES_WRN
+            bool "LVL_WRN"
+        config DBGLVL_UBFRAMES_INF
+            bool "LVL_INF"
+        config DBGLVL_UBFRAMES_DBG
+            bool "LVL_DBG"
+        config DBGLVL_UBFRAMES_VRB
+            bool "LVL_VRB"
+        config DBGLVL_UBFRAMES_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_UBFRAMES
+    int
+    default 0 if DBGLVL_UBFRAMES_NON
+    default 1 if DBGLVL_UBFRAMES_CRI
+    default 2 if DBGLVL_UBFRAMES_ERR
+    default 3 if DBGLVL_UBFRAMES_WRN
+    default 4 if DBGLVL_UBFRAMES_INF
+    default 5 if DBGLVL_UBFRAMES_DBG
+    default 6 if DBGLVL_UBFRAMES_VRB
+    default 7 if DBGLVL_UBFRAMES_TRC
+
+    choice
+    prompt "DBGLVL_PWR_MGMT"
+        config DBGLVL_PWR_MGMT_NON
+            bool "LVL_NON"
+        config DBGLVL_PWR_MGMT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_PWR_MGMT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_PWR_MGMT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_PWR_MGMT_INF
+            bool "LVL_INF"
+        config DBGLVL_PWR_MGMT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_PWR_MGMT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_PWR_MGMT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_PWR_MGMT
+    int
+    default 0 if DBGLVL_PWR_MGMT_NON
+    default 1 if DBGLVL_PWR_MGMT_CRI
+    default 2 if DBGLVL_PWR_MGMT_ERR
+    default 3 if DBGLVL_PWR_MGMT_WRN
+    default 4 if DBGLVL_PWR_MGMT_INF
+    default 5 if DBGLVL_PWR_MGMT_DBG
+    default 6 if DBGLVL_PWR_MGMT_VRB
+    default 7 if DBGLVL_PWR_MGMT_TRC
+
+    choice
+    depends on PROVISION_EN
+    prompt "DBGLVL_PROV"
+        config DBGLVL_PROV_NON
+            bool "LVL_NON"
+        config DBGLVL_PROV_CRI
+            bool "LVL_CRI"
+        config DBGLVL_PROV_ERR
+            bool "LVL_ERR"
+        config DBGLVL_PROV_WRN
+            bool "LVL_WRN"
+        config DBGLVL_PROV_INF
+            bool "LVL_INF"
+        config DBGLVL_PROV_DBG
+            bool "LVL_DBG"
+        config DBGLVL_PROV_VRB
+            bool "LVL_VRB"
+        config DBGLVL_PROV_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_PROV
+    int
+    default 0 if DBGLVL_PROV_NON
+    default 1 if DBGLVL_PROV_CRI
+    default 2 if DBGLVL_PROV_ERR
+    default 3 if DBGLVL_PROV_WRN
+    default 4 if DBGLVL_PROV_INF
+    default 5 if DBGLVL_PROV_DBG
+    default 6 if DBGLVL_PROV_VRB
+    default 7 if DBGLVL_PROV_TRC
+
+    choice
+    prompt "DBGLVL_FRAME_SANITY_CHECK_UTILS"
+        config DBGLVL_FRAME_SANITY_CHECK_UTILS_NON
+            bool "LVL_NON"
+        config DBGLVL_FRAME_SANITY_CHECK_UTILS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_FRAME_SANITY_CHECK_UTILS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_FRAME_SANITY_CHECK_UTILS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_FRAME_SANITY_CHECK_UTILS_INF
+            bool "LVL_INF"
+        config DBGLVL_FRAME_SANITY_CHECK_UTILS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_FRAME_SANITY_CHECK_UTILS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_FRAME_SANITY_CHECK_UTILS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_FRAME_SANITY_CHECK_UTILS
+    int
+    default 0 if DBGLVL_FRAME_SANITY_CHECK_UTILS_NON
+    default 1 if DBGLVL_FRAME_SANITY_CHECK_UTILS_CRI
+    default 2 if DBGLVL_FRAME_SANITY_CHECK_UTILS_ERR
+    default 3 if DBGLVL_FRAME_SANITY_CHECK_UTILS_WRN
+    default 4 if DBGLVL_FRAME_SANITY_CHECK_UTILS_INF
+    default 5 if DBGLVL_FRAME_SANITY_CHECK_UTILS_DBG
+    default 6 if DBGLVL_FRAME_SANITY_CHECK_UTILS_VRB
+    default 7 if DBGLVL_FRAME_SANITY_CHECK_UTILS_TRC
+
+    choice
+    depends on TRAFFIC_GEN_EN
+    prompt "DBGLVL_TRAFFIC_GEN"
+        config DBGLVL_TRAFFIC_GEN_NON
+            bool "LVL_NON"
+        config DBGLVL_TRAFFIC_GEN_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TRAFFIC_GEN_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TRAFFIC_GEN_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TRAFFIC_GEN_INF
+            bool "LVL_INF"
+        config DBGLVL_TRAFFIC_GEN_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TRAFFIC_GEN_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TRAFFIC_GEN_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TRAFFIC_GEN
+    int
+    default 0 if DBGLVL_TRAFFIC_GEN_NON
+    default 1 if DBGLVL_TRAFFIC_GEN_CRI
+    default 2 if DBGLVL_TRAFFIC_GEN_ERR
+    default 3 if DBGLVL_TRAFFIC_GEN_WRN
+    default 4 if DBGLVL_TRAFFIC_GEN_INF
+    default 5 if DBGLVL_TRAFFIC_GEN_DBG
+    default 6 if DBGLVL_TRAFFIC_GEN_VRB
+    default 7 if DBGLVL_TRAFFIC_GEN_TRC
+
+    choice
+    prompt "DBGLVL_TA"
+        config DBGLVL_TA_NON
+            bool "LVL_NON"
+        config DBGLVL_TA_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TA_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TA_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TA_INF
+            bool "LVL_INF"
+        config DBGLVL_TA_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TA_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TA_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TA
+    int
+    default 0 if DBGLVL_TA_NON
+    default 1 if DBGLVL_TA_CRI
+    default 2 if DBGLVL_TA_ERR
+    default 3 if DBGLVL_TA_WRN
+    default 4 if DBGLVL_TA_INF
+    default 5 if DBGLVL_TA_DBG
+    default 6 if DBGLVL_TA_VRB
+    default 7 if DBGLVL_TA_TRC
+
+    choice
+    depends on PMF_EN
+    prompt "DBGLVL_PMF"
+        config DBGLVL_PMF_NON
+            bool "LVL_NON"
+        config DBGLVL_PMF_CRI
+            bool "LVL_CRI"
+        config DBGLVL_PMF_ERR
+            bool "LVL_ERR"
+        config DBGLVL_PMF_WRN
+            bool "LVL_WRN"
+        config DBGLVL_PMF_INF
+            bool "LVL_INF"
+        config DBGLVL_PMF_DBG
+            bool "LVL_DBG"
+        config DBGLVL_PMF_VRB
+            bool "LVL_VRB"
+        config DBGLVL_PMF_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_PMF
+    int
+    default 0 if DBGLVL_PMF_NON
+    default 1 if DBGLVL_PMF_CRI
+    default 2 if DBGLVL_PMF_ERR
+    default 3 if DBGLVL_PMF_WRN
+    default 4 if DBGLVL_PMF_INF
+    default 5 if DBGLVL_PMF_DBG
+    default 6 if DBGLVL_PMF_VRB
+    default 7 if DBGLVL_PMF_TRC
+
+    choice
+    depends on TX_EN
+    prompt "DBGLVL_RE_TX"
+        config DBGLVL_RE_TX_NON
+            bool "LVL_NON"
+        config DBGLVL_RE_TX_CRI
+            bool "LVL_CRI"
+        config DBGLVL_RE_TX_ERR
+            bool "LVL_ERR"
+        config DBGLVL_RE_TX_WRN
+            bool "LVL_WRN"
+        config DBGLVL_RE_TX_INF
+            bool "LVL_INF"
+        config DBGLVL_RE_TX_DBG
+            bool "LVL_DBG"
+        config DBGLVL_RE_TX_VRB
+            bool "LVL_VRB"
+        config DBGLVL_RE_TX_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_RE_TX
+    int
+    default 0 if DBGLVL_RE_TX_NON
+    default 1 if DBGLVL_RE_TX_CRI
+    default 2 if DBGLVL_RE_TX_ERR
+    default 3 if DBGLVL_RE_TX_WRN
+    default 4 if DBGLVL_RE_TX_INF
+    default 5 if DBGLVL_RE_TX_DBG
+    default 6 if DBGLVL_RE_TX_VRB
+    default 7 if DBGLVL_RE_TX_TRC
+
+    choice
+    prompt "DBGLVL_EAP"
+        config DBGLVL_EAP_NON
+            bool "LVL_NON"
+        config DBGLVL_EAP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_EAP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_EAP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_EAP_INF
+            bool "LVL_INF"
+        config DBGLVL_EAP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_EAP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_EAP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_EAP
+    int
+    default 0 if DBGLVL_EAP_NON
+    default 1 if DBGLVL_EAP_CRI
+    default 2 if DBGLVL_EAP_ERR
+    default 3 if DBGLVL_EAP_WRN
+    default 4 if DBGLVL_EAP_INF
+    default 5 if DBGLVL_EAP_DBG
+    default 6 if DBGLVL_EAP_VRB
+    default 7 if DBGLVL_EAP_TRC
+
+    choice
+    depends on WPS_EN
+    prompt "DBGLVL_WPS"
+        config DBGLVL_WPS_NON
+            bool "LVL_NON"
+        config DBGLVL_WPS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_WPS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_WPS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_WPS_INF
+            bool "LVL_INF"
+        config DBGLVL_WPS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_WPS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_WPS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_WPS
+    int
+    default 0 if DBGLVL_WPS_NON
+    default 1 if DBGLVL_WPS_CRI
+    default 2 if DBGLVL_WPS_ERR
+    default 3 if DBGLVL_WPS_WRN
+    default 4 if DBGLVL_WPS_INF
+    default 5 if DBGLVL_WPS_DBG
+    default 6 if DBGLVL_WPS_VRB
+    default 7 if DBGLVL_WPS_TRC
+
+    choice
+    prompt "DBGLVL_WLANQMSM"
+        config DBGLVL_WLANQMSM_NON
+            bool "LVL_NON"
+        config DBGLVL_WLANQMSM_CRI
+            bool "LVL_CRI"
+        config DBGLVL_WLANQMSM_ERR
+            bool "LVL_ERR"
+        config DBGLVL_WLANQMSM_WRN
+            bool "LVL_WRN"
+        config DBGLVL_WLANQMSM_INF
+            bool "LVL_INF"
+        config DBGLVL_WLANQMSM_DBG
+            bool "LVL_DBG"
+        config DBGLVL_WLANQMSM_VRB
+            bool "LVL_VRB"
+        config DBGLVL_WLANQMSM_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_WLANQMSM
+    int
+    default 0 if DBGLVL_WLANQMSM_NON
+    default 1 if DBGLVL_WLANQMSM_CRI
+    default 2 if DBGLVL_WLANQMSM_ERR
+    default 3 if DBGLVL_WLANQMSM_WRN
+    default 4 if DBGLVL_WLANQMSM_INF
+    default 5 if DBGLVL_WLANQMSM_DBG
+    default 6 if DBGLVL_WLANQMSM_VRB
+    default 7 if DBGLVL_WLANQMSM_TRC
+
+    choice
+    prompt "DBGLVL_WLANAPI"
+        config DBGLVL_WLANAPI_NON
+            bool "LVL_NON"
+        config DBGLVL_WLANAPI_CRI
+            bool "LVL_CRI"
+        config DBGLVL_WLANAPI_ERR
+            bool "LVL_ERR"
+        config DBGLVL_WLANAPI_WRN
+            bool "LVL_WRN"
+        config DBGLVL_WLANAPI_INF
+            bool "LVL_INF"
+        config DBGLVL_WLANAPI_DBG
+            bool "LVL_DBG"
+        config DBGLVL_WLANAPI_VRB
+            bool "LVL_VRB"
+        config DBGLVL_WLANAPI_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_WLANAPI
+    int
+    default 0 if DBGLVL_WLANAPI_NON
+    default 1 if DBGLVL_WLANAPI_CRI
+    default 2 if DBGLVL_WLANAPI_ERR
+    default 3 if DBGLVL_WLANAPI_WRN
+    default 4 if DBGLVL_WLANAPI_INF
+    default 5 if DBGLVL_WLANAPI_DBG
+    default 6 if DBGLVL_WLANAPI_VRB
+    default 7 if DBGLVL_WLANAPI_TRC
+
+    choice
+    prompt "DBGLVL_WLANAPI_SM"
+        config DBGLVL_WLANAPI_SM_NON
+            bool "LVL_NON"
+        config DBGLVL_WLANAPI_SM_CRI
+            bool "LVL_CRI"
+        config DBGLVL_WLANAPI_SM_ERR
+            bool "LVL_ERR"
+        config DBGLVL_WLANAPI_SM_WRN
+            bool "LVL_WRN"
+        config DBGLVL_WLANAPI_SM_INF
+            bool "LVL_INF"
+        config DBGLVL_WLANAPI_SM_DBG
+            bool "LVL_DBG"
+        config DBGLVL_WLANAPI_SM_VRB
+            bool "LVL_VRB"
+        config DBGLVL_WLANAPI_SM_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_WLANAPI_SM
+    int
+    default 0 if DBGLVL_WLANAPI_SM_NON
+    default 1 if DBGLVL_WLANAPI_SM_CRI
+    default 2 if DBGLVL_WLANAPI_SM_ERR
+    default 3 if DBGLVL_WLANAPI_SM_WRN
+    default 4 if DBGLVL_WLANAPI_SM_INF
+    default 5 if DBGLVL_WLANAPI_SM_DBG
+    default 6 if DBGLVL_WLANAPI_SM_VRB
+    default 7 if DBGLVL_WLANAPI_SM_TRC
+
+endmenu
+
+menu "Network Logs"
+
+    depends on NETWORK_EN
+
+    choice
+    depends on NETWORK_EN
+    prompt "DBGLVL_LWIP"
+        config DBGLVL_LWIP_NON
+            bool "LVL_NON"
+        config DBGLVL_LWIP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LWIP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LWIP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LWIP_INF
+            bool "LVL_INF"
+        config DBGLVL_LWIP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LWIP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LWIP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LWIP
+    int
+    default 0 if DBGLVL_LWIP_NON
+    default 1 if DBGLVL_LWIP_CRI
+    default 2 if DBGLVL_LWIP_ERR
+    default 3 if DBGLVL_LWIP_WRN
+    default 4 if DBGLVL_LWIP_INF
+    default 5 if DBGLVL_LWIP_DBG
+    default 6 if DBGLVL_LWIP_VRB
+    default 7 if DBGLVL_LWIP_TRC
+
+    choice
+    depends on NETWORK_EN
+    prompt "DBGLVL_LWIP_IN"
+        config DBGLVL_LWIP_IN_NON
+            bool "LVL_NON"
+        config DBGLVL_LWIP_IN_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LWIP_IN_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LWIP_IN_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LWIP_IN_INF
+            bool "LVL_INF"
+        config DBGLVL_LWIP_IN_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LWIP_IN_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LWIP_IN_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LWIP_IN
+    int
+    default 0 if DBGLVL_LWIP_IN_NON
+    default 1 if DBGLVL_LWIP_IN_CRI
+    default 2 if DBGLVL_LWIP_IN_ERR
+    default 3 if DBGLVL_LWIP_IN_WRN
+    default 4 if DBGLVL_LWIP_IN_INF
+    default 5 if DBGLVL_LWIP_IN_DBG
+    default 6 if DBGLVL_LWIP_IN_VRB
+    default 7 if DBGLVL_LWIP_IN_TRC
+
+    choice
+    depends on NETWORK_EN
+    prompt "DBGLVL_LWIP_OUT"
+        config DBGLVL_LWIP_OUT_NON
+            bool "LVL_NON"
+        config DBGLVL_LWIP_OUT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LWIP_OUT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LWIP_OUT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LWIP_OUT_INF
+            bool "LVL_INF"
+        config DBGLVL_LWIP_OUT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LWIP_OUT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LWIP_OUT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LWIP_OUT
+    int
+    default 0 if DBGLVL_LWIP_OUT_NON
+    default 1 if DBGLVL_LWIP_OUT_CRI
+    default 2 if DBGLVL_LWIP_OUT_ERR
+    default 3 if DBGLVL_LWIP_OUT_WRN
+    default 4 if DBGLVL_LWIP_OUT_INF
+    default 5 if DBGLVL_LWIP_OUT_DBG
+    default 6 if DBGLVL_LWIP_OUT_VRB
+    default 7 if DBGLVL_LWIP_OUT_TRC
+
+    choice
+    depends on NETWORK_EN
+    prompt "DBGLVL_LWIP_TIMERS"
+        config DBGLVL_LWIP_TIMERS_NON
+            bool "LVL_NON"
+        config DBGLVL_LWIP_TIMERS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LWIP_TIMERS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LWIP_TIMERS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LWIP_TIMERS_INF
+            bool "LVL_INF"
+        config DBGLVL_LWIP_TIMERS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LWIP_TIMERS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LWIP_TIMERS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LWIP_TIMERS
+    int
+    default 0 if DBGLVL_LWIP_TIMERS_NON
+    default 1 if DBGLVL_LWIP_TIMERS_CRI
+    default 2 if DBGLVL_LWIP_TIMERS_ERR
+    default 3 if DBGLVL_LWIP_TIMERS_WRN
+    default 4 if DBGLVL_LWIP_TIMERS_INF
+    default 5 if DBGLVL_LWIP_TIMERS_DBG
+    default 6 if DBGLVL_LWIP_TIMERS_VRB
+    default 7 if DBGLVL_LWIP_TIMERS_TRC
+
+    choice
+    depends on NETWORK_EN
+    prompt "DBGLVL_LWIP_CMD_MEM"
+        config DBGLVL_LWIP_CMD_MEM_NON
+            bool "LVL_NON"
+        config DBGLVL_LWIP_CMD_MEM_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LWIP_CMD_MEM_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LWIP_CMD_MEM_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LWIP_CMD_MEM_INF
+            bool "LVL_INF"
+        config DBGLVL_LWIP_CMD_MEM_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LWIP_CMD_MEM_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LWIP_CMD_MEM_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LWIP_CMD_MEM
+    int
+    default 0 if DBGLVL_LWIP_CMD_MEM_NON
+    default 1 if DBGLVL_LWIP_CMD_MEM_CRI
+    default 2 if DBGLVL_LWIP_CMD_MEM_ERR
+    default 3 if DBGLVL_LWIP_CMD_MEM_WRN
+    default 4 if DBGLVL_LWIP_CMD_MEM_INF
+    default 5 if DBGLVL_LWIP_CMD_MEM_DBG
+    default 6 if DBGLVL_LWIP_CMD_MEM_VRB
+    default 7 if DBGLVL_LWIP_CMD_MEM_TRC
+
+    choice
+    depends on PPP_SUPPORT_EN
+    prompt "DBGLVL_LWIP_PPP"
+        config DBGLVL_LWIP_PPP_NON
+            bool "LVL_NON"
+        config DBGLVL_LWIP_PPP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LWIP_PPP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LWIP_PPP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LWIP_PPP_INF
+            bool "LVL_INF"
+        config DBGLVL_LWIP_PPP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LWIP_PPP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LWIP_PPP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LWIP_PPP
+    int
+    default 0 if DBGLVL_LWIP_PPP_NON
+    default 1 if DBGLVL_LWIP_PPP_CRI
+    default 2 if DBGLVL_LWIP_PPP_ERR
+    default 3 if DBGLVL_LWIP_PPP_WRN
+    default 4 if DBGLVL_LWIP_PPP_INF
+    default 5 if DBGLVL_LWIP_PPP_DBG
+    default 6 if DBGLVL_LWIP_PPP_VRB
+    default 7 if DBGLVL_LWIP_PPP_TRC
+
+    choice
+    depends on NETWORK_RAW_EN
+    prompt "DBGLVL_LWIP_PING"
+        config DBGLVL_LWIP_PING_NON
+            bool "LVL_NON"
+        config DBGLVL_LWIP_PING_CRI
+            bool "LVL_CRI"
+        config DBGLVL_LWIP_PING_ERR
+            bool "LVL_ERR"
+        config DBGLVL_LWIP_PING_WRN
+            bool "LVL_WRN"
+        config DBGLVL_LWIP_PING_INF
+            bool "LVL_INF"
+        config DBGLVL_LWIP_PING_DBG
+            bool "LVL_DBG"
+        config DBGLVL_LWIP_PING_VRB
+            bool "LVL_VRB"
+        config DBGLVL_LWIP_PING_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_LWIP_PING
+    int
+    default 0 if DBGLVL_LWIP_PING_NON
+    default 1 if DBGLVL_LWIP_PING_CRI
+    default 2 if DBGLVL_LWIP_PING_ERR
+    default 3 if DBGLVL_LWIP_PING_WRN
+    default 4 if DBGLVL_LWIP_PING_INF
+    default 5 if DBGLVL_LWIP_PING_DBG
+    default 6 if DBGLVL_LWIP_PING_VRB
+    default 7 if DBGLVL_LWIP_PING_TRC
+
+    choice
+    depends on NETWORK_EN
+    prompt "DBGLVL_IPERF"
+        config DBGLVL_IPERF_NON
+            bool "LVL_NON"
+        config DBGLVL_IPERF_CRI
+            bool "LVL_CRI"
+        config DBGLVL_IPERF_ERR
+            bool "LVL_ERR"
+        config DBGLVL_IPERF_WRN
+            bool "LVL_WRN"
+        config DBGLVL_IPERF_INF
+            bool "LVL_INF"
+        config DBGLVL_IPERF_DBG
+            bool "LVL_DBG"
+        config DBGLVL_IPERF_VRB
+            bool "LVL_VRB"
+        config DBGLVL_IPERF_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_IPERF
+    int
+    default 0 if DBGLVL_IPERF_NON
+    default 1 if DBGLVL_IPERF_CRI
+    default 2 if DBGLVL_IPERF_ERR
+    default 3 if DBGLVL_IPERF_WRN
+    default 4 if DBGLVL_IPERF_INF
+    default 5 if DBGLVL_IPERF_DBG
+    default 6 if DBGLVL_IPERF_VRB
+    default 7 if DBGLVL_IPERF_TRC
+
+    choice
+    depends on NETWORK_EN
+    prompt "DBGLVL_NET"
+        config DBGLVL_NET_NON
+            bool "LVL_NON"
+        config DBGLVL_NET_CRI
+            bool "LVL_CRI"
+        config DBGLVL_NET_ERR
+            bool "LVL_ERR"
+        config DBGLVL_NET_WRN
+            bool "LVL_WRN"
+        config DBGLVL_NET_INF
+            bool "LVL_INF"
+        config DBGLVL_NET_DBG
+            bool "LVL_DBG"
+        config DBGLVL_NET_VRB
+            bool "LVL_VRB"
+        config DBGLVL_NET_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_NET
+    int
+    default 0 if DBGLVL_NET_NON
+    default 1 if DBGLVL_NET_CRI
+    default 2 if DBGLVL_NET_ERR
+    default 3 if DBGLVL_NET_WRN
+    default 4 if DBGLVL_NET_INF
+    default 5 if DBGLVL_NET_DBG
+    default 6 if DBGLVL_NET_VRB
+    default 7 if DBGLVL_NET_TRC
+
+endmenu
+
+menu "Wiznet & Bridge Logs"
+
+    depends on WIZNET_EN || BRIDGE_EN
+
+    choice
+    depends on WIZNET_EN
+    prompt "DBGLVL_SPI_W6100"
+        config DBGLVL_SPI_W6100_NON
+            bool "LVL_NON"
+        config DBGLVL_SPI_W6100_CRI
+            bool "LVL_CRI"
+        config DBGLVL_SPI_W6100_ERR
+            bool "LVL_ERR"
+        config DBGLVL_SPI_W6100_WRN
+            bool "LVL_WRN"
+        config DBGLVL_SPI_W6100_INF
+            bool "LVL_INF"
+        config DBGLVL_SPI_W6100_DBG
+            bool "LVL_DBG"
+        config DBGLVL_SPI_W6100_VRB
+            bool "LVL_VRB"
+        config DBGLVL_SPI_W6100_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_SPI_W6100
+    int
+    default 0 if DBGLVL_SPI_W6100_NON
+    default 1 if DBGLVL_SPI_W6100_CRI
+    default 2 if DBGLVL_SPI_W6100_ERR
+    default 3 if DBGLVL_SPI_W6100_WRN
+    default 4 if DBGLVL_SPI_W6100_INF
+    default 5 if DBGLVL_SPI_W6100_DBG
+    default 6 if DBGLVL_SPI_W6100_VRB
+    default 7 if DBGLVL_SPI_W6100_TRC
+
+    choice
+    depends on BRIDGE_EN
+    prompt "DBGLVL_BRIDGE"
+        config DBGLVL_BRIDGE_NON
+            bool "LVL_NON"
+        config DBGLVL_BRIDGE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_BRIDGE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_BRIDGE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_BRIDGE_INF
+            bool "LVL_INF"
+        config DBGLVL_BRIDGE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_BRIDGE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_BRIDGE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_BRIDGE
+    int
+    default 0 if DBGLVL_BRIDGE_NON
+    default 1 if DBGLVL_BRIDGE_CRI
+    default 2 if DBGLVL_BRIDGE_ERR
+    default 3 if DBGLVL_BRIDGE_WRN
+    default 4 if DBGLVL_BRIDGE_INF
+    default 5 if DBGLVL_BRIDGE_DBG
+    default 6 if DBGLVL_BRIDGE_VRB
+    default 7 if DBGLVL_BRIDGE_TRC
+
+    choice
+    depends on BRIDGE_EN
+    prompt "DBGLVL_ETHERNET_OUT"
+        config DBGLVL_ETHERNET_OUT_NON
+            bool "LVL_NON"
+        config DBGLVL_ETHERNET_OUT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_ETHERNET_OUT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_ETHERNET_OUT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_ETHERNET_OUT_INF
+            bool "LVL_INF"
+        config DBGLVL_ETHERNET_OUT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_ETHERNET_OUT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_ETHERNET_OUT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_ETHERNET_OUT
+    int
+    default 0 if DBGLVL_ETHERNET_OUT_NON
+    default 1 if DBGLVL_ETHERNET_OUT_CRI
+    default 2 if DBGLVL_ETHERNET_OUT_ERR
+    default 3 if DBGLVL_ETHERNET_OUT_WRN
+    default 4 if DBGLVL_ETHERNET_OUT_INF
+    default 5 if DBGLVL_ETHERNET_OUT_DBG
+    default 6 if DBGLVL_ETHERNET_OUT_VRB
+    default 7 if DBGLVL_ETHERNET_OUT_TRC
+
+    choice
+    depends on BRIDGE_EN
+    prompt "DBGLVL_ETHERNET_IN"
+        config DBGLVL_ETHERNET_IN_NON
+            bool "LVL_NON"
+        config DBGLVL_ETHERNET_IN_CRI
+            bool "LVL_CRI"
+        config DBGLVL_ETHERNET_IN_ERR
+            bool "LVL_ERR"
+        config DBGLVL_ETHERNET_IN_WRN
+            bool "LVL_WRN"
+        config DBGLVL_ETHERNET_IN_INF
+            bool "LVL_INF"
+        config DBGLVL_ETHERNET_IN_DBG
+            bool "LVL_DBG"
+        config DBGLVL_ETHERNET_IN_VRB
+            bool "LVL_VRB"
+        config DBGLVL_ETHERNET_IN_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_ETHERNET_IN
+    int
+    default 0 if DBGLVL_ETHERNET_IN_NON
+    default 1 if DBGLVL_ETHERNET_IN_CRI
+    default 2 if DBGLVL_ETHERNET_IN_ERR
+    default 3 if DBGLVL_ETHERNET_IN_WRN
+    default 4 if DBGLVL_ETHERNET_IN_INF
+    default 5 if DBGLVL_ETHERNET_IN_DBG
+    default 6 if DBGLVL_ETHERNET_IN_VRB
+    default 7 if DBGLVL_ETHERNET_IN_TRC
+
+endmenu
+
+menu "Host Logs"
+
+    depends on HOST_EN
+
+    choice
+    depends on HOST_EN
+    prompt "DBGLVL_PROTO"
+        config DBGLVL_PROTO_NON
+            bool "LVL_NON"
+        config DBGLVL_PROTO_CRI
+            bool "LVL_CRI"
+        config DBGLVL_PROTO_ERR
+            bool "LVL_ERR"
+        config DBGLVL_PROTO_WRN
+            bool "LVL_WRN"
+        config DBGLVL_PROTO_INF
+            bool "LVL_INF"
+        config DBGLVL_PROTO_DBG
+            bool "LVL_DBG"
+        config DBGLVL_PROTO_VRB
+            bool "LVL_VRB"
+        config DBGLVL_PROTO_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_PROTO
+    int
+    default 0 if DBGLVL_PROTO_NON
+    default 1 if DBGLVL_PROTO_CRI
+    default 2 if DBGLVL_PROTO_ERR
+    default 3 if DBGLVL_PROTO_WRN
+    default 4 if DBGLVL_PROTO_INF
+    default 5 if DBGLVL_PROTO_DBG
+    default 6 if DBGLVL_PROTO_VRB
+    default 7 if DBGLVL_PROTO_TRC
+
+    choice
+    depends on HOST_AT_EN
+    prompt "DBGLVL_AT_EVT"
+        config DBGLVL_AT_EVT_NON
+            bool "LVL_NON"
+        config DBGLVL_AT_EVT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_AT_EVT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_AT_EVT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_AT_EVT_INF
+            bool "LVL_INF"
+        config DBGLVL_AT_EVT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_AT_EVT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_AT_EVT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_AT_EVT
+    int
+    default 0 if DBGLVL_AT_EVT_NON
+    default 1 if DBGLVL_AT_EVT_CRI
+    default 2 if DBGLVL_AT_EVT_ERR
+    default 3 if DBGLVL_AT_EVT_WRN
+    default 4 if DBGLVL_AT_EVT_INF
+    default 5 if DBGLVL_AT_EVT_DBG
+    default 6 if DBGLVL_AT_EVT_VRB
+    default 7 if DBGLVL_AT_EVT_TRC
+
+    choice
+    depends on HOST_AT_EN
+    prompt "DBGLVL_AT_CMD"
+        config DBGLVL_AT_CMD_NON
+            bool "LVL_NON"
+        config DBGLVL_AT_CMD_CRI
+            bool "LVL_CRI"
+        config DBGLVL_AT_CMD_ERR
+            bool "LVL_ERR"
+        config DBGLVL_AT_CMD_WRN
+            bool "LVL_WRN"
+        config DBGLVL_AT_CMD_INF
+            bool "LVL_INF"
+        config DBGLVL_AT_CMD_DBG
+            bool "LVL_DBG"
+        config DBGLVL_AT_CMD_VRB
+            bool "LVL_VRB"
+        config DBGLVL_AT_CMD_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_AT_CMD
+    int
+    default 0 if DBGLVL_AT_CMD_NON
+    default 1 if DBGLVL_AT_CMD_CRI
+    default 2 if DBGLVL_AT_CMD_ERR
+    default 3 if DBGLVL_AT_CMD_WRN
+    default 4 if DBGLVL_AT_CMD_INF
+    default 5 if DBGLVL_AT_CMD_DBG
+    default 6 if DBGLVL_AT_CMD_VRB
+    default 7 if DBGLVL_AT_CMD_TRC
+
+    choice
+    depends on HOST_AT_EN
+    prompt "DBGLVL_HOST_AT_CMD"
+        config DBGLVL_HOST_AT_CMD_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_AT_CMD_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_AT_CMD_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_AT_CMD_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_AT_CMD_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_AT_CMD_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_AT_CMD_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_AT_CMD_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_AT_CMD
+    int
+    default 0 if DBGLVL_HOST_AT_CMD_NON
+    default 1 if DBGLVL_HOST_AT_CMD_CRI
+    default 2 if DBGLVL_HOST_AT_CMD_ERR
+    default 3 if DBGLVL_HOST_AT_CMD_WRN
+    default 4 if DBGLVL_HOST_AT_CMD_INF
+    default 5 if DBGLVL_HOST_AT_CMD_DBG
+    default 6 if DBGLVL_HOST_AT_CMD_VRB
+    default 7 if DBGLVL_HOST_AT_CMD_TRC
+
+    choice
+    depends on HOST_AT_EN
+    prompt "DBGLVL_HOST_AT_EVT"
+        config DBGLVL_HOST_AT_EVT_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_AT_EVT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_AT_EVT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_AT_EVT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_AT_EVT_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_AT_EVT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_AT_EVT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_AT_EVT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_AT_EVT
+    int
+    default 0 if DBGLVL_HOST_AT_EVT_NON
+    default 1 if DBGLVL_HOST_AT_EVT_CRI
+    default 2 if DBGLVL_HOST_AT_EVT_ERR
+    default 3 if DBGLVL_HOST_AT_EVT_WRN
+    default 4 if DBGLVL_HOST_AT_EVT_INF
+    default 5 if DBGLVL_HOST_AT_EVT_DBG
+    default 6 if DBGLVL_HOST_AT_EVT_VRB
+    default 7 if DBGLVL_HOST_AT_EVT_TRC
+
+    choice
+    depends on HOST_EN
+    prompt "DBGLVL_HOST_NET"
+        config DBGLVL_HOST_NET_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_NET_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_NET_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_NET_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_NET_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_NET_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_NET_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_NET_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_NET
+    int
+    default 0 if DBGLVL_HOST_NET_NON
+    default 1 if DBGLVL_HOST_NET_CRI
+    default 2 if DBGLVL_HOST_NET_ERR
+    default 3 if DBGLVL_HOST_NET_WRN
+    default 4 if DBGLVL_HOST_NET_INF
+    default 5 if DBGLVL_HOST_NET_DBG
+    default 6 if DBGLVL_HOST_NET_VRB
+    default 7 if DBGLVL_HOST_NET_TRC
+
+    choice
+    depends on HOST_EN
+    prompt "DBGLVL_HOST_EVT"
+        config DBGLVL_HOST_EVT_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_EVT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_EVT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_EVT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_EVT_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_EVT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_EVT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_EVT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_EVT
+    int
+    default 0 if DBGLVL_HOST_EVT_NON
+    default 1 if DBGLVL_HOST_EVT_CRI
+    default 2 if DBGLVL_HOST_EVT_ERR
+    default 3 if DBGLVL_HOST_EVT_WRN
+    default 4 if DBGLVL_HOST_EVT_INF
+    default 5 if DBGLVL_HOST_EVT_DBG
+    default 6 if DBGLVL_HOST_EVT_VRB
+    default 7 if DBGLVL_HOST_EVT_TRC
+
+    choice
+    depends on HOST_EN
+    prompt "DBGLVL_HOST_CMD"
+        config DBGLVL_HOST_CMD_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_CMD_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_CMD_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_CMD_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_CMD_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_CMD_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_CMD_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_CMD_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_CMD
+    int
+    default 0 if DBGLVL_HOST_CMD_NON
+    default 1 if DBGLVL_HOST_CMD_CRI
+    default 2 if DBGLVL_HOST_CMD_ERR
+    default 3 if DBGLVL_HOST_CMD_WRN
+    default 4 if DBGLVL_HOST_CMD_INF
+    default 5 if DBGLVL_HOST_CMD_DBG
+    default 6 if DBGLVL_HOST_CMD_VRB
+    default 7 if DBGLVL_HOST_CMD_TRC
+
+    choice
+    depends on HOST_UB_SPI_SINGLE_FULL_EN
+    prompt "DBGLVL_HOST_SPI"
+        config DBGLVL_HOST_SPI_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_SPI_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_SPI_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_SPI_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_SPI_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_SPI_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_SPI_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_SPI_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_SPI
+    int
+    default 0 if DBGLVL_HOST_SPI_NON
+    default 1 if DBGLVL_HOST_SPI_CRI
+    default 2 if DBGLVL_HOST_SPI_ERR
+    default 3 if DBGLVL_HOST_SPI_WRN
+    default 4 if DBGLVL_HOST_SPI_INF
+    default 5 if DBGLVL_HOST_SPI_DBG
+    default 6 if DBGLVL_HOST_SPI_VRB
+    default 7 if DBGLVL_HOST_SPI_TRC
+
+    choice
+    depends on HOST_EN
+    prompt "DBGLVL_HOST_ETHER"
+        config DBGLVL_HOST_ETHER_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_ETHER_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_ETHER_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_ETHER_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_ETHER_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_ETHER_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_ETHER_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_ETHER_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_ETHER
+    int
+    default 0 if DBGLVL_HOST_ETHER_NON
+    default 1 if DBGLVL_HOST_ETHER_CRI
+    default 2 if DBGLVL_HOST_ETHER_ERR
+    default 3 if DBGLVL_HOST_ETHER_WRN
+    default 4 if DBGLVL_HOST_ETHER_INF
+    default 5 if DBGLVL_HOST_ETHER_DBG
+    default 6 if DBGLVL_HOST_ETHER_VRB
+    default 7 if DBGLVL_HOST_ETHER_TRC
+
+    choice
+    depends on HOST_EN
+    prompt "DBGLVL_HOST_ETHER_RX"
+        config DBGLVL_HOST_ETHER_RX_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_ETHER_RX_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_ETHER_RX_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_ETHER_RX_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_ETHER_RX_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_ETHER_RX_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_ETHER_RX_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_ETHER_RX_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_ETHER_RX
+    int
+    default 0 if DBGLVL_HOST_ETHER_RX_NON
+    default 1 if DBGLVL_HOST_ETHER_RX_CRI
+    default 2 if DBGLVL_HOST_ETHER_RX_ERR
+    default 3 if DBGLVL_HOST_ETHER_RX_WRN
+    default 4 if DBGLVL_HOST_ETHER_RX_INF
+    default 5 if DBGLVL_HOST_ETHER_RX_DBG
+    default 6 if DBGLVL_HOST_ETHER_RX_VRB
+    default 7 if DBGLVL_HOST_ETHER_RX_TRC
+
+    choice
+    depends on HOST_EN
+    prompt "DBGLVL_HOST_ETHER_TX"
+        config DBGLVL_HOST_ETHER_TX_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_ETHER_TX_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_ETHER_TX_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_ETHER_TX_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_ETHER_TX_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_ETHER_TX_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_ETHER_TX_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_ETHER_TX_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_ETHER_TX
+    int
+    default 0 if DBGLVL_HOST_ETHER_TX_NON
+    default 1 if DBGLVL_HOST_ETHER_TX_CRI
+    default 2 if DBGLVL_HOST_ETHER_TX_ERR
+    default 3 if DBGLVL_HOST_ETHER_TX_WRN
+    default 4 if DBGLVL_HOST_ETHER_TX_INF
+    default 5 if DBGLVL_HOST_ETHER_TX_DBG
+    default 6 if DBGLVL_HOST_ETHER_TX_VRB
+    default 7 if DBGLVL_HOST_ETHER_TX_TRC
+
+    choice
+    depends on HOST_UART
+    prompt "DBGLVL_HOST_UART"
+        config DBGLVL_HOST_UART_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_UART_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_UART_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_UART_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_UART_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_UART_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_UART_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_UART_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_UART
+    int
+    default 0 if DBGLVL_HOST_UART_NON
+    default 1 if DBGLVL_HOST_UART_CRI
+    default 2 if DBGLVL_HOST_UART_ERR
+    default 3 if DBGLVL_HOST_UART_WRN
+    default 4 if DBGLVL_HOST_UART_INF
+    default 5 if DBGLVL_HOST_UART_DBG
+    default 6 if DBGLVL_HOST_UART_VRB
+    default 7 if DBGLVL_HOST_UART_TRC
+
+    choice
+    depends on HOST_UART
+    prompt "DBGLVL_HOST_UART_CMD"
+        config DBGLVL_HOST_UART_CMD_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_UART_CMD_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_UART_CMD_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_UART_CMD_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_UART_CMD_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_UART_CMD_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_UART_CMD_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_UART_CMD_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_UART_CMD
+    int
+    default 0 if DBGLVL_HOST_UART_CMD_NON
+    default 1 if DBGLVL_HOST_UART_CMD_CRI
+    default 2 if DBGLVL_HOST_UART_CMD_ERR
+    default 3 if DBGLVL_HOST_UART_CMD_WRN
+    default 4 if DBGLVL_HOST_UART_CMD_INF
+    default 5 if DBGLVL_HOST_UART_CMD_DBG
+    default 6 if DBGLVL_HOST_UART_CMD_VRB
+    default 7 if DBGLVL_HOST_UART_CMD_TRC
+
+    choice
+    depends on HOST_UART
+    prompt "DBGLVL_HOST_UART_EVT"
+        config DBGLVL_HOST_UART_EVT_NON
+            bool "LVL_NON"
+        config DBGLVL_HOST_UART_EVT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_HOST_UART_EVT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_HOST_UART_EVT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_HOST_UART_EVT_INF
+            bool "LVL_INF"
+        config DBGLVL_HOST_UART_EVT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_HOST_UART_EVT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_HOST_UART_EVT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_HOST_UART_EVT
+    int
+    default 0 if DBGLVL_HOST_UART_EVT_NON
+    default 1 if DBGLVL_HOST_UART_EVT_CRI
+    default 2 if DBGLVL_HOST_UART_EVT_ERR
+    default 3 if DBGLVL_HOST_UART_EVT_WRN
+    default 4 if DBGLVL_HOST_UART_EVT_INF
+    default 5 if DBGLVL_HOST_UART_EVT_DBG
+    default 6 if DBGLVL_HOST_UART_EVT_VRB
+    default 7 if DBGLVL_HOST_UART_EVT_TRC
+
+endmenu
+
+menu "UIs & Menus Logs"
+
+    choice
+    prompt "DBGLVL_UI"
+        config DBGLVL_UI_NON
+            bool "LVL_NON"
+        config DBGLVL_UI_CRI
+            bool "LVL_CRI"
+        config DBGLVL_UI_ERR
+            bool "LVL_ERR"
+        config DBGLVL_UI_WRN
+            bool "LVL_WRN"
+        config DBGLVL_UI_INF
+            bool "LVL_INF"
+        config DBGLVL_UI_DBG
+            bool "LVL_DBG"
+        config DBGLVL_UI_VRB
+            bool "LVL_VRB"
+        config DBGLVL_UI_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_UI
+    int
+    default 0 if DBGLVL_UI_NON
+    default 1 if DBGLVL_UI_CRI
+    default 2 if DBGLVL_UI_ERR
+    default 3 if DBGLVL_UI_WRN
+    default 4 if DBGLVL_UI_INF
+    default 5 if DBGLVL_UI_DBG
+    default 6 if DBGLVL_UI_VRB
+    default 7 if DBGLVL_UI_TRC
+
+    choice
+    prompt "DBGLVL_EVAL"
+        config DBGLVL_EVAL_NON
+            bool "LVL_NON"
+        config DBGLVL_EVAL_CRI
+            bool "LVL_CRI"
+        config DBGLVL_EVAL_ERR
+            bool "LVL_ERR"
+        config DBGLVL_EVAL_WRN
+            bool "LVL_WRN"
+        config DBGLVL_EVAL_INF
+            bool "LVL_INF"
+        config DBGLVL_EVAL_DBG
+            bool "LVL_DBG"
+        config DBGLVL_EVAL_VRB
+            bool "LVL_VRB"
+        config DBGLVL_EVAL_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_EVAL
+    int
+    default 0 if DBGLVL_EVAL_NON
+    default 1 if DBGLVL_EVAL_CRI
+    default 2 if DBGLVL_EVAL_ERR
+    default 3 if DBGLVL_EVAL_WRN
+    default 4 if DBGLVL_EVAL_INF
+    default 5 if DBGLVL_EVAL_DBG
+    default 6 if DBGLVL_EVAL_VRB
+    default 7 if DBGLVL_EVAL_TRC
+
+    choice
+    prompt "DBGLVL_UB_ENCRYPT"
+        config DBGLVL_UB_ENCRYPT_NON
+            bool "LVL_NON"
+        config DBGLVL_UB_ENCRYPT_CRI
+            bool "LVL_CRI"
+        config DBGLVL_UB_ENCRYPT_ERR
+            bool "LVL_ERR"
+        config DBGLVL_UB_ENCRYPT_WRN
+            bool "LVL_WRN"
+        config DBGLVL_UB_ENCRYPT_INF
+            bool "LVL_INF"
+        config DBGLVL_UB_ENCRYPT_DBG
+            bool "LVL_DBG"
+        config DBGLVL_UB_ENCRYPT_VRB
+            bool "LVL_VRB"
+        config DBGLVL_UB_ENCRYPT_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_UB_ENCRYPT
+    int
+    default 0 if DBGLVL_UB_ENCRYPT_NON
+    default 1 if DBGLVL_UB_ENCRYPT_CRI
+    default 2 if DBGLVL_UB_ENCRYPT_ERR
+    default 3 if DBGLVL_UB_ENCRYPT_WRN
+    default 4 if DBGLVL_UB_ENCRYPT_INF
+    default 5 if DBGLVL_UB_ENCRYPT_DBG
+    default 6 if DBGLVL_UB_ENCRYPT_VRB
+    default 7 if DBGLVL_UB_ENCRYPT_TRC
+
+    choice
+    prompt "DBGLVL_OTP"
+        config DBGLVL_OTP_NON
+            bool "LVL_NON"
+        config DBGLVL_OTP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_OTP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_OTP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_OTP_INF
+            bool "LVL_INF"
+        config DBGLVL_OTP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_OTP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_OTP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_OTP
+    int
+    default 0 if DBGLVL_OTP_NON
+    default 1 if DBGLVL_OTP_CRI
+    default 2 if DBGLVL_OTP_ERR
+    default 3 if DBGLVL_OTP_WRN
+    default 4 if DBGLVL_OTP_INF
+    default 5 if DBGLVL_OTP_DBG
+    default 6 if DBGLVL_OTP_VRB
+    default 7 if DBGLVL_OTP_TRC
+
+    choice
+    prompt "DBGLVL_MENU_STACK"
+        config DBGLVL_MENU_STACK_NON
+            bool "LVL_NON"
+        config DBGLVL_MENU_STACK_CRI
+            bool "LVL_CRI"
+        config DBGLVL_MENU_STACK_ERR
+            bool "LVL_ERR"
+        config DBGLVL_MENU_STACK_WRN
+            bool "LVL_WRN"
+        config DBGLVL_MENU_STACK_INF
+            bool "LVL_INF"
+        config DBGLVL_MENU_STACK_DBG
+            bool "LVL_DBG"
+        config DBGLVL_MENU_STACK_VRB
+            bool "LVL_VRB"
+        config DBGLVL_MENU_STACK_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_MENU_STACK
+    int
+    default 0 if DBGLVL_MENU_STACK_NON
+    default 1 if DBGLVL_MENU_STACK_CRI
+    default 2 if DBGLVL_MENU_STACK_ERR
+    default 3 if DBGLVL_MENU_STACK_WRN
+    default 4 if DBGLVL_MENU_STACK_INF
+    default 5 if DBGLVL_MENU_STACK_DBG
+    default 6 if DBGLVL_MENU_STACK_VRB
+    default 7 if DBGLVL_MENU_STACK_TRC
+
+    choice
+    depends on OTA_EN
+    prompt "DBGLVL_OTA"
+        config DBGLVL_OTA_NON
+            bool "LVL_NON"
+        config DBGLVL_OTA_CRI
+            bool "LVL_CRI"
+        config DBGLVL_OTA_ERR
+            bool "LVL_ERR"
+        config DBGLVL_OTA_WRN
+            bool "LVL_WRN"
+        config DBGLVL_OTA_INF
+            bool "LVL_INF"
+        config DBGLVL_OTA_DBG
+            bool "LVL_DBG"
+        config DBGLVL_OTA_VRB
+            bool "LVL_VRB"
+        config DBGLVL_OTA_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_OTA
+    int
+    default 0 if DBGLVL_OTA_NON
+    default 1 if DBGLVL_OTA_CRI
+    default 2 if DBGLVL_OTA_ERR
+    default 3 if DBGLVL_OTA_WRN
+    default 4 if DBGLVL_OTA_INF
+    default 5 if DBGLVL_OTA_DBG
+    default 6 if DBGLVL_OTA_VRB
+    default 7 if DBGLVL_OTA_TRC
+
+    choice
+    prompt "DBGLVL_AT_COMMANDS"
+        config DBGLVL_AT_COMMANDS_NON
+            bool "LVL_NON"
+        config DBGLVL_AT_COMMANDS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_AT_COMMANDS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_AT_COMMANDS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_AT_COMMANDS_INF
+            bool "LVL_INF"
+        config DBGLVL_AT_COMMANDS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_AT_COMMANDS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_AT_COMMANDS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_AT_COMMANDS
+    int
+    default 0 if DBGLVL_AT_COMMANDS_NON
+    default 1 if DBGLVL_AT_COMMANDS_CRI
+    default 2 if DBGLVL_AT_COMMANDS_ERR
+    default 3 if DBGLVL_AT_COMMANDS_WRN
+    default 4 if DBGLVL_AT_COMMANDS_INF
+    default 5 if DBGLVL_AT_COMMANDS_DBG
+    default 6 if DBGLVL_AT_COMMANDS_VRB
+    default 7 if DBGLVL_AT_COMMANDS_TRC
+
+    choice
+    prompt "DBGLVL_WU_STATUS"
+        config DBGLVL_WU_STATUS_NON
+            bool "LVL_NON"
+        config DBGLVL_WU_STATUS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_WU_STATUS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_WU_STATUS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_WU_STATUS_INF
+            bool "LVL_INF"
+        config DBGLVL_WU_STATUS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_WU_STATUS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_WU_STATUS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_WU_STATUS
+    int
+    default 0 if DBGLVL_WU_STATUS_NON
+    default 1 if DBGLVL_WU_STATUS_CRI
+    default 2 if DBGLVL_WU_STATUS_ERR
+    default 3 if DBGLVL_WU_STATUS_WRN
+    default 4 if DBGLVL_WU_STATUS_INF
+    default 5 if DBGLVL_WU_STATUS_DBG
+    default 6 if DBGLVL_WU_STATUS_VRB
+    default 7 if DBGLVL_WU_STATUS_TRC
+
+endmenu
+
+menu "Applications Logs"
+
+    choice
+    prompt "DBGLVL_APP"
+        config DBGLVL_APP_NON
+            bool "LVL_NON"
+        config DBGLVL_APP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_APP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_APP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_APP_INF
+            bool "LVL_INF"
+        config DBGLVL_APP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_APP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_APP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_APP
+    int
+    default 0 if DBGLVL_APP_NON
+    default 1 if DBGLVL_APP_CRI
+    default 2 if DBGLVL_APP_ERR
+    default 3 if DBGLVL_APP_WRN
+    default 4 if DBGLVL_APP_INF
+    default 5 if DBGLVL_APP_DBG
+    default 6 if DBGLVL_APP_VRB
+    default 7 if DBGLVL_APP_TRC
+
+endmenu
+
+menu "Booting & Framework Logs"
+
+    depends on BL_AVAILABLE || QF_EN
+
+    choice
+    depends on QF_EN
+    prompt "DBGLVL_QP"
+        config DBGLVL_QP_NON
+            bool "LVL_NON"
+        config DBGLVL_QP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_QP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_QP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_QP_INF
+            bool "LVL_INF"
+        config DBGLVL_QP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_QP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_QP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_QP
+    int
+    default 0 if DBGLVL_QP_NON
+    default 1 if DBGLVL_QP_CRI
+    default 2 if DBGLVL_QP_ERR
+    default 3 if DBGLVL_QP_WRN
+    default 4 if DBGLVL_QP_INF
+    default 5 if DBGLVL_QP_DBG
+    default 6 if DBGLVL_QP_VRB
+    default 7 if DBGLVL_QP_TRC
+
+    choice
+    depends on QF_EN
+    prompt "DBGLVL_QSPY"
+        config DBGLVL_QSPY_NON
+            bool "LVL_NON"
+        config DBGLVL_QSPY_CRI
+            bool "LVL_CRI"
+        config DBGLVL_QSPY_ERR
+            bool "LVL_ERR"
+        config DBGLVL_QSPY_WRN
+            bool "LVL_WRN"
+        config DBGLVL_QSPY_INF
+            bool "LVL_INF"
+        config DBGLVL_QSPY_DBG
+            bool "LVL_DBG"
+        config DBGLVL_QSPY_VRB
+            bool "LVL_VRB"
+        config DBGLVL_QSPY_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_QSPY
+    int
+    default 0 if DBGLVL_QSPY_NON
+    default 1 if DBGLVL_QSPY_CRI
+    default 2 if DBGLVL_QSPY_ERR
+    default 3 if DBGLVL_QSPY_WRN
+    default 4 if DBGLVL_QSPY_INF
+    default 5 if DBGLVL_QSPY_DBG
+    default 6 if DBGLVL_QSPY_VRB
+    default 7 if DBGLVL_QSPY_TRC
+
+    choice
+    depends on BL_AVAILABLE
+    prompt "DBGLVL_BL"
+        config DBGLVL_BL_NON
+            bool "LVL_NON"
+        config DBGLVL_BL_CRI
+            bool "LVL_CRI"
+        config DBGLVL_BL_ERR
+            bool "LVL_ERR"
+        config DBGLVL_BL_WRN
+            bool "LVL_WRN"
+        config DBGLVL_BL_INF
+            bool "LVL_INF"
+        config DBGLVL_BL_DBG
+            bool "LVL_DBG"
+        config DBGLVL_BL_VRB
+            bool "LVL_VRB"
+        config DBGLVL_BL_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_BL
+    int
+    default 0 if DBGLVL_BL_NON
+    default 1 if DBGLVL_BL_CRI
+    default 2 if DBGLVL_BL_ERR
+    default 3 if DBGLVL_BL_WRN
+    default 4 if DBGLVL_BL_INF
+    default 5 if DBGLVL_BL_DBG
+    default 6 if DBGLVL_BL_VRB
+    default 7 if DBGLVL_BL_TRC
+
+endmenu
+
+menu "TB Logs"
+
+    depends on TB_EN || TB_AUTO_EN
+
+    choice
+    depends on TB_EN_HW_I2S
+    prompt "DBGLVL_TB_I2S"
+        config DBGLVL_TB_I2S_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_I2S_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_I2S_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_I2S_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_I2S_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_I2S_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_I2S_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_I2S_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_I2S
+    int
+    default 0 if DBGLVL_TB_I2S_NON
+    default 1 if DBGLVL_TB_I2S_CRI
+    default 2 if DBGLVL_TB_I2S_ERR
+    default 3 if DBGLVL_TB_I2S_WRN
+    default 4 if DBGLVL_TB_I2S_INF
+    default 5 if DBGLVL_TB_I2S_DBG
+    default 6 if DBGLVL_TB_I2S_VRB
+    default 7 if DBGLVL_TB_I2S_TRC
+
+    choice
+    depends on TB_EN_HW_GPIO
+    prompt "DBGLVL_TB_GPIO"
+        config DBGLVL_TB_GPIO_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_GPIO_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_GPIO_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_GPIO_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_GPIO_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_GPIO_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_GPIO_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_GPIO_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_GPIO
+    int
+    default 0 if DBGLVL_TB_GPIO_NON
+    default 1 if DBGLVL_TB_GPIO_CRI
+    default 2 if DBGLVL_TB_GPIO_ERR
+    default 3 if DBGLVL_TB_GPIO_WRN
+    default 4 if DBGLVL_TB_GPIO_INF
+    default 5 if DBGLVL_TB_GPIO_DBG
+    default 6 if DBGLVL_TB_GPIO_VRB
+    default 7 if DBGLVL_TB_GPIO_TRC
+
+    choice
+    depends on TB_EN_HW_DSPI2PRI
+    prompt "DBGLVL_TB_DSPI2PRI"
+        config DBGLVL_TB_DSPI2PRI_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_DSPI2PRI_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_DSPI2PRI_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_DSPI2PRI_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_DSPI2PRI_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_DSPI2PRI_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_DSPI2PRI_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_DSPI2PRI_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_DSPI2PRI
+    int
+    default 0 if DBGLVL_TB_DSPI2PRI_NON
+    default 1 if DBGLVL_TB_DSPI2PRI_CRI
+    default 2 if DBGLVL_TB_DSPI2PRI_ERR
+    default 3 if DBGLVL_TB_DSPI2PRI_WRN
+    default 4 if DBGLVL_TB_DSPI2PRI_INF
+    default 5 if DBGLVL_TB_DSPI2PRI_DBG
+    default 6 if DBGLVL_TB_DSPI2PRI_VRB
+    default 7 if DBGLVL_TB_DSPI2PRI_TRC
+
+    choice
+    depends on TB_EN_HW_MMU
+    prompt "DBGLVL_TB_MMU"
+        config DBGLVL_TB_MMU_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_MMU_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_MMU_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_MMU_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_MMU_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_MMU_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_MMU_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_MMU_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_MMU
+    int
+    default 0 if DBGLVL_TB_MMU_NON
+    default 1 if DBGLVL_TB_MMU_CRI
+    default 2 if DBGLVL_TB_MMU_ERR
+    default 3 if DBGLVL_TB_MMU_WRN
+    default 4 if DBGLVL_TB_MMU_INF
+    default 5 if DBGLVL_TB_MMU_DBG
+    default 6 if DBGLVL_TB_MMU_VRB
+    default 7 if DBGLVL_TB_MMU_TRC
+
+    choice
+    prompt "DBGLVL_TB_WPA"
+        config DBGLVL_TB_WPA_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_WPA_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_WPA_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_WPA_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_WPA_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_WPA_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_WPA_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_WPA_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_WPA
+    int
+    default 0 if DBGLVL_TB_WPA_NON
+    default 1 if DBGLVL_TB_WPA_CRI
+    default 2 if DBGLVL_TB_WPA_ERR
+    default 3 if DBGLVL_TB_WPA_WRN
+    default 4 if DBGLVL_TB_WPA_INF
+    default 5 if DBGLVL_TB_WPA_DBG
+    default 6 if DBGLVL_TB_WPA_VRB
+    default 7 if DBGLVL_TB_WPA_TRC
+
+    choice
+    prompt "DBGLVL_TB_HW_DEBUG"
+        config DBGLVL_TB_HW_DEBUG_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_HW_DEBUG_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_HW_DEBUG_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_HW_DEBUG_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_HW_DEBUG_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_HW_DEBUG_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_HW_DEBUG_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_HW_DEBUG_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_HW_DEBUG
+    int
+    default 0 if DBGLVL_TB_HW_DEBUG_NON
+    default 1 if DBGLVL_TB_HW_DEBUG_CRI
+    default 2 if DBGLVL_TB_HW_DEBUG_ERR
+    default 3 if DBGLVL_TB_HW_DEBUG_WRN
+    default 4 if DBGLVL_TB_HW_DEBUG_INF
+    default 5 if DBGLVL_TB_HW_DEBUG_DBG
+    default 6 if DBGLVL_TB_HW_DEBUG_VRB
+    default 7 if DBGLVL_TB_HW_DEBUG_TRC
+
+    choice
+    prompt "DBGLVL_TB_SW_DEBUG"
+        config DBGLVL_TB_SW_DEBUG_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_SW_DEBUG_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_SW_DEBUG_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_SW_DEBUG_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_SW_DEBUG_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_SW_DEBUG_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_SW_DEBUG_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_SW_DEBUG_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_SW_DEBUG
+    int
+    default 0 if DBGLVL_TB_SW_DEBUG_NON
+    default 1 if DBGLVL_TB_SW_DEBUG_CRI
+    default 2 if DBGLVL_TB_SW_DEBUG_ERR
+    default 3 if DBGLVL_TB_SW_DEBUG_WRN
+    default 4 if DBGLVL_TB_SW_DEBUG_INF
+    default 5 if DBGLVL_TB_SW_DEBUG_DBG
+    default 6 if DBGLVL_TB_SW_DEBUG_VRB
+    default 7 if DBGLVL_TB_SW_DEBUG_TRC
+
+    choice
+    depends on TB_EN_MAC
+    prompt "DBGLVL_TB_MAC"
+        config DBGLVL_TB_MAC_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_MAC_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_MAC_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_MAC_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_MAC_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_MAC_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_MAC_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_MAC_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_MAC
+    int
+    default 0 if DBGLVL_TB_MAC_NON
+    default 1 if DBGLVL_TB_MAC_CRI
+    default 2 if DBGLVL_TB_MAC_ERR
+    default 3 if DBGLVL_TB_MAC_WRN
+    default 4 if DBGLVL_TB_MAC_INF
+    default 5 if DBGLVL_TB_MAC_DBG
+    default 6 if DBGLVL_TB_MAC_VRB
+    default 7 if DBGLVL_TB_MAC_TRC
+
+    choice
+    depends on TB_EN_RSNA && SAE_EN
+    prompt "DBGLVL_TB_SAE"
+        config DBGLVL_TB_SAE_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_SAE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_SAE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_SAE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_SAE_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_SAE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_SAE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_SAE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_SAE
+    int
+    default 0 if DBGLVL_TB_SAE_NON
+    default 1 if DBGLVL_TB_SAE_CRI
+    default 2 if DBGLVL_TB_SAE_ERR
+    default 3 if DBGLVL_TB_SAE_WRN
+    default 4 if DBGLVL_TB_SAE_INF
+    default 5 if DBGLVL_TB_SAE_DBG
+    default 6 if DBGLVL_TB_SAE_VRB
+    default 7 if DBGLVL_TB_SAE_TRC
+
+    choice
+    depends on TB_RSNA
+    prompt "DBGLVL_TB_RSNA"
+        config DBGLVL_TB_RSNA_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_RSNA_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_RSNA_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_RSNA_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_RSNA_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_RSNA_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_RSNA_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_RSNA_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_RSNA
+    int
+    default 0 if DBGLVL_TB_RSNA_NON
+    default 1 if DBGLVL_TB_RSNA_CRI
+    default 2 if DBGLVL_TB_RSNA_ERR
+    default 3 if DBGLVL_TB_RSNA_WRN
+    default 4 if DBGLVL_TB_RSNA_INF
+    default 5 if DBGLVL_TB_RSNA_DBG
+    default 6 if DBGLVL_TB_RSNA_VRB
+    default 7 if DBGLVL_TB_RSNA_TRC
+
+    choice
+    prompt "DBGLVL_TB_IES"
+        config DBGLVL_TB_IES_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_IES_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_IES_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_IES_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_IES_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_IES_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_IES_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_IES_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_IES
+    int
+    default 0 if DBGLVL_TB_IES_NON
+    default 1 if DBGLVL_TB_IES_CRI
+    default 2 if DBGLVL_TB_IES_ERR
+    default 3 if DBGLVL_TB_IES_WRN
+    default 4 if DBGLVL_TB_IES_INF
+    default 5 if DBGLVL_TB_IES_DBG
+    default 6 if DBGLVL_TB_IES_VRB
+    default 7 if DBGLVL_TB_IES_TRC
+
+    choice
+    prompt "DBGLVL_TB_DBG_REG"
+        config DBGLVL_TB_DBG_REG_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_DBG_REG_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_DBG_REG_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_DBG_REG_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_DBG_REG_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_DBG_REG_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_DBG_REG_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_DBG_REG_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_DBG_REG
+    int
+    default 0 if DBGLVL_TB_DBG_REG_NON
+    default 1 if DBGLVL_TB_DBG_REG_CRI
+    default 2 if DBGLVL_TB_DBG_REG_ERR
+    default 3 if DBGLVL_TB_DBG_REG_WRN
+    default 4 if DBGLVL_TB_DBG_REG_INF
+    default 5 if DBGLVL_TB_DBG_REG_DBG
+    default 6 if DBGLVL_TB_DBG_REG_VRB
+    default 7 if DBGLVL_TB_DBG_REG_TRC
+
+    choice
+    depends on TB_DPP
+    prompt "DBGLVL_TB_DPP"
+        config DBGLVL_TB_DPP_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_DPP_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_DPP_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_DPP_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_DPP_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_DPP_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_DPP_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_DPP_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_DPP
+    int
+    default 0 if DBGLVL_TB_DPP_NON
+    default 1 if DBGLVL_TB_DPP_CRI
+    default 2 if DBGLVL_TB_DPP_ERR
+    default 3 if DBGLVL_TB_DPP_WRN
+    default 4 if DBGLVL_TB_DPP_INF
+    default 5 if DBGLVL_TB_DPP_DBG
+    default 6 if DBGLVL_TB_DPP_VRB
+    default 7 if DBGLVL_TB_DPP_TRC
+
+    choice
+    depends on QRCODEGEN_EN
+    prompt "DBGLVL_TB_QRCODE"
+        config DBGLVL_TB_QRCODE_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_QRCODE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_QRCODE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_QRCODE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_QRCODE_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_QRCODE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_QRCODE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_QRCODE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_QRCODE
+    int
+    default 0 if DBGLVL_TB_QRCODE_NON
+    default 1 if DBGLVL_TB_QRCODE_CRI
+    default 2 if DBGLVL_TB_QRCODE_ERR
+    default 3 if DBGLVL_TB_QRCODE_WRN
+    default 4 if DBGLVL_TB_QRCODE_INF
+    default 5 if DBGLVL_TB_QRCODE_DBG
+    default 6 if DBGLVL_TB_QRCODE_VRB
+    default 7 if DBGLVL_TB_QRCODE_TRC
+
+    choice
+    depends on TB_EN_IES
+    prompt "DBGLVL_TB_RSNE"
+        config DBGLVL_TB_RSNE_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_RSNE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_RSNE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_RSNE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_RSNE_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_RSNE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_RSNE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_RSNE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_RSNE
+    int
+    default 0 if DBGLVL_TB_RSNE_NON
+    default 1 if DBGLVL_TB_RSNE_CRI
+    default 2 if DBGLVL_TB_RSNE_ERR
+    default 3 if DBGLVL_TB_RSNE_WRN
+    default 4 if DBGLVL_TB_RSNE_INF
+    default 5 if DBGLVL_TB_RSNE_DBG
+    default 6 if DBGLVL_TB_RSNE_VRB
+    default 7 if DBGLVL_TB_RSNE_TRC
+
+    choice
+    prompt "DBGLVL_TB_B2B"
+        config DBGLVL_TB_B2B_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_B2B_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_B2B_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_B2B_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_B2B_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_B2B_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_B2B_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_B2B_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_B2B
+    int
+    default 0 if DBGLVL_TB_B2B_NON
+    default 1 if DBGLVL_TB_B2B_CRI
+    default 2 if DBGLVL_TB_B2B_ERR
+    default 3 if DBGLVL_TB_B2B_WRN
+    default 4 if DBGLVL_TB_B2B_INF
+    default 5 if DBGLVL_TB_B2B_DBG
+    default 6 if DBGLVL_TB_B2B_VRB
+    default 7 if DBGLVL_TB_B2B_TRC
+
+    choice
+    depends on TB_EN_HW_WINBOND
+    prompt "DBGLVL_TB_WINBOND"
+        config DBGLVL_TB_WINBOND_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_WINBOND_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_WINBOND_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_WINBOND_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_WINBOND_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_WINBOND_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_WINBOND_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_WINBOND_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_WINBOND
+    int
+    default 0 if DBGLVL_TB_WINBOND_NON
+    default 1 if DBGLVL_TB_WINBOND_CRI
+    default 2 if DBGLVL_TB_WINBOND_ERR
+    default 3 if DBGLVL_TB_WINBOND_WRN
+    default 4 if DBGLVL_TB_WINBOND_INF
+    default 5 if DBGLVL_TB_WINBOND_DBG
+    default 6 if DBGLVL_TB_WINBOND_VRB
+    default 7 if DBGLVL_TB_WINBOND_TRC
+
+    choice
+    depends on TB_EN_HW_FLASH
+    prompt "DBGLVL_TB_UB_FLASH"
+        config DBGLVL_TB_UB_FLASH_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_UB_FLASH_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_UB_FLASH_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_UB_FLASH_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_UB_FLASH_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_UB_FLASH_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_UB_FLASH_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_UB_FLASH_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_UB_FLASH
+    int
+    default 0 if DBGLVL_TB_UB_FLASH_NON
+    default 1 if DBGLVL_TB_UB_FLASH_CRI
+    default 2 if DBGLVL_TB_UB_FLASH_ERR
+    default 3 if DBGLVL_TB_UB_FLASH_WRN
+    default 4 if DBGLVL_TB_UB_FLASH_INF
+    default 5 if DBGLVL_TB_UB_FLASH_DBG
+    default 6 if DBGLVL_TB_UB_FLASH_VRB
+    default 7 if DBGLVL_TB_UB_FLASH_TRC
+
+    choice
+    depends on TB_EN_HW_SPI
+    prompt "DBGLVL_TB_SPI"
+        config DBGLVL_TB_SPI_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_SPI_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_SPI_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_SPI_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_SPI_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_SPI_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_SPI_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_SPI_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_SPI
+    int
+    default 0 if DBGLVL_TB_SPI_NON
+    default 1 if DBGLVL_TB_SPI_CRI
+    default 2 if DBGLVL_TB_SPI_ERR
+    default 3 if DBGLVL_TB_SPI_WRN
+    default 4 if DBGLVL_TB_SPI_INF
+    default 5 if DBGLVL_TB_SPI_DBG
+    default 6 if DBGLVL_TB_SPI_VRB
+    default 7 if DBGLVL_TB_SPI_TRC
+
+    choice
+    depends on TB_EN_HW_I2C
+    prompt "DBGLVL_TB_I2C"
+        config DBGLVL_TB_I2C_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_I2C_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_I2C_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_I2C_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_I2C_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_I2C_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_I2C_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_I2C_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_I2C
+    int
+    default 0 if DBGLVL_TB_I2C_NON
+    default 1 if DBGLVL_TB_I2C_CRI
+    default 2 if DBGLVL_TB_I2C_ERR
+    default 3 if DBGLVL_TB_I2C_WRN
+    default 4 if DBGLVL_TB_I2C_INF
+    default 5 if DBGLVL_TB_I2C_DBG
+    default 6 if DBGLVL_TB_I2C_VRB
+    default 7 if DBGLVL_TB_I2C_TRC
+
+    choice
+    depends on TB_EN_SPI_MASTER_TRANS
+    prompt "DBGLVL_TB_SPI_MASTER_TRANS"
+        config DBGLVL_TB_SPI_MASTER_TRANS_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_SPI_MASTER_TRANS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_SPI_MASTER_TRANS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_SPI_MASTER_TRANS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_SPI_MASTER_TRANS_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_SPI_MASTER_TRANS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_SPI_MASTER_TRANS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_SPI_MASTER_TRANS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_SPI_MASTER_TRANS
+    int
+    default 0 if DBGLVL_TB_SPI_MASTER_TRANS_NON
+    default 1 if DBGLVL_TB_SPI_MASTER_TRANS_CRI
+    default 2 if DBGLVL_TB_SPI_MASTER_TRANS_ERR
+    default 3 if DBGLVL_TB_SPI_MASTER_TRANS_WRN
+    default 4 if DBGLVL_TB_SPI_MASTER_TRANS_INF
+    default 5 if DBGLVL_TB_SPI_MASTER_TRANS_DBG
+    default 6 if DBGLVL_TB_SPI_MASTER_TRANS_VRB
+    default 7 if DBGLVL_TB_SPI_MASTER_TRANS_TRC
+
+    choice
+    depends on TB_EN_SPI_SLAVE_TRANS
+    prompt "DBGLVL_TB_SPI_SLAVE_TRANS"
+        config DBGLVL_TB_SPI_SLAVE_TRANS_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_SPI_SLAVE_TRANS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_SPI_SLAVE_TRANS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_SPI_SLAVE_TRANS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_SPI_SLAVE_TRANS_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_SPI_SLAVE_TRANS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_SPI_SLAVE_TRANS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_SPI_SLAVE_TRANS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_SPI_SLAVE_TRANS
+    int
+    default 0 if DBGLVL_TB_SPI_SLAVE_TRANS_NON
+    default 1 if DBGLVL_TB_SPI_SLAVE_TRANS_CRI
+    default 2 if DBGLVL_TB_SPI_SLAVE_TRANS_ERR
+    default 3 if DBGLVL_TB_SPI_SLAVE_TRANS_WRN
+    default 4 if DBGLVL_TB_SPI_SLAVE_TRANS_INF
+    default 5 if DBGLVL_TB_SPI_SLAVE_TRANS_DBG
+    default 6 if DBGLVL_TB_SPI_SLAVE_TRANS_VRB
+    default 7 if DBGLVL_TB_SPI_SLAVE_TRANS_TRC
+
+    choice
+    depends on TB_EN_RATE
+    prompt "DBGLVL_TB_RATE"
+        config DBGLVL_TB_RATE_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_RATE_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_RATE_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_RATE_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_RATE_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_RATE_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_RATE_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_RATE_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_RATE
+    int
+    default 0 if DBGLVL_TB_RATE_NON
+    default 1 if DBGLVL_TB_RATE_CRI
+    default 2 if DBGLVL_TB_RATE_ERR
+    default 3 if DBGLVL_TB_RATE_WRN
+    default 4 if DBGLVL_TB_RATE_INF
+    default 5 if DBGLVL_TB_RATE_DBG
+    default 6 if DBGLVL_TB_RATE_VRB
+    default 7 if DBGLVL_TB_RATE_TRC
+
+    choice
+    depends on TB_EN_SW_PS
+    prompt "DBGLVL_TB_PS"
+        config DBGLVL_TB_PS_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_PS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_PS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_PS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_PS_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_PS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_PS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_PS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_PS
+    int
+    default 0 if DBGLVL_TB_PS_NON
+    default 1 if DBGLVL_TB_PS_CRI
+    default 2 if DBGLVL_TB_PS_ERR
+    default 3 if DBGLVL_TB_PS_WRN
+    default 4 if DBGLVL_TB_PS_INF
+    default 5 if DBGLVL_TB_PS_DBG
+    default 6 if DBGLVL_TB_PS_VRB
+    default 7 if DBGLVL_TB_PS_TRC
+
+    choice
+    depends on TB_EN_SW_FTM_INIT
+    prompt "DBGLVL_TB_FTM"
+        config DBGLVL_TB_FTM_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_FTM_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_FTM_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_FTM_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_FTM_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_FTM_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_FTM_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_FTM_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_FTM
+    int
+    default 0 if DBGLVL_TB_FTM_NON
+    default 1 if DBGLVL_TB_FTM_CRI
+    default 2 if DBGLVL_TB_FTM_ERR
+    default 3 if DBGLVL_TB_FTM_WRN
+    default 4 if DBGLVL_TB_FTM_INF
+    default 5 if DBGLVL_TB_FTM_DBG
+    default 6 if DBGLVL_TB_FTM_VRB
+    default 7 if DBGLVL_TB_FTM_TRC
+
+    choice
+    depends on TB_EN_TRAFFIC_GEN
+    prompt "DBGLVL_TB_TRAFFIC_GEN"
+        config DBGLVL_TB_TRAFFIC_GEN_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_TRAFFIC_GEN_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_TRAFFIC_GEN_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_TRAFFIC_GEN_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_TRAFFIC_GEN_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_TRAFFIC_GEN_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_TRAFFIC_GEN_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_TRAFFIC_GEN_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_TRAFFIC_GEN
+    int
+    default 0 if DBGLVL_TB_TRAFFIC_GEN_NON
+    default 1 if DBGLVL_TB_TRAFFIC_GEN_CRI
+    default 2 if DBGLVL_TB_TRAFFIC_GEN_ERR
+    default 3 if DBGLVL_TB_TRAFFIC_GEN_WRN
+    default 4 if DBGLVL_TB_TRAFFIC_GEN_INF
+    default 5 if DBGLVL_TB_TRAFFIC_GEN_DBG
+    default 6 if DBGLVL_TB_TRAFFIC_GEN_VRB
+    default 7 if DBGLVL_TB_TRAFFIC_GEN_TRC
+
+    choice
+    prompt "DBGLVL_TB_IPERF"
+        config DBGLVL_TB_IPERF_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_IPERF_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_IPERF_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_IPERF_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_IPERF_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_IPERF_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_IPERF_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_IPERF_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_IPERF
+    int
+    default 0 if DBGLVL_TB_IPERF_NON
+    default 1 if DBGLVL_TB_IPERF_CRI
+    default 2 if DBGLVL_TB_IPERF_ERR
+    default 3 if DBGLVL_TB_IPERF_WRN
+    default 4 if DBGLVL_TB_IPERF_INF
+    default 5 if DBGLVL_TB_IPERF_DBG
+    default 6 if DBGLVL_TB_IPERF_VRB
+    default 7 if DBGLVL_TB_IPERF_TRC
+
+    choice
+    prompt "DBGLVL_TB_QSPY"
+        config DBGLVL_TB_QSPY_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_QSPY_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_QSPY_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_QSPY_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_QSPY_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_QSPY_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_QSPY_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_QSPY_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_QSPY
+    int
+    default 0 if DBGLVL_TB_QSPY_NON
+    default 1 if DBGLVL_TB_QSPY_CRI
+    default 2 if DBGLVL_TB_QSPY_ERR
+    default 3 if DBGLVL_TB_QSPY_WRN
+    default 4 if DBGLVL_TB_QSPY_INF
+    default 5 if DBGLVL_TB_QSPY_DBG
+    default 6 if DBGLVL_TB_QSPY_VRB
+    default 7 if DBGLVL_TB_QSPY_TRC
+
+    choice
+    depends on TB_EN_WPS
+    prompt "DBGLVL_TB_WPS"
+        config DBGLVL_TB_WPS_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_WPS_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_WPS_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_WPS_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_WPS_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_WPS_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_WPS_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_WPS_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_WPS
+    int
+    default 0 if DBGLVL_TB_WPS_NON
+    default 1 if DBGLVL_TB_WPS_CRI
+    default 2 if DBGLVL_TB_WPS_ERR
+    default 3 if DBGLVL_TB_WPS_WRN
+    default 4 if DBGLVL_TB_WPS_INF
+    default 5 if DBGLVL_TB_WPS_DBG
+    default 6 if DBGLVL_TB_WPS_VRB
+    default 7 if DBGLVL_TB_WPS_TRC
+
+    choice
+    depends on TB_EN_BLE_PHY
+    prompt "DBGLVL_TB_BLE_PHY"
+        config DBGLVL_TB_BLE_PHY_NON
+            bool "LVL_NON"
+        config DBGLVL_TB_BLE_PHY_CRI
+            bool "LVL_CRI"
+        config DBGLVL_TB_BLE_PHY_ERR
+            bool "LVL_ERR"
+        config DBGLVL_TB_BLE_PHY_WRN
+            bool "LVL_WRN"
+        config DBGLVL_TB_BLE_PHY_INF
+            bool "LVL_INF"
+        config DBGLVL_TB_BLE_PHY_DBG
+            bool "LVL_DBG"
+        config DBGLVL_TB_BLE_PHY_VRB
+            bool "LVL_VRB"
+        config DBGLVL_TB_BLE_PHY_TRC
+            bool "LVL_TRC"
+    endchoice
+
+    config DBGLVL_TB_BLE_PHY
+    int
+    default 0 if DBGLVL_TB_BLE_PHY_NON
+    default 1 if DBGLVL_TB_BLE_PHY_CRI
+    default 2 if DBGLVL_TB_BLE_PHY_ERR
+    default 3 if DBGLVL_TB_BLE_PHY_WRN
+    default 4 if DBGLVL_TB_BLE_PHY_INF
+    default 5 if DBGLVL_TB_BLE_PHY_DBG
+    default 6 if DBGLVL_TB_BLE_PHY_VRB
+    default 7 if DBGLVL_TB_BLE_PHY_TRC
+
+endmenu
+

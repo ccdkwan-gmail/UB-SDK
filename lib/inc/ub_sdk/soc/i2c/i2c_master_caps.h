@@ -1,0 +1,7 @@
+#ifndef I2C_MASTER_CAPS_H
+#define I2C_MASTER_CAPS_H
+
+#define I2C_LL_MASTER_CMD_FIFO_SIZE  (32)
+#define I2C_LL_MASTER_READ_FIFO_SIZE (16)
+
+#endif /* I2C_MASTER_CAPS_H */

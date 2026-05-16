@@ -1,0 +1,25 @@
+#ifndef PINMUX_CAPS_H
+#define PINMUX_CAPS_H
+
+typedef enum {
+	PMUX_PIN_0 = 0,
+	PMUX_PIN_1,
+	PMUX_PIN_2,
+	PMUX_PIN_3,
+	PMUX_PIN_4,
+	PMUX_PIN_5,
+	PMUX_PIN_6,
+	PMUX_PIN_7,
+	PMUX_PIN_8,
+	PMUX_PIN_9,
+	PMUX_PIN_10,
+	PMUX_PIN_11,
+	PMUX_PIN_12,
+	PMUX_PIN_13,
+	PMUX_PIN_14,
+	PMUX_PIN_15,
+
+	PMUX_PIN_NUM
+} pmux_pin_t;
+
+#endif /* PINMUX_CAPS_H */
